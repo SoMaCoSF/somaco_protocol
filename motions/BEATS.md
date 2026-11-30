@@ -69,7 +69,7 @@ wear emerald; unvisited stations stay RULE grey.
 
 ---
 
-## 2 · fractal-descent — SPEC ONLY (render not yet built)
+## 2 · fractal-descent — BUILT (see fractal-descent/critic.md)
 
 - **Subject:** the fractal field of the identifier (12 bits: depth, domain,
   generation, 4+4+4) and the crest bands 3/6/9/12, shown as a descent that
@@ -105,7 +105,7 @@ lesson) and disclose the size either way.
 
 ---
 
-## 3 · decode — SPEC ONLY (render not yet built)
+## 3 · decode — BUILT (see decode/critic.md)
 
 - **Subject:** an agent receives the presentation page's own UUID and
   unfolds it into the section registry the page was built from.
