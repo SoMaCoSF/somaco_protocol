@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iter 03 · The De-Slice · page:build/index</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0b0e0d;color:#d8dcd9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{padding:22px 28px 14px;max-width:1280px;margin:0 auto}
+header{border-bottom:1px solid #232826;padding-bottom:12px}
+.kicker{font-size:11px;letter-spacing:.18em;color:#8a938e;text-transform:uppercase}
+h1{font-size:26px;font-weight:700;margin:5px 0 6px;color:#eef1ee}
+.sub{font-size:12.5px;color:#a7aea9;line-height:1.55}
+.sub b{color:#d8dcd9}
+.mono{word-break:break-all}
+.prov{color:#c8cfc9;border:1px solid #3a423d;padding:0 5px;border-radius:3px;font-size:11px}
+.rail{display:flex;gap:8px;margin:16px 0 10px}
+.step{flex:1;background:#121615;border:1px solid #262c29;color:#9aa39d;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;border-radius:4px}
+.step .n{font-size:11px;letter-spacing:.14em;display:block}
+.step .t{font-size:13.5px;color:#cfd5d0;display:block;margin-top:3px}
+.step.active{border-color:#C9A227}
+.step.active .n{color:#C9A227}
+.step.active .t{color:#fff}
+.gloss{font-size:16.5px;line-height:1.45;color:#f0f3f0;margin:8px 0 4px;min-height:24px}
+.detail{font-size:12.5px;color:#9aa39d;line-height:1.6;max-width:900px}
+.stage{display:flex;gap:18px;margin-top:12px;align-items:flex-start}
+.view{flex:1;background:#0e1211;border:1px solid #222825;border-radius:6px;position:relative;min-height:520px}
+canvas{display:block;margin:0 auto}
+.side{width:400px;flex:none}
+.side h2{font-size:11px;letter-spacing:.16em;color:#8a938e;text-transform:uppercase;margin-bottom:8px}
+.kv{font-size:12px;line-height:1.75;color:#b9c0bb}
+.kv b{color:#e6eae7;font-weight:600}
+.child{border-top:1px solid #202623;padding:6px 2px}
+.child .cn{font-size:12.5px;color:#e2e6e3}
+.child .cn span{color:#8a938e}
+.child .cu{font-size:10.5px;color:#8f9791;word-break:break-all;line-height:1.4}
+.hidden{display:none}
+.bands{padding:18px 20px}
+.band{display:flex;align-items:center;gap:10px;margin:0 0 7px;cursor:pointer;border:1px solid #262c29;background:#131716;border-radius:4px;padding:7px 10px;min-height:40px}
+.band.sel{border-color:#C9A227}
+.band.sel .bname{color:#C9A227}
+.bar{height:14px;background:#3d4a4c;border-radius:2px;flex:none}
+.band:nth-child(2) .bar{background:#44554f}.band:nth-child(3) .bar{background:#4c4438}
+.band:nth-child(4) .bar{background:#39434e}.band:nth-child(5) .bar{background:#51465a}
+.band:nth-child(6) .bar{background:#37473c}.band:nth-child(7) .bar{background:#4e3d3d}
+.band:nth-child(8) .bar{background:#41454e}.band:nth-child(9) .bar{background:#55503a}
+.bname{font-size:12.5px;color:#e6eae7;white-space:nowrap}
+.bbits{font-size:11px;color:#8a938e;white-space:nowrap}
+.bval{font-size:11.5px;color:#b9c0bb;margin-left:auto;text-align:right}
+.controls{display:flex;gap:8px;margin-top:14px;align-items:center}
+button.nav{background:#171c1a;border:1px solid #333a36;color:#e6eae7;font:inherit;font-size:13px;padding:9px 18px;border-radius:4px;cursor:pointer}
+button.nav:disabled{opacity:.35;cursor:default}
+.hint{font-size:11.5px;color:#78817a;margin-left:8px}
+footer{margin-top:16px;border-top:1px solid #232826;padding-top:9px;font-size:11px;color:#78817a;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Somaco Protocol · Flagship Iteration 03 · The De-Slice</div>
+<h1>One page, taken apart twice</h1>
+<p class="sub">Subject: <b>page:build/index</b> · UUID <span class="mono">551efea8-49e0-8200-8c00-0275da8b7094</span> <span class="prov">PROVISIONAL</span><br>
+Decode: type 0x551 · ns 0xefe · ts 0xa849e0 · ver 8 · depth 2 · domain 0 · gen 0 · prov 0x3 · sig 0 · Form computed in this page from the UUID.</p>
+</header>
+
+<nav class="rail" aria-label="States">
+<button class="step" data-s="0"><span class="n">State A</span><span class="t">The page as one thing</span></button>
+<button class="step" data-s="1"><span class="n">State B</span><span class="t">The page as layers</span></button>
+<button class="step" data-s="2"><span class="n">State C</span><span class="t">One section as fields</span></button>
+</nav>
+
+<p class="gloss" id="gloss"></p>
+<p class="detail" id="detail"></p>
+
+<div class="stage">
+<div class="view">
+<canvas id="cv" width="700" height="520"></canvas>
+<div id="bands" class="bands hidden"></div>
+</div>
+<aside class="side" id="side"></aside>
+</div>
+
+<div class="controls">
+<button class="nav" id="prev">Back</button>
+<button class="nav" id="next">Next state</button>
+<span class="hint">Step with the buttons, the rail, or the left and right arrow keys.</span>
+</div>
+
+<footer id="foot"></footer>
+
+<script>
+"use strict";
+// Subset of flagship/engine.js: Page archetype only. RNG order untouched.
+// Palette, splitmix64, seed, volume, Page generator, slicing, stack render.
+const PALETTE=[[0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],[168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]];
+const BODIES=[1,2,3,8,9];
+const MASK64=(1n<<64n)-1n;
+function uuidToBytes(u){const h=String(u).replace(/-/g,"");const o=new Uint8Array(16);for(let i=0;i<16;i++)o[i]=parseInt(h.substr(2*i,2),16);return o;}
+class Rng{constructor(s){this.state=BigInt(s)&MASK64;}
+nextU64(){this.state=(this.state+0x9e3779b97f4a7c15n)&MASK64;let z=this.state;z=((z^(z>>30n))*0xbf58476d1ce4e5b9n)&MASK64;z=((z^(z>>27n))*0x94d049bb133111ebn)&MASK64;return(z^(z>>31n))&MASK64;}
+range(n){if(n===0)return 0;return Number(this.nextU64()%BigInt(n));}
+between(lo,hi){return lo+this.range(hi-lo+1);}
+chance(p){return this.range(100)<p;}}
+function rotl64(x,r){return((x<<BigInt(r))|(x>>BigInt(64-r)))&MASK64;}
+function le64(b,off){let v=0n;for(let i=7;i>=0;i--)v=(v<<8n)|BigInt(b[off+i]);return v;}
+function seedFrom(bytes,disc){return(le64(bytes,0)^rotl64(le64(bytes,8),23)^(BigInt(disc)<<56n))&MASK64;}
+class Volume{constructor(w,d,h){this.w=w;this.d=d;this.h=h;this.cells=new Uint8Array(w*d*h);}
+idx(x,y,z){return(z*this.d+y)*this.w+x;}
+get(x,y,z){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return 0;return this.cells[this.idx(x,y,z)];}
+set(x,y,z,v){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return;this.cells[this.idx(x,y,z)]=v;}
+topLayer(){for(let z=this.h-1;z>=0;z--){for(let y=0;y<this.d;y++)for(let x=0;x<this.w;x++)if(this.get(x,y,z)!==0)return z;}return -1;}}
+function genPage(rng){const w=52,d=60;const sheets=rng.between(44,64);const body=BODIES[rng.range(BODIES.length)];const v=new Volume(w,d,sheets+1);
+for(let z=0;z<sheets;z++){const isTop=z===sheets-1;let inset=isTop?3:0;let interior=7;
+if(!isTop){if(rng.chance(8))interior=5;else if(rng.chance(12))interior=body;if(rng.chance(20))inset=1;}
+const edge=z%8===7?2:1;
+for(let y=inset;y<d-inset;y++)for(let x=inset;x<w-inset;x++){const onEdge=x-inset<edge||y-inset<edge||x>=w-inset-edge||y>=d-inset-edge;v.set(x,y,z,onEdge?6:interior);}
+if(isTop){v.set(w-inset-3,inset,z,4);v.set(w-inset-2,inset,z,4);v.set(w-inset-1,inset,z,4);}}
+return v;}
+function sliceVolume(volume){const top=volume.topLayer();const count=top+1;const sw=volume.w,sh=volume.d;const rgba=new Uint8Array(count*sw*sh*4);
+for(let z=0;z<count;z++)for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const idx=volume.get(x,y,z);const p=z*sw*sh+y*sw+x;if(idx!==0){const c=PALETTE[idx]||[255,0,255,255];rgba[p*4]=c[0];rgba[p*4+1]=c[1];rgba[p*4+2]=c[2];rgba[p*4+3]=c[3];}}
+return{sliceWidth:sw,sliceHeight:sh,count,rgba};}
+const SQUASH=0.75, FRAME="rgb(38,42,48)";
+const PAGE_UUID="551efea8-49e0-8200-8c00-0275da8b7094";
+const volume=genPage(new Rng(seedFrom(uuidToBytes(PAGE_UUID),0x66)));
+const slices=sliceVolume(volume);
+const sliceCvs=[];
+for(let z=0;z<slices.count;z++){const c=document.createElement("canvas");c.width=slices.sliceWidth;c.height=slices.sliceHeight;const g=c.getContext("2d");const img=g.createImageData(c.width,c.height);img.data.set(slices.rgba.subarray(z*c.width*c.height*4,(z+1)*c.width*c.height*4));g.putImageData(img,0,0);sliceCvs.push(c);}
+function renderStack(angle,spacing,scale){
+  const sw=slices.sliceWidth,sh=slices.sliceHeight;
+  const cos=Math.cos(angle),sin=Math.sin(angle);
+  const ex=(Math.abs(sw*cos)+Math.abs(sh*sin))*scale, ey=(Math.abs(sw*sin)+Math.abs(sh*cos))*scale*SQUASH;
+  const liftTotal=Math.round((slices.count-1)*spacing)*scale, pad=scale+2;
+  const cw=Math.ceil(ex)+pad*2, ch=Math.ceil(ey)+liftTotal+pad*2;
+  const ax=pad+Math.ceil(ex)/2, ay=pad+liftTotal+Math.ceil(ey)/2;
+  const body=document.createElement("canvas");body.width=cw;body.height=ch;const b=body.getContext("2d");b.imageSmoothingEnabled=false;
+  for(let z=0;z<slices.count;z++){const lift=Math.round(z*spacing)*scale;b.save();b.translate(ax,ay-lift);b.scale(1,SQUASH);b.rotate(angle);b.drawImage(sliceCvs[z],(-sw*scale)/2,(-sh*scale)/2,sw*scale,sh*scale);b.restore();}
+  const sil=document.createElement("canvas");sil.width=cw;sil.height=ch;const s=sil.getContext("2d");s.drawImage(body,0,0);s.globalCompositeOperation="source-in";s.fillStyle=FRAME;s.fillRect(0,0,cw,ch);
+  const out=document.createElement("canvas");out.width=cw;out.height=ch;const o=out.getContext("2d");
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(dx||dy)o.drawImage(sil,dx*scale,dy*scale);}
+  o.drawImage(body,0,0);return{canvas:out,ax,ay};
+}
+// Data from PAGE-UUID.md section 5. All PROVISIONAL.
+const CHILDREN=[
+["premise","THE PREMISE","551efe63-a5b9-8301-8c00-0236babb70f2"],
+["flow","THE FLOW","551efec3-5fdd-8302-8c00-0219d39643d9"],
+["schema","THE SCHEMA","551efe27-1fdb-8303-8c00-02b0f06a45de"],
+["math","THE MATH","551efe40-dbc5-8304-8c00-0152d88abf05"],
+["omarchy","OMARCHY LIVE","551efed6-1f86-8305-8c00-0292a8cc1c84"],
+["executable","ONE EXECUTABLE","551efe36-f3db-8306-8c00-03a6341fbc2c"],
+["estate","THE ESTATE","551efe0f-3ada-8307-8c00-016018671cf9"],
+["proof","THE PROOF","551efeeb-8b72-8308-8c00-033b9c81a8d1"],
+["room","THE ROOM","551efe29-a17d-8309-8c00-001b7eccc040"],
+["dna","THE DNA","551efe93-4615-830a-8c00-0260d90ca893"],
+["door","THE DOOR","551efeb0-1cf2-830b-8c00-0085b36d8c67"]];
+// R1 SS0 field strata for section 3, schema. Widths sum to 128 bits.
+const FIELDS=[
+["type",12,"0x551"],
+["namespace",12,"0xefe"],
+["ts / coords",24,"committed from the canonical name"],
+["version",4,"8"],
+["fractal",12,"depth 3 · domain 0 · generation 3"],
+["variant",2,"0b10"],
+["provenance",4,"0x3"],
+["sig",16,"0"],
+["derived tail",42,"low 42 bits of the content hash"]];
+const GLOSS=[
+"You are looking at one page rendered as a single stacked volume.",
+"You are looking at the same volume pulled apart into its slices, beside the eleven sections the page contains.",
+"You are looking at one section identifier opened into its nine field strata."];
+const DETAIL=[
+"The stack turns slowly. Every sheet in it is derived in this page from the page UUID alone: identity in, volume out. The gold tab on the top sheet is the one gold element the Page form allows itself.",
+"The layers are the page slices · the children are the page sections · the visual rhyme is the argument. Nothing here claims a slice is a section: the stack separates so you can see it is made of layers, and the registry beside it names what the page is actually made of.",
+"Section 3, schema, child of the page. Each band is one field of the 128 bit identifier, drawn as wide as its bit width. Values shown are the values PAGE-UUID.md records for this child, and nothing more."];
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const bandsEl=document.getElementById("bands"), sideEl=document.getElementById("side");
+const glossEl=document.getElementById("gloss"), detailEl=document.getElementById("detail");
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let state=0, angle=0.6, spacing=1, spacingT=1, selBand=4;
+const q=new URLSearchParams(location.search).get("state");
+if(q==="B")state=1; if(q==="C")state=2;
+function buildBands(){bandsEl.innerHTML="";FIELDS.forEach((f,i)=>{const d=document.createElement("div");d.className="band"+(i===selBand?" sel":"");d.innerHTML='<div class="bar" style="width:'+Math.max(6,f[1]/128*300)+'px"></div><span class="bname">'+f[0]+'</span><span class="bbits">'+f[1]+' bits</span><span class="bval">'+f[2]+'</span>';d.onclick=()=>{selBand=i;buildBands();};bandsEl.appendChild(d);});}
+function sideHTML(){
+ if(state===0)return '<h2>Decode · page record</h2><p class="kv">name <b>page:build/index</b><br>type <b>0x551</b> · ns <b>0xefe</b> · ts <b>0xa849e0</b><br>version <b>8</b> · depth <b>2</b> · domain <b>0</b> · gen <b>0</b><br>prov <b>0x3</b> · sig <b>0</b><br>slices in this volume <b>'+slices.count+'</b> · footprint <b>52 by 60</b><br><br>Status <span class="prov">PROVISIONAL</span><br>Production minting waits on the founder rulings.</p>';
+ if(state===1){let h='<h2>The eleven children · generation order · PROVISIONAL</h2>';CHILDREN.forEach((c,i)=>{h+='<div class="child"><div class="cn"><span>'+(i+1)+'.</span> '+c[0]+' <span>· '+c[1]+' · gen '+(i+1)+'</span></div><div class="cu">'+c[2]+'</div></div>';});return h;}
+ return '<h2>Section 3 · schema · PROVISIONAL</h2><p class="kv">child UUID<br><b class="mono">551efe27-1fdb-8303-8c00-02b0f06a45de</b><br><br>parent <b>page:build/index</b><br>depth <b>3</b> · generation <b>3</b><br>type <b>0x551</b> · ns <b>0xefe</b><br>prov <b>0x3</b> · sig <b>0</b><br><br>Total width <b>128 bits</b>: 12 + 12 + 24 + 4 + 12 + 2 + 4 + 16 + 42.<br>Select a band to mark it. Gold marks selection only.</p>';
+}
+function apply(){
+ document.querySelectorAll(".step").forEach((el,i)=>el.classList.toggle("active",i===state));
+ glossEl.textContent=GLOSS[state]; detailEl.textContent=DETAIL[state];
+ document.getElementById("prev").disabled=state===0;
+ document.getElementById("next").disabled=state===2;
+ cv.classList.toggle("hidden",state===2);
+ bandsEl.classList.toggle("hidden",state!==2);
+ spacingT=state===1?5.5:1.0;
+ if(reduced)spacing=spacingT;
+ if(state===2)buildBands();
+ sideEl.innerHTML=sideHTML();
+}
+function setState(n){state=Math.max(0,Math.min(2,n));apply();}
+document.querySelectorAll(".step").forEach(el=>el.onclick=()=>setState(+el.dataset.s));
+document.getElementById("prev").onclick=()=>setState(state-1);
+document.getElementById("next").onclick=()=>setState(state+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")setState(state+1);if(e.key==="ArrowLeft")setState(state-1);});
+function frame(){
+ ctx.clearRect(0,0,cv.width,cv.height);
+ if(state!==2){
+   spacing+=(spacingT-spacing)*0.06;
+   const scale=state===1?1.3:2.6;
+   const stepA=Math.round(angle*180/Math.PI/5)*5*Math.PI/180;
+   const r=renderStack(stepA,spacing,scale);
+   ctx.drawImage(r.canvas,Math.round((cv.width-r.canvas.width)/2),Math.round((cv.height-r.canvas.height)/2));
+   if(!reduced)angle+=0.0035;
+ }
+ if(!reduced)requestAnimationFrame(frame);
+}
+apply(); frame(); if(reduced)frame();
+document.getElementById("foot").innerHTML="Iter 03 · The De-Slice · single file, zero external assets · 15236 bytes · All identifiers on this page are PROVISIONAL · Source: PAGE-UUID.md sections 3 and 5 · Engine subset from flagship/engine.js, Page archetype, parity semantics unchanged.";
+</script>
+</body>
+</html>

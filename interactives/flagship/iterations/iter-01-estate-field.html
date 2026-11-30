@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estate Field · SoMaCo Census</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e0d;color:#cfd4d1;font-family:ui-monospace,Menlo,Consolas,monospace;padding:18px 22px}
+h1{font-size:20px;letter-spacing:2px;color:#e8ecea;font-weight:600}
+.sub{font-size:12px;color:#9aa39e;margin-top:5px;line-height:1.55;max-width:1180px}
+.status{margin-top:9px;font-size:12px;color:#c8cec9;border:1px solid #2a302d;padding:7px 10px;display:inline-block;line-height:1.6}
+.zeros{color:#e0b84f;color:#9aa39e}
+main{display:flex;gap:16px;margin-top:14px;align-items:flex-start}
+#field{background:#0e1210;border:1px solid #232926;flex:none;cursor:pointer}
+aside{width:342px;flex:none;border:1px solid #2a302d;background:#101413;padding:14px 15px;min-height:720px}
+aside h2{font-size:16px;color:#e8ecea;letter-spacing:1px}
+.gloss{font-size:13px;line-height:1.65;color:#d6dbd7;margin-top:9px}
+.meta{font-size:11.5px;line-height:1.7;color:#9aa39e;margin-top:11px;border-top:1px solid #2a302d;padding-top:10px;word-break:break-all}
+.meta b{color:#c8cec9;font-weight:600}
+.members{font-size:11.5px;line-height:1.75;color:#b9bfba;margin-top:10px}
+.members div{padding-left:10px;text-indent:-10px}
+.sel{color:#C9A227}
+footer{margin-top:12px;font-size:11px;color:#77807a;line-height:1.6}
+@media(max-width:900px){main{flex-direction:column}aside{width:100%;min-height:0}}
+</style></head><body>
+<h1>ESTATE FIELD</h1>
+<p class="sub">Premise: the whole estate on one dark field, one turning stack per census family. Each form is computed in this page from identity at load: nothing here is a picture of a project, it is a form derived from an address or from a family name. Click a stack to read the family.</p>
+<div class="status">Estate status, from the census: 63 projects in the census (54 public itemized + 9 private counts-only) · 280 delivery records · 108 goal workstreams<br>Honest zeros: 0 production mints · 0 outside adopters · 0 revenue · All census UUIDs shown on this page are PROVISIONAL.</div>
+<main>
+<canvas id="field" width="880" height="720"></canvas>
+<aside id="panel"><h2>Reading the field</h2><p class="gloss">Click any stack. The panel gives the family gloss first, then its project count, its member projects, and the identity its form is derived from.</p></aside>
+</main>
+<footer>Sources: estate census SOM-DOC-10959 (families, glosses, counts) and the IMBUUID page registry (anchor UUIDs, all PROVISIONAL). Forms: sprite-stack engine, splitmix64 identity derivation, quantized 5 degree angle cache, single outline pass on the finished stack. This file: 19167 bytes, self-contained, zero external assets.</footer>
+<script>
+"use strict";
+// Sprite-stack engine subset, inlined from engine.js. Derivation semantics
+// unchanged: splitmix64 RNG, same call order in every generator, crate
+// profile tables for Tower/Slab/Dome/Crane/PlaneMarker; Page and
+// HexCrystal are the engine's local archetypes with their own tables.
+const MASK64=(1n<<64n)-1n;
+const PALETTE=[[0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],[168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]];
+const BODIES=[1,2,3,8,9];
+function colour(i){return i===0?PALETTE[0]:(PALETTE[i]||[255,0,255,255]);}
+function uuidToBytes(u){const h=String(u).replace(/-/g,"");const o=new Uint8Array(16);for(let i=0;i<16;i++)o[i]=parseInt(h.substr(2*i,2),16);return o;}
+class Rng{constructor(s){this.state=BigInt(s)&MASK64;}
+nextU64(){this.state=(this.state+0x9e3779b97f4a7c15n)&MASK64;let z=this.state;z=((z^(z>>30n))*0xbf58476d1ce4e5b9n)&MASK64;z=((z^(z>>27n))*0x94d049bb133111ebn)&MASK64;return(z^(z>>31n))&MASK64;}
+range(n){return n===0?0:Number(this.nextU64()%BigInt(n));}
+between(a,b){return a+this.range(b-a+1);}
+chance(p){return this.range(100)<p;}}
+function rotl(x,r){return((x<<BigInt(r))|(x>>BigInt(64-r)))&MASK64;}
+function le64(b,o){let v=0n;for(let i=7;i>=0;i--)v=(v<<8n)|BigInt(b[o+i]);return v;}
+const DISC={Tower:0x11,Slab:0x22,Dome:0x33,Crane:0x44,PlaneMarker:0x55,Page:0x66,HexCrystal:0x77};
+function seedFrom(b,a){return(le64(b,0)^rotl(le64(b,8),23)^(BigInt(DISC[a])<<56n))&MASK64;}
+class Volume{constructor(w,d,h){this.w=w;this.d=d;this.h=h;this.cells=new Uint8Array(w*d*h);}
+idx(x,y,z){return(z*this.d+y)*this.w+x;}
+get(x,y,z){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return 0;return this.cells[this.idx(x,y,z)];}
+set(x,y,z,v){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return;this.cells[this.idx(x,y,z)]=v;}
+filled(x,y,z){return this.get(x,y,z)!==0;}
+fillBox(x0,y0,x1,y1,z,v){const yM=Math.min(y1,this.d-1),xM=Math.min(x1,this.w-1);for(let y=y0;y<=yM;y++)for(let x=x0;x<=xM;x++)this.set(x,y,z,v);}
+fillColumn(x,y,z0,z1,v){const zM=Math.min(z1,this.h-1);for(let z=z0;z<=zM;z++)this.set(x,y,z,v);}
+topLayer(){for(let z=this.h-1;z>=0;z--)for(let y=0;y<this.d;y++)for(let x=0;x<this.w;x++)if(this.filled(x,y,z))return z;return -1;}}
+function genTower(r){const w=r.between(5,8),d=r.between(5,8),h=r.between(12,22),body=BODIES[r.range(5)],v=new Volume(w,d,h+4);
+for(let z=0;z<h;z++){const ix=z%4===3?5:body;let ins=0;if(z>=h-2&&r.chance(50))ins=1;if(ins===0||(w>2*ins&&d>2*ins))v.fillBox(ins,ins,w-1-ins,d-1-ins,z,ix);}
+v.set(w>>1,d>>1,h,6);if(r.chance(70)){const ah=r.between(1,3);for(let z=h;z<h+ah;z++)v.set(w>>1,d>>1,z,6);v.set(w>>1,d>>1,h+ah,4);}return v;}
+function genSlab(r){const w=r.between(10,14),d=r.between(6,9),h=r.between(3,6),body=BODIES[r.range(5)],v=new Volume(w,d,h+2);
+for(let z=0;z<h;z++)v.fillBox(0,0,w-1,d-1,z,z===h-1?6:body);
+const bw=r.between(3,5),bd=r.between(2,4),ox=r.range(w-bw),oy=r.range(d-bd);v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h,body);if(r.chance(50))v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h+1,6);return v;}
+function genDome(r){const rad=r.between(4,7),size=2*rad+1,body=BODIES[r.range(5)],hs=rad+1,v=new Volume(size,size,hs+2);v.fillBox(0,0,size-1,size-1,0,6);
+for(let sz=1;sz<=hs;sz++){const t=sz/hs,rz=Math.ceil(rad*Math.sqrt(Math.max(0,1-t*t)));for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=x-rad,dy=y-rad;if(dx*dx+dy*dy<=rz*rz)v.set(x,y,sz,sz===hs?4:body);}}return v;}
+function genCrane(r){const w=r.between(12,15),d=r.between(5,7),h=r.between(10,14),v=new Volume(w,d,h+1);
+for(const lx of[0,w-1])for(const ly of[0,d-1])v.fillColumn(lx,ly,0,h-2,6);
+for(let x=0;x<w;x++){if(x===0||x===w-1)v.fillBox(x,0,x,d-1,h>>1,6);}
+for(let x=0;x<w;x++){v.set(x,0,h-1,6);v.set(x,d-1,h-1,6);v.set(x,d>>1,h-1,4);}
+const tx=r.between(2,w-3),drop=r.between(3,6);for(let z=h-1-drop;z<h-1;z++)v.set(tx,d>>1,z,6);v.set(tx,d>>1,h-1-drop,4);v.set(tx,d>>1,h-2-drop,4);return v;}
+function genPlane(r){const w=11,d=13,body=BODIES[r.range(5)],v=new Volume(w,d,5),cx=w>>1;
+for(let y=1;y<d-1;y++){v.set(cx,y,1,body);v.set(cx,y,2,body);}
+v.set(cx,d-1,1,4);const wy=r.between(6,8);for(let x=0;x<w;x++)v.set(x,wy,1,body);v.set(0,wy,1,4);v.set(w-1,wy,1,4);
+v.set(cx,1,3,body);v.set(cx,1,4,4);v.set(cx,0,1,body);v.set(cx-1,0,1,body);v.set(cx+1,0,1,body);
+for(let x=0;x<w;x++)for(let y=0;y<d;y++)if(Math.abs(x-cx)+Math.abs(y-(d>>1))<=6&&!v.filled(x,y,0))v.set(x,y,0,6);return v;}
+function genPage(r){const w=52,d=60,sheets=r.between(44,64),body=BODIES[r.range(5)],v=new Volume(w,d,sheets+1);
+for(let z=0;z<sheets;z++){const top=z===sheets-1;let ins=top?3:0,interior=7;
+if(!top){if(r.chance(8))interior=5;else if(r.chance(12))interior=body;if(r.chance(20))ins=1;}
+const edge=z%8===7?2:1;
+for(let y=ins;y<d-ins;y++)for(let x=ins;x<w-ins;x++){const e=x-ins<edge||y-ins<edge||x>=w-ins-edge||y>=d-ins-edge;v.set(x,y,z,e?6:interior);}
+if(top){v.set(w-ins-3,ins,z,4);v.set(w-ins-2,ins,z,4);v.set(w-ins-1,ins,z,4);}}return v;}
+function hexIn(dx,dy,rad){const ax=Math.abs(dx),ay=Math.abs(dy);return ax<=rad&&ay<=rad&&ax+ay<=Math.floor(rad*1.5);}
+function genHex(r){const size=2*r.between(24,28)+1,H=r.between(64,96),body=BODIES[r.range(5)],stepLen=r.between(6,10),R=(size-1)>>1,c=R,v=new Volume(size,size,H+1);
+const marks=[Math.round(H*3/12),Math.round(H*6/12),Math.round(H*9/12),H-2];
+const band=z=>marks.includes(z)?"glass":marks.includes(z-1)?"frame":null;
+const totalSteps=Math.ceil(H/stepLen);
+for(let z=0;z<H;z++){const step=Math.floor(z/stepLen);let rz=R-Math.round(step*(R-1)/totalSteps);if(z>=H-3)rz=Math.min(rz,H-1-z<=0?0:1);if(rz<0)rz=0;const b=band(z);
+for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=x-c,dy=y-c;if(!hexIn(dx,dy,rz))continue;const per=!hexIn(dx+1,dy,rz)||!hexIn(dx-1,dy,rz)||!hexIn(dx,dy+1,rz)||!hexIn(dx,dy-1,rz);let ix=body;if(b==="glass"&&per)ix=5;else if(b==="frame"&&per)ix=6;v.set(x,y,z,ix);}}
+v.set(c,c,H-1,4);return v;}
+const GEN={Tower:genTower,Slab:genSlab,Dome:genDome,Crane:genCrane,PlaneMarker:genPlane,Page:genPage,HexCrystal:genHex};
+function volumeFrom(bytes,arch){return GEN[arch](new Rng(seedFrom(bytes,arch)));}
+function sliceVolume(vol){const top=vol.topLayer(),count=top+1,sw=vol.w,sh=vol.d,rgba=new Uint8Array(count*sw*sh*4);
+for(let z=0;z<count;z++)for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const ix=vol.get(x,y,z);if(ix!==0){const c=colour(ix),p=(z*sw*sh+y*sw+x)*4;rgba[p]=c[0];rgba[p+1]=c[1];rgba[p+2]=c[2];rgba[p+3]=c[3];}}
+return{sw,sh,count,rgba};}
+const SQUASH=0.75,SPACING=1.0;
+function quantize(a){const s=5*Math.PI/180;return Math.round(a/s)*s;}
+function makeStack(vol,scale){const sl=sliceVolume(vol),sw=sl.sw,sh=sl.sh,sc=[];
+for(let z=0;z<sl.count;z++){const cv=document.createElement("canvas");cv.width=sw;cv.height=sh;const cx=cv.getContext("2d");const img=cx.createImageData(sw,sh);img.data.set(sl.rgba.subarray(z*sw*sh*4,(z+1)*sw*sh*4));cx.putImageData(img,0,0);sc.push(cv);}
+const cache=new Map();
+function renderAngle(a){const q=quantize(a),key=Math.round(q*180/Math.PI);if(cache.has(key))return cache.get(key);
+const cos=Math.cos(q),sin=Math.sin(q),ex=(Math.abs(sw*cos)+Math.abs(sh*sin))*scale,ey=(Math.abs(sw*sin)+Math.abs(sh*cos))*scale*SQUASH,liftT=Math.round((sl.count-1)*SPACING)*scale,pad=scale+2,cw=Math.ceil(ex)+pad*2,ch=Math.ceil(ey)+liftT+pad*2,aX=pad+Math.ceil(ex)/2,aY=pad+liftT+Math.ceil(ey)/2;
+const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+const body=document.createElement("canvas");body.width=cw;body.height=ch;const bx=body.getContext("2d");bx.imageSmoothingEnabled=false;
+for(let z=0;z<sl.count;z++){const lift=Math.round(z*SPACING)*scale;bx.save();bx.translate(aX,aY-lift);bx.scale(1,SQUASH);bx.rotate(q);bx.drawImage(sc[z],-sw*scale/2,-sh*scale/2,sw*scale,sh*scale);bx.restore();}
+const sil=document.createElement("canvas");sil.width=cw;sil.height=ch;const sx=sil.getContext("2d");sx.drawImage(body,0,0);sx.globalCompositeOperation="source-in";sx.fillStyle="rgb(38,42,48)";sx.fillRect(0,0,cw,ch);
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(dx===0&&dy===0)continue;ctx.drawImage(sil,dx*scale,dy*scale);}
+ctx.drawImage(body,0,0);const out={canvas:cv,anchorX:aX,anchorY:aY};cache.set(key,out);return out;}
+return{draw(ctx,x,y,a){const r=renderAngle(a||0);ctx.drawImage(r.canvas,Math.round(x-r.anchorX),Math.round(y-r.anchorY));}};}
+// Census families, exactly as census.md groups them. Glosses condensed
+// from the census member glosses. anchor: [project, uuid] dereferenced
+// from registry.json, or null for a family-name seed.
+const FAMS=[
+{name:"Substrate",arch:"HexCrystal",gloss:"Identity stops being a lookup and becomes a property of the thing itself: a shared Rust foundation, an offline corpus, and routing that decodes the destination ID.",members:["IMBUUID / SoMaCo UUID protocol + GYST proofs","Somaco Core platform","Micro-LEANN font + HEX-ROUTE","Offline corpus + memory layer (imbuuid-mem)","UMBIT"],anchor:["UMBIT","550efe69-3899-8000-8200-002bf26ac048"]},
+{name:"Imbue",arch:"Tower",gloss:"The flagship: a desktop where every panel, file and session carries an IMBUUID, with panels as forkable, capability-capped citizens.",members:["Imbue (OS / desktop / file explorer)","Imbue panel system (builder, craft packs, ability registry, capability router)","PDI tunnel","Somacomarchy (fork)"],anchor:["Imbue","550efe3c-69e8-8000-8200-00bc4dee02cd"]},
+{name:"Proof Engines",arch:"Crane",gloss:"Machines that prove a capture before anyone trusts it: speak a construction project into addressed records, re-derive its geometry as a receipt, verify every store clean.",members:["Spoken ITPM (rustgis-itpm)","ITPM Verify","rederive","Hexlab","MiniMind RSI","Permit intelligence (firehose, Contour, permits site)"],anchor:["Spoken ITPM (rustgis-itpm)","550efe2b-0a08-8000-8200-000813d26d1b"]},
+{name:"Desks",arch:"Slab",gloss:"Working desks over addressed records: the datacenter supply chain interrogated as a map, published as a report, and followed from announcement to energization.",members:["SCPM : supply-chain map + Atlas","SIDC Mission Control","DCPM / The Wire","DC Commissioning Tracker","Mireye","cyber.somacosf.com"],anchor:["SCPM","550efeff-f04d-8000-8200-00d381034c22"]},
+{name:"Says & Vox",arch:"Dome",gloss:"Every city gets the same addressing system, so places are citizens of one map: one voxel, one IMBUUID, place and occupant linked and never merged.",members:["Says Network (all cities)","SonomaSays + Vox / voxel IMBUUID"],anchor:["Says Network (all cities)","550efede-ad33-8000-8200-02ea002b74e4"]},
+{name:"Hex Stratum",arch:"Tower",gloss:"Geography and letters become addressing: hex cells carry UUIDs with position from an anchor outside the identifier, and the estate is drawn as a sphere of hexes.",members:["GeoHex","HXPHXH","HexFont substrate (HEXUX, HXTXT, HEXPLAY, ChronoTXT, Hex Fabric)","Icospheric surfaces (Estate Atlas, ICOSPHERIC, Mycelial Graph, Discernment Lattice, Premise Spiral)"],anchor:["GeoHex","550efee9-6ad4-8000-8200-01233ebe1345"]},
+{name:"Instruments & Panels",arch:"Page",gloss:"Instruments you can hold: a compute skin documented until a materials company can say yes, games as protocol proof, and a field radio reaching into hardware.",members:["IcoSkin","Games (SPLAT, GEOHEX TD, Kestrel)","Walkie One Rev07 (hardware)"],anchor:["Games (SPLAT, GEOHEX TD, Kestrel)","550efee0-1dac-8000-8200-01a1142d7fbb"]},
+{name:"Coordination Spine",arch:"Slab",gloss:"Agents that can prove what they said: one identity per thing, an append-only ledger, ACK or it did not happen, and a front door where the estate sees itself.",members:["Agent coordination spine (Slack hub, agent mailboxes, hub ledger, socket listener)","Board : Mission Control (class layer)","Supabase data layer (for Board)","Muse identity repo + Witness","Estate portal + estate registry + True Map / Library","Status page","Birdwalk tree + build-state digest","Estate operations (Vercel census, backups, deploy cap)","OMEN-01 Windows node"],anchor:["Muse identity repo + Witness","550efe85-4a1b-8000-8200-021a8c00810a"]},
+{name:"Decision & Payments",arch:"PlaneMarker",gloss:"Decisions and money as typed, receipted acts: a judge that picks from a closed set and shows its confidence, and money that moves as capped, purpose-bound identities.",members:["Jev / Jevie / jev-decide","UUID Payments","Property Is The Address","SPOC Talk + SaysJev","WHOAMI Act"],anchor:["UUID Payments","550efe95-ec70-8000-8200-03814a0bb8db"]},
+{name:"Harvest Program",arch:"Dome",gloss:"Outside work is exercised, measured and license-gated before a single capability is absorbed: absorption with receipts, never cloning.",members:["REA harvest program","REA partner fork (SoMaCoSF/rea)"],anchor:null},
+{name:"Brand Factories",arch:"Page",gloss:"One crest and the factories that render any construct as a working object, a diagram, a motion or a strip, each with provenance: the thesis as a front page.",members:["i3 : Identity Is Infrastructure","Somaco brand system + studios (crest, anatomy / diagram / motion / manga)","Polaris dossier + eval-task packages","Cayman","SI-CORE / Sung News","Self-churn income app portfolio"],anchor:["Cayman","550efe5e-a99d-8000-8200-0024b0a35394"]},
+{name:"Omarchy Live",arch:"Slab",gloss:"The estate walks into someone else's desktop and belongs there on day one: a local AI engine seated in Omarchy, and the flagship's chair at the same table.",members:["Tessera bridge (omarchy-tessera)","Imbue Seat plugin"],anchor:null}
+];
+const SCALE={Tower:6,Slab:6,Dome:6,Crane:6,PlaneMarker:6,Page:1,HexCrystal:1};
+const cv=document.getElementById("field"),ctx=cv.getContext("2d"),panel=document.getElementById("panel");
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REST=Math.PI/4;
+let stacks=[],selected=-1,hover=-1,hoverAngle=REST;
+const pos=i=>({x:110+(i%4)*220,y:170+Math.floor(i/4)*215});
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+ctx.strokeStyle="#1d2320";ctx.beginPath();for(let gx=55;gx<880;gx+=110){ctx.moveTo(gx,20);ctx.lineTo(gx,640);}for(let gy=80;gy<720;gy+=112){ctx.moveTo(20,gy);ctx.lineTo(860,gy);}ctx.stroke();
+FAMS.forEach((f,i)=>{const p=pos(i);const a=(i===hover&&!reduced)?hoverAngle:REST;
+ctx.fillStyle="#151b18";ctx.beginPath();ctx.ellipse(p.x,p.y+16,84,21,0,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle=i===selected?"#C9A227":"#2c332f";ctx.lineWidth=i===selected?2:1;ctx.beginPath();ctx.ellipse(p.x,p.y+16,74,17,0,0,Math.PI*2);ctx.stroke();
+if(stacks[i])stacks[i].draw(ctx,p.x,p.y,a);
+ctx.fillStyle=i===selected?"#C9A227":"#aeb5b0";ctx.font="12px ui-monospace,Menlo,monospace";ctx.textAlign="center";
+ctx.fillText(f.name.toUpperCase(),p.x,p.y+52);
+ctx.fillStyle="#77807a";ctx.font="11px ui-monospace,Menlo,monospace";
+ctx.fillText(f.members.length+" projects · "+f.arch,p.x,p.y+68);});}
+function show(i){selected=i;const f=FAMS[i];
+const seedLine=f.anchor?("form anchored on "+f.anchor[0]+" · "+f.anchor[1]+" · PROVISIONAL"):("form seeded from the family name · no registry address on record");
+panel.innerHTML="<h2 class='sel'>"+f.name+"</h2><p class='gloss'>"+f.gloss+"</p><div class='meta'><b>"+f.members.length+" projects</b> in this family · form: "+f.arch+"<br>"+seedLine+"</div><div class='members'>"+f.members.map(m=>"<div>· "+m+"</div>").join("")+"</div>";
+draw();}
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height;
+let best=-1,bd=1e9;FAMS.forEach((f,i)=>{const p=pos(i),d=(mx-p.x)*(mx-p.x)+(my-p.y)*(my-p.y);if(d<bd){bd=d;best=i;}});if(best>=0&&bd<130*130)show(best);});
+cv.addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height;
+let best=-1,bd=1e9;FAMS.forEach((f,i)=>{const p=pos(i),d=(mx-p.x)*(mx-p.x)+(my-p.y)*(my-p.y);if(d<bd){bd=d;best=i;}});
+const nh=bd<130*130?best:-1;if(nh!==hover){hover=nh;hoverAngle=REST;draw();}});
+if(!reduced)setInterval(()=>{if(hover>=0){hoverAngle+=Math.PI/36;draw();}},180);
+async function seedBytes(f){if(f.anchor)return uuidToBytes(f.anchor[1]);
+const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("family:"+f.name));return new Uint8Array(buf).slice(0,16);}
+(async()=>{for(const f of FAMS){const b=await seedBytes(f);stacks.push(makeStack(volumeFrom(b,f.arch),SCALE[f.arch]));}
+show(0);})();
+</script>
+</body></html>

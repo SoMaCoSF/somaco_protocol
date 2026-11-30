@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE FLOW RAIL · somaco_protocol flagship iter-04</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0e0d; color: #d8dcd9; font-family: ui-monospace, Menlo, Consolas, monospace; padding: 28px 20px 20px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 22px; letter-spacing: 3px; font-weight: 700; }
+  .sub { color: #9aa39d; font-size: 13px; margin-top: 6px; line-height: 1.5; }
+  .sub b { color: #d8dcd9; }
+  canvas { display: block; width: 1240px; max-width: 100%; margin: 10px auto 0; }
+  #caption { min-height: 24px; font-size: 15px; text-align: center; margin-top: 6px; color: #e8ebe8; }
+  #idline { min-height: 20px; font-size: 13px; text-align: center; color: #9aa39d; margin-top: 2px; }
+  #idline .gold { color: #C9A227; }
+  .controls { text-align: center; margin-top: 12px; }
+  button { background: #161a19; color: #d8dcd9; border: 1px solid #3a403d; font: inherit; font-size: 14px; letter-spacing: 2px; padding: 9px 26px; cursor: pointer; margin: 0 6px; }
+  button:hover { border-color: #9aa39d; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .truth { border-top: 1px solid #262a30; margin-top: 18px; padding-top: 12px; font-size: 13px; line-height: 1.6; color: #b9bfba; }
+  .truth b { color: #d8dcd9; letter-spacing: 1px; }
+  footer { margin-top: 14px; font-size: 11px; color: #6d746f; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>THE FLOW RAIL</h1>
+  <p class="sub">One record rides the flow of PRD section 02: <b>record · typed identity · gate · witness · surface</b>, receipt at the witness exit. Every standing form on the rail is computed in this page from identity by the flagship engine. The traveller is seeded from the page UUID.</p>
+  <canvas id="cv" width="1240" height="580"></canvas>
+  <div id="caption">Press RUN: a plain record enters at RECORD.</div>
+  <div id="idline"></div>
+  <div class="controls">
+    <button id="run">RUN</button>
+    <button id="reset">RESET</button>
+  </div>
+  <p class="truth"><b>PROTOCOL TRUTH · PAGE-UUID section 6:</b> a record's identifier commits its class, its placement, and a hash of a content object that names its parent and hashes its content: any node can be verified against its parent and its content without asking any registry, and the walk continues downward as far as records exist.</p>
+  <footer id="foot">iter-04-flow-rail · single file, zero external assets · BYTES: 22626 · sources: PRD.md sections 02 and 05, docs/PAGE-UUID.md sections 1, 5, 6 · gold appears only at the receipt and the arrived state</footer>
+</div>
+<script>
+"use strict";
+/* ===== flagship engine subset, inlined verbatim in derivation semantics =====
+   identity to volume derivation, splitmix64 RNG order untouched.
+   Archetypes used: Slab, HexCrystal, Crane, Tower, Page (hires tables). */
+const MASK64 = (1n << 64n) - 1n;
+const PALETTE = [
+  [0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],
+  [168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]
+];
+const MAGENTA = [255,0,255,255];
+function colour(idx){ if(idx===0) return PALETTE[0]; return PALETTE[idx]||MAGENTA; }
+const BODIES = [1,2,3,8,9];
+function uuidToBytes(uuid){
+  const hex = String(uuid).replace(/-/g,"");
+  const out = new Uint8Array(16);
+  for(let i=0;i<16;i++) out[i]=parseInt(hex.substr(2*i,2),16);
+  return out;
+}
+function typeOf(u){
+  const b = u instanceof Uint8Array ? u : uuidToBytes(u);
+  return ((b[0]<<4)|(b[1]>>4)) & 0xfff;
+}
+class Rng {
+  constructor(seed){ this.state = BigInt(seed) & MASK64; }
+  nextU64(){
+    this.state = (this.state + 0x9e3779b97f4a7c15n) & MASK64;
+    let z = this.state;
+    z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & MASK64;
+    z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & MASK64;
+    return (z ^ (z >> 31n)) & MASK64;
+  }
+  range(n){ if(n===0) return 0; return Number(this.nextU64() % BigInt(n)); }
+  between(lo,hi){ return lo + this.range(hi-lo+1); }
+  chance(pct){ return this.range(100) < pct; }
+}
+function rotl64(x,r){ return ((x << BigInt(r)) | (x >> BigInt(64-r))) & MASK64; }
+function le64(bytes,off){ let v=0n; for(let i=7;i>=0;i--) v=(v<<8n)|BigInt(bytes[off+i]); return v; }
+const ARCHETYPES = { Tower:{discriminant:0x11}, Slab:{discriminant:0x22}, Dome:{discriminant:0x33}, Crane:{discriminant:0x44}, PlaneMarker:{discriminant:0x55}, Page:{discriminant:0x66}, HexCrystal:{discriminant:0x77} };
+function seedFrom(bytes, archetype){
+  const disc = ARCHETYPES[archetype].discriminant;
+  const lo = le64(bytes,0), hi = le64(bytes,8);
+  return (lo ^ rotl64(hi,23) ^ (BigInt(disc) << 56n)) & MASK64;
+}
+function archetypeForType(type){
+  if(type===0x551) return "Page";
+  if(type===0x559) return "HexCrystal";
+  if(type===0x550) return "Tower";
+  return "Slab";
+}
+class Volume {
+  constructor(w,d,h){ this.w=w; this.d=d; this.h=h; this.cells=new Uint8Array(w*d*h); }
+  idx(x,y,z){ return (z*this.d+y)*this.w+x; }
+  get(x,y,z){ if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return 0; return this.cells[this.idx(x,y,z)]; }
+  set(x,y,z,v){ if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return; this.cells[this.idx(x,y,z)]=v; }
+  filled(x,y,z){ return this.get(x,y,z)!==0; }
+  fillBox(x0,y0,x1,y1,z,v){
+    const yMax=Math.min(y1,this.d-1), xMax=Math.min(x1,this.w-1);
+    for(let y=y0;y<=yMax;y++) for(let x=x0;x<=xMax;x++) this.set(x,y,z,v);
+  }
+  fillColumn(x,y,z0,z1,v){ const zMax=Math.min(z1,this.h-1); for(let z=z0;z<=zMax;z++) this.set(x,y,z,v); }
+  topLayer(){
+    for(let z=this.h-1;z>=0;z--) for(let y=0;y<this.d;y++) for(let x=0;x<this.w;x++) if(this.filled(x,y,z)) return z;
+    return -1;
+  }
+}
+function genTower(rng,P){
+  const w=rng.between(P.w[0],P.w[1]), d=rng.between(P.d[0],P.d[1]), h=rng.between(P.h[0],P.h[1]);
+  const body=BODIES[rng.range(BODIES.length)];
+  const v=new Volume(w,d,h+P.alloc);
+  for(let z=0;z<h;z++){
+    const idx = z % P.bandPitch === P.bandPitch-1 ? 5 : body;
+    let inset=0;
+    if(P.taperLayers>0 && z>=h-P.taperLayers){ if(rng.chance(P.taperChance)) inset=P.taperStep*(z-(h-P.taperLayers)+1); }
+    else if(P.taperLayers===0 && z>=h-2){ if(rng.chance(50)) inset=1; }
+    if(inset===0 || (w>2*inset && d>2*inset)) v.fillBox(inset,inset,w-1-inset,d-1-inset,z,idx);
+  }
+  v.set(w>>1,d>>1,h,6);
+  if(rng.chance(70)){
+    const ah=rng.between(P.antenna[0],P.antenna[1]);
+    for(let z=h;z<h+ah;z++) v.set(w>>1,d>>1,z,6);
+    v.set(w>>1,d>>1,h+ah,4);
+  }
+  return v;
+}
+function genSlab(rng,P){
+  const w=rng.between(P.w[0],P.w[1]), d=rng.between(P.d[0],P.d[1]), h=rng.between(P.h[0],P.h[1]);
+  const body=BODIES[rng.range(BODIES.length)];
+  const v=new Volume(w,d,h+2);
+  for(let z=0;z<h;z++) v.fillBox(0,0,w-1,d-1,z, z===h-1?6:body);
+  const bw=rng.between(P.bw[0],P.bw[1]), bd=rng.between(P.bd[0],P.bd[1]);
+  const ox=rng.range(w-bw), oy=rng.range(d-bd);
+  v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h,body);
+  if(rng.chance(50)) v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h+1,6);
+  if(P.extraRoof){
+    if(rng.chance(40)){
+      const bw2=rng.between(P.bw[0],P.bw[1]), bd2=rng.between(P.bd[0],P.bd[1]);
+      const ox2=rng.range(w-bw2), oy2=rng.range(d-bd2);
+      v.fillBox(ox2,oy2,ox2+bw2-1,oy2+bd2-1,h,5);
+    }
+  }
+  return v;
+}
+function genCrane(rng,P){
+  const w=rng.between(P.w[0],P.w[1]), d=rng.between(P.d[0],P.d[1]), h=rng.between(P.h[0],P.h[1]);
+  const frame=6, accent=4;
+  const v=new Volume(w,d,h+1);
+  const leg=P.leg;
+  for(const lx of [0,w-leg]) for(const ly of [0,d-leg])
+    for(let yy=ly;yy<ly+leg;yy++) for(let xx=lx;xx<lx+leg;xx++) v.fillColumn(xx,yy,0,h-2,frame);
+  const braceRows = P.braces===2 ? [h>>2, h>>1] : [h>>1];
+  for(const bz of braceRows){
+    for(let x=0;x<w;x++){
+      const atEnd = leg===1 ? (x===0||x===w-1) : (x<leg||x>=w-leg);
+      if(atEnd) v.fillBox(x,0,x,d-1,bz,frame);
+    }
+  }
+  for(let x=0;x<w;x++){
+    for(let k=0;k<leg;k++){ v.set(x,k,h-1,frame); v.set(x,d-1-k,h-1,frame); }
+    v.set(x,d>>1,h-1,accent);
+  }
+  const tx=rng.between(2,w-3);
+  const drop=rng.between(P.drop[0],P.drop[1]);
+  for(let z=h-1-drop;z<h-1;z++) v.set(tx,d>>1,z,frame);
+  v.set(tx,d>>1,h-1-drop,accent);
+  v.set(tx,d>>1,h-2-drop,accent);
+  return v;
+}
+function genPage(rng){
+  const w=52, d=60;
+  const sheets=rng.between(44,64);
+  const body=BODIES[rng.range(BODIES.length)];
+  const v=new Volume(w,d,sheets+1);
+  for(let z=0;z<sheets;z++){
+    const isTop = z===sheets-1;
+    let inset = isTop?3:0, interior=7;
+    if(!isTop){
+      if(rng.chance(8)) interior=5;
+      else if(rng.chance(12)) interior=body;
+      if(rng.chance(20)) inset=1;
+    }
+    const edge = z%8===7 ? 2 : 1;
+    for(let y=inset;y<d-inset;y++) for(let x=inset;x<w-inset;x++){
+      const onEdge = x-inset<edge || y-inset<edge || x>=w-inset-edge || y>=d-inset-edge;
+      v.set(x,y,z, onEdge?6:interior);
+    }
+    if(isTop){
+      v.set(w-inset-3,inset,z,4); v.set(w-inset-2,inset,z,4); v.set(w-inset-1,inset,z,4);
+    }
+  }
+  return v;
+}
+function hexInside(dx,dy,r){
+  const ax=Math.abs(dx), ay=Math.abs(dy);
+  return ax<=r && ay<=r && ax+ay<=Math.floor(r*1.5);
+}
+function genHexCrystal(rng){
+  const size=2*rng.between(24,28)+1;
+  const H=rng.between(64,96);
+  const body=BODIES[rng.range(BODIES.length)];
+  const stepLen=rng.between(6,10);
+  const R=(size-1)>>1, c=R;
+  const v=new Volume(size,size,H+1);
+  const bandAt=(z)=>{
+    const marks=[Math.round(H*3/12),Math.round(H*6/12),Math.round(H*9/12),H-2];
+    return marks.includes(z) ? "glass" : marks.includes(z-1) ? "frame" : null;
+  };
+  const totalSteps=Math.ceil(H/stepLen);
+  for(let z=0;z<H;z++){
+    const step=Math.floor(z/stepLen);
+    let rz=R-Math.round((step*(R-1))/totalSteps);
+    if(z>=H-3) rz=Math.min(rz, H-1-z<=0?0:1);
+    if(rz<0) rz=0;
+    const band=bandAt(z);
+    for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+      const dx=x-c, dy=y-c;
+      if(!hexInside(dx,dy,rz)) continue;
+      const perimeter = !hexInside(dx+1,dy,rz)||!hexInside(dx-1,dy,rz)||!hexInside(dx,dy+1,rz)||!hexInside(dx,dy-1,rz);
+      let idx=body;
+      if(band==="glass"&&perimeter) idx=5;
+      else if(band==="frame"&&perimeter) idx=6;
+      v.set(x,y,z,idx);
+    }
+  }
+  v.set(c,c,H-1,4);
+  return v;
+}
+const PARAMS = { hires: {
+  Tower: { w:[48,58], d:[44,54], h:[64,92], alloc:6, bandPitch:4, taperLayers:4, taperChance:60, taperStep:2, antenna:[2,6] },
+  Slab: { w:[52,64], d:[36,48], h:[10,16], bw:[14,24], bd:[10,18], extraRoof:true },
+  Crane: { w:[52,60], d:[36,44], h:[48,70], leg:2, braces:2, drop:[10,20] }
+}};
+const GENERATORS = { Tower:genTower, Slab:genSlab, Crane:genCrane, Page:(rng)=>genPage(rng), HexCrystal:(rng)=>genHexCrystal(rng) };
+function volumeFromIdentity(bytes, archetype){
+  const b = bytes instanceof Uint8Array ? bytes : uuidToBytes(bytes);
+  const rng = new Rng(seedFrom(b, archetype));
+  if(archetype==="Page"||archetype==="HexCrystal") return GENERATORS[archetype](rng);
+  return GENERATORS[archetype](rng, PARAMS.hires[archetype]);
+}
+function sliceVolume(volume){
+  const top=volume.topLayer(), count=top+1, sw=volume.w, sh=volume.d;
+  const indices=new Uint8Array(count*sw*sh), rgba=new Uint8Array(count*sw*sh*4);
+  for(let z=0;z<count;z++) for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){
+    const idx=volume.get(x,y,z), p=z*sw*sh+y*sw+x;
+    indices[p]=idx;
+    if(idx!==0){ const c=colour(idx); rgba[p*4]=c[0]; rgba[p*4+1]=c[1]; rgba[p*4+2]=c[2]; rgba[p*4+3]=c[3]; }
+  }
+  return { sliceWidth:sw, sliceHeight:sh, count, indices, rgba };
+}
+const SQUASH=0.75, SPACING=1.0, FRAME_RGBA="rgb(38,42,48)";
+function quantizeAngle(angleRad, stepDeg){
+  const step=((stepDeg||5)*Math.PI)/180;
+  return Math.round(angleRad/step)*step;
+}
+function makeStack(volume, opts){
+  opts = opts||{};
+  const scale = opts.scale||4;
+  const slices = sliceVolume(volume);
+  const stack = { volume, slices, scale, count:slices.count, width:volume.w, depth:volume.d, height:volume.h, _sliceCanvases:null, _angleCache:new Map() };
+  const sw=slices.sliceWidth, sh=slices.sliceHeight;
+  stack._sliceCanvases=[];
+  for(let z=0;z<slices.count;z++){
+    const cv=document.createElement("canvas"); cv.width=sw; cv.height=sh;
+    const cx2=cv.getContext("2d");
+    const img=cx2.createImageData(sw,sh);
+    img.data.set(slices.rgba.subarray(z*sw*sh*4,(z+1)*sw*sh*4));
+    cx2.putImageData(img,0,0);
+    stack._sliceCanvases.push(cv);
+  }
+  function renderAngle(angleRad){
+    const q=quantizeAngle(angleRad,5), key=Math.round((q*180)/Math.PI);
+    if(stack._angleCache.has(key)) return stack._angleCache.get(key);
+    const cos=Math.cos(q), sin=Math.sin(q);
+    const ex=(Math.abs(sw*cos)+Math.abs(sh*sin))*scale;
+    const ey=(Math.abs(sw*sin)+Math.abs(sh*cos))*scale*SQUASH;
+    const liftTotal=Math.round((slices.count-1)*SPACING)*scale;
+    const pad=scale+2;
+    const cw=Math.ceil(ex)+pad*2, ch=Math.ceil(ey)+liftTotal+pad*2;
+    const anchorX=pad+Math.ceil(ex)/2, anchorY=pad+liftTotal+Math.ceil(ey)/2;
+    const cv=document.createElement("canvas"); cv.width=cw; cv.height=ch;
+    const ctx=cv.getContext("2d"); ctx.imageSmoothingEnabled=false;
+    const body=document.createElement("canvas"); body.width=cw; body.height=ch;
+    const btx=body.getContext("2d"); btx.imageSmoothingEnabled=false;
+    for(let z=0;z<slices.count;z++){
+      const lift=Math.round(z*SPACING)*scale;
+      btx.save(); btx.translate(anchorX,anchorY-lift); btx.scale(1,SQUASH); btx.rotate(q);
+      btx.drawImage(stack._sliceCanvases[z], (-sw*scale)/2, (-sh*scale)/2, sw*scale, sh*scale);
+      btx.restore();
+    }
+    const sil=document.createElement("canvas"); sil.width=cw; sil.height=ch;
+    const stx=sil.getContext("2d");
+    stx.drawImage(body,0,0);
+    stx.globalCompositeOperation="source-in"; stx.fillStyle=FRAME_RGBA; stx.fillRect(0,0,cw,ch);
+    for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+      if(dx===0&&dy===0) continue;
+      ctx.drawImage(sil, dx*scale, dy*scale);
+    }
+    ctx.drawImage(body,0,0);
+    const out={ canvas:cv, anchorX, anchorY };
+    stack._angleCache.set(key,out);
+    return out;
+  }
+  stack.renderAngle=renderAngle;
+  stack.draw=function(ctx,x,y,angleRad){
+    const r=renderAngle(angleRad||0);
+    ctx.drawImage(r.canvas, Math.round(x-r.anchorX), Math.round(y-r.anchorY));
+  };
+  return stack;
+}
+/* ===== end engine subset ===== */
+
+const PAGE_UUID = "551efea8-49e0-8200-8c00-0275da8b7094";
+const FLOW_UUID = "551efec3-5fdd-8302-8c00-0219d39643d9";
+const pageBytes = uuidToBytes(PAGE_UUID);
+const flowBytes = uuidToBytes(FLOW_UUID);
+
+/* Station assignment: RECORD Slab · TYPED IDENTITY HexCrystal · GATE Crane · WITNESS Tower · SURFACE Page */
+const STATIONS = [
+  { name:"RECORD",         arch:"Slab",       seed:pageBytes },
+  { name:"TYPED IDENTITY", arch:"HexCrystal", seed:pageBytes },
+  { name:"GATE",           arch:"Crane",      seed:pageBytes },
+  { name:"WITNESS",        arch:"Tower",      seed:pageBytes },
+  { name:"SURFACE",        arch:"Page",       seed:flowBytes }
+];
+const SCALE = 2, ANGLE = -0.52, BASE = 430;
+const XS = [124, 372, 620, 868, 1116];
+const stationStacks = STATIONS.map(s => makeStack(volumeFromIdentity(s.seed, s.arch), { scale: SCALE }));
+
+/* Traveller: plain grey block first, then its derived stack (type 0x551 to Page). */
+function plainVolume(){
+  const v = new Volume(14,14,7);
+  for(let z=0;z<7;z++) v.fillBox(0,0,13,13,z,1);
+  return v;
+}
+const plainStack = makeStack(plainVolume(), { scale: SCALE });
+const derivedStack = makeStack(volumeFromIdentity(pageBytes, archetypeForType(typeOf(pageBytes))), { scale: SCALE });
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const captionEl = document.getElementById("caption"), idEl = document.getElementById("idline");
+const GOLD = "#C9A227";
+
+const CAPTIONS = [
+  "RECORD: a record enters, a plain block with a name that says nothing yet.",
+  "TYPED IDENTITY: the name now carries its class inside itself, readable with no database and no network.",
+  "GATE: checked against its ceiling · the registry issues, never resolves.",
+  "WITNESS: the exit is receipted. The gold chip is the only gold on the rail.",
+  "SURFACE: the finished, addressed thing, arrived as itself."
+];
+const IDLINE_HTML = "traveller: " + PAGE_UUID + " · PROVISIONAL · type 0x551 · depth 2";
+const RECEIPT_HTML = " · <span class='gold'>RECEIPT e2250176</span>: sha256 prefix of the section 2 flow content hash, PAGE-UUID section 5";
+
+function stackTop(stack, y){
+  const r = stack.renderAngle(ANGLE);
+  return y - r.anchorY + 4;
+}
+function drawRail(){
+  ctx.strokeStyle = "#3a403d"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(30, BASE); ctx.lineTo(1210, BASE); ctx.stroke();
+  ctx.lineWidth = 1;
+  for(const x of XS){ ctx.beginPath(); ctx.moveTo(x, BASE-6); ctx.lineTo(x, BASE+6); ctx.stroke(); }
+}
+function drawLabels(active){
+  ctx.font = "13px ui-monospace, Menlo, monospace";
+  ctx.textAlign = "center";
+  STATIONS.forEach((s,i)=>{
+    ctx.fillStyle = i===active ? "#e8ebe8" : "#9aa39d";
+    ctx.fillText(s.name, XS[i], BASE+82);
+    ctx.fillStyle = "#6d746f";
+    ctx.fillText(s.arch, XS[i], BASE+100);
+  });
+}
+function drawChip(x, topY, drop){
+  const w=172, h=24;
+  const y = topY - 64 + drop*64;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, drop*1.6);
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(x-w/2, y, w, h);
+  ctx.fillStyle = "#0b0e0d";
+  ctx.font = "bold 12px ui-monospace, Menlo, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("RECEIPT · e2250176", x, y+16);
+  ctx.restore();
+}
+/* state: {x, y, formed, chip (0..1), gateFlash (bool), arrived} */
+function drawScene(st, activeIdx){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  stationStacks.forEach((sk,i)=> sk.draw(ctx, XS[i], BASE, ANGLE));
+  if(st.gateFlash){
+    ctx.save();
+    ctx.strokeStyle = st.flashOn ? "#8a94a0" : "#262a30";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(XS[2]-104, 96, 208, BASE-96);
+    ctx.restore();
+  }
+  drawRail();
+  const trav = st.formed ? derivedStack : plainStack;
+  trav.draw(ctx, st.x, st.y, ANGLE);
+  if(st.formed){
+    ctx.fillStyle = "#9aa39d";
+    ctx.font = "11px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("551efea8…7094", st.x, stackTop(trav, st.y) - 34 > 20 ? stackTop(trav, st.y) - 10 : 20);
+  }
+  if(st.chip > 0) drawChip(st.x, stackTop(trav, st.y), st.chip);
+  if(st.arrived){
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(st.x-56, BASE+8, 112, 3);
+  }
+  drawLabels(activeIdx);
+}
+
+/* Journey timeline, about 8 s. State is a pure function of elapsed ms. */
+const T_END = 8000;
+function stateAt(t){
+  const seg = (a,b)=> Math.max(0, Math.min(1, (t-a)/(b-a)));
+  const ease = f => f*f*(3-2*f);
+  if(t < 900)  return { st:{ x:XS[0], y:BASE, formed:false, chip:0, gateFlash:false, arrived:false }, cap:0 };
+  if(t < 2100){ const f=ease(seg(900,2100)); return { st:{ x:XS[0]+(XS[1]-XS[0])*f, y:BASE-Math.sin(f*Math.PI)*14, formed:false, chip:0, gateFlash:false, arrived:false }, cap:1 }; }
+  if(t < 2500) return { st:{ x:XS[1], y:BASE, formed:true, chip:0, gateFlash:false, arrived:false }, cap:1 };
+  if(t < 3700){ const f=ease(seg(2500,3700)); return { st:{ x:XS[1]+(XS[2]-XS[1])*f, y:BASE-Math.sin(f*Math.PI)*14, formed:true, chip:0, gateFlash:false, arrived:false }, cap:2 }; }
+  if(t < 4900) return { st:{ x:XS[2], y:BASE, formed:true, chip:0, gateFlash:true, flashOn:(Math.floor(t/220)%2===0), arrived:false }, cap:2 };
+  if(t < 6100){ const f=ease(seg(4900,6100)); return { st:{ x:XS[2]+(XS[3]-XS[2])*f, y:BASE-Math.sin(f*Math.PI)*14, formed:true, chip:0, gateFlash:false, arrived:false }, cap:3 }; }
+  if(t < 6900) return { st:{ x:XS[3], y:BASE, formed:true, chip:ease(seg(6100,6900)), gateFlash:false, arrived:false }, cap:3 };
+  if(t < 7800){ const f=ease(seg(6900,7800)); return { st:{ x:XS[3]+(XS[4]-XS[3])*f, y:BASE-Math.sin(f*Math.PI)*14, formed:true, chip:1, gateFlash:false, arrived:false }, cap:4 }; }
+  return { st:{ x:XS[4], y:BASE, formed:true, chip:1, gateFlash:false, arrived:true }, cap:4 };
+}
+function applyCaption(cap, formed, chip){
+  captionEl.textContent = CAPTIONS[cap];
+  idEl.innerHTML = formed ? IDLINE_HTML + (chip>=1 ? RECEIPT_HTML : "") : "";
+}
+
+const params = new URLSearchParams(location.search);
+const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let raf = null, t0 = 0, lastCap = -1;
+
+function drawFiveFrames(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle = "#262a30"; ctx.lineWidth = 1;
+  for(let i=1;i<5;i++){ ctx.beginPath(); ctx.moveTo(i*248, 20); ctx.lineTo(i*248, BASE+110); ctx.stroke(); }
+  const states = [
+    { formed:false, chip:0, arrived:false, gateFlash:false },
+    { formed:true,  chip:0, arrived:false, gateFlash:false },
+    { formed:true,  chip:0, arrived:false, gateFlash:true, flashOn:true },
+    { formed:true,  chip:1, arrived:false, gateFlash:false },
+    { formed:true,  chip:1, arrived:true,  gateFlash:false }
+  ];
+  states.forEach((s,i)=>{
+    stationStacks[i].draw(ctx, XS[i], BASE, ANGLE);
+    const trav = s.formed ? derivedStack : plainStack;
+    trav.draw(ctx, XS[i], BASE, ANGLE);
+    if(s.gateFlash){ ctx.strokeStyle="#8a94a0"; ctx.lineWidth=3; ctx.strokeRect(XS[i]-104, 96, 208, BASE-96); }
+    if(s.chip>0) drawChip(XS[i], stackTop(trav, BASE), 1);
+    if(s.arrived){ ctx.fillStyle=GOLD; ctx.fillRect(XS[i]-56, BASE+8, 112, 3); }
+  });
+  drawRail();
+  drawLabels(-1);
+  captionEl.textContent = "Reduced motion: the journey as five static frames. The receipt rides the last two, gold only there.";
+  idEl.innerHTML = IDLINE_HTML + RECEIPT_HTML;
+}
+
+function stopAnim(){ if(raf) cancelAnimationFrame(raf); raf = null; }
+function play(){
+  stopAnim();
+  t0 = performance.now(); lastCap = -1;
+  const tick = (now)=>{
+    const t = now - t0;
+    const { st, cap } = stateAt(Math.min(t, T_END));
+    drawScene(st, cap);
+    if(cap !== lastCap || t >= T_END){ applyCaption(cap, st.formed, st.chip); lastCap = cap; }
+    if(t < T_END) raf = requestAnimationFrame(tick); else raf = null;
+  };
+  raf = requestAnimationFrame(tick);
+}
+function reset(){
+  stopAnim();
+  const { st, cap } = stateAt(0);
+  drawScene(st, cap);
+  captionEl.textContent = "Press RUN: a plain record enters at RECORD.";
+  idEl.innerHTML = "";
+}
+
+const runBtn = document.getElementById("run"), resetBtn = document.getElementById("reset");
+runBtn.addEventListener("click", play);
+resetBtn.addEventListener("click", reset);
+
+if(reduced){
+  runBtn.disabled = true; resetBtn.disabled = true;
+  drawFiveFrames();
+} else if(params.get("still") === "1"){
+  const { st, cap } = stateAt(T_END);
+  drawScene(st, cap);
+  applyCaption(cap, st.formed, st.chip);
+} else {
+  reset();
+}
+</script>
+</body>
+</html>

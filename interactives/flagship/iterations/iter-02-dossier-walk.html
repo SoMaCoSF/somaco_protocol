@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Walk · SoMaCo Protocol Flagship · iter 02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0b0e0d; color: #d8dcd9; }
+  body {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    min-height: 100vh; display: flex; flex-direction: column;
+    padding: 18px 22px 12px;
+  }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 17px; font-weight: 600; letter-spacing: 0.14em; color: #eef1ee; }
+  .sub { font-size: 12px; color: #9aa39d; letter-spacing: 0.04em; }
+  .pos { margin-left: auto; font-size: 15px; color: #eef1ee; letter-spacing: 0.1em; }
+  main {
+    flex: 1; display: flex; gap: 22px; align-items: stretch;
+    margin-top: 14px; min-height: 0;
+  }
+  .stage {
+    flex: 1 1 auto; position: relative; min-width: 0;
+    background: #0e1211; border: 1px solid #232a27;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .stage canvas { max-width: 96%; max-height: 96%; }
+  .stage .arch {
+    position: absolute; left: 12px; bottom: 10px;
+    font-size: 11px; color: #77817a; letter-spacing: 0.12em;
+  }
+  aside {
+    flex: 0 0 372px; max-width: 372px;
+    background: #101413; border: 1px solid #232a27;
+    padding: 18px 18px 14px; display: flex; flex-direction: column;
+  }
+  .cardname { font-size: 19px; font-weight: 600; color: #ffffff; line-height: 1.25; word-break: break-word; }
+  .gloss { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: #cfd5d0; }
+  .prov {
+    display: inline-block; margin-top: 10px; padding: 2px 8px;
+    border: 1px solid #8a6d1d; color: #C9A227;
+    font-size: 11px; letter-spacing: 0.14em;
+  }
+  .reg {
+    display: inline-block; margin-top: 10px; padding: 2px 8px;
+    border: 1px solid #39423e; color: #9aa39d;
+    font-size: 11px; letter-spacing: 0.14em;
+  }
+  dl { margin-top: 16px; border-top: 1px solid #232a27; }
+  .row { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid #1b211e; }
+  dt { flex: 0 0 86px; font-size: 10.5px; letter-spacing: 0.12em; color: #77817a; padding-top: 2px; }
+  dd { flex: 1; font-size: 12.5px; line-height: 1.5; color: #e4e8e5; word-break: break-all; }
+  dd .dim { color: #9aa39d; word-break: normal; }
+  .nav { margin-top: auto; padding-top: 16px; display: flex; gap: 10px; }
+  button {
+    flex: 1; background: #161c1a; color: #eef1ee; border: 1px solid #39423e;
+    font: inherit; font-size: 13px; letter-spacing: 0.08em;
+    padding: 10px 0; cursor: pointer;
+  }
+  button:hover { border-color: #C9A227; color: #C9A227; }
+  button:focus-visible { outline: 2px solid #C9A227; outline-offset: 2px; }
+  .strip {
+    margin-top: 14px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    font-size: 10.5px; color: #77817a; letter-spacing: 0.06em;
+  }
+  .tick {
+    width: 15px; height: 15px; padding: 0; flex: 0 0 auto;
+    background: #161c1a; border: 1px solid #39423e; cursor: pointer;
+  }
+  .tick:hover { border-color: #d8dcd9; }
+  .tick.cur { background: #C9A227; border-color: #C9A227; }
+  .seg { color: #9aa39d; white-space: nowrap; }
+  .arrow { color: #4c554f; }
+  footer {
+    margin-top: 10px; font-size: 11px; color: #5f6963;
+    display: flex; gap: 18px; flex-wrap: wrap;
+  }
+  @media (max-width: 900px) {
+    main { flex-direction: column; }
+    aside { flex: 0 0 auto; max-width: none; }
+    .stage { min-height: 380px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DOSSIER WALK</h1>
+  <div class="sub">One record at a time · form derived in page from its own UUID · hires profile</div>
+  <div class="pos" id="pos">1 / 16</div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="stage"></canvas>
+    <div class="arch" id="arch"></div>
+  </div>
+  <aside>
+    <div class="cardname" id="cname"></div>
+    <div class="gloss" id="cgloss"></div>
+    <div><span id="cbadge"></span></div>
+    <dl id="cfields"></dl>
+    <div class="nav">
+      <button id="prev" type="button">← PREV</button>
+      <button id="next" type="button">NEXT →</button>
+    </div>
+  </aside>
+</main>
+
+<nav class="strip" id="strip" aria-label="Lineage of the walk"></nav>
+
+<footer>
+  <span>iter-02-dossier-walk.html · 22790 bytes · single file, zero external assets</span>
+  <span>Sources: PAGE-UUID.md §5 · IDENTITY-AND-MAILBOXES.md · flagship engine.js</span>
+  <span>Arrow keys walk the registry</span>
+</footer>
+
+<script>
+"use strict";
+/* Engine subset, inlined from flagship/engine.js with derivation semantics
+   and RNG call order unchanged: palette, splitmix64 RNG, seedFrom, Volume,
+   Tower / Page / HexCrystal generators (hires tables), slicing, makeStack. */
+const MASK64 = (1n << 64n) - 1n;
+const PALETTE = [
+  [0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],
+  [168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]
+];
+const MAGENTA = [255,0,255,255];
+function colour(idx){ if(idx===0) return PALETTE[0]; return PALETTE[idx]||MAGENTA; }
+const BODIES = [1,2,3,8,9];
+function uuidToBytes(uuid){
+  const hex = String(uuid).replace(/-/g,"");
+  const out = new Uint8Array(16);
+  for(let i=0;i<16;i++) out[i]=parseInt(hex.substr(2*i,2),16);
+  return out;
+}
+function typeOf(uuidOrBytes){
+  const b = uuidOrBytes instanceof Uint8Array ? uuidOrBytes : uuidToBytes(uuidOrBytes);
+  return ((b[0]<<4)|(b[1]>>4)) & 0xfff;
+}
+class Rng {
+  constructor(seed){ this.state = BigInt(seed) & MASK64; }
+  nextU64(){
+    this.state = (this.state + 0x9e3779b97f4a7c15n) & MASK64;
+    let z = this.state;
+    z = ((z ^ (z>>30n)) * 0xbf58476d1ce4e5b9n) & MASK64;
+    z = ((z ^ (z>>27n)) * 0x94d049bb133111ebn) & MASK64;
+    return (z ^ (z>>31n)) & MASK64;
+  }
+  range(n){ if(n===0) return 0; return Number(this.nextU64() % BigInt(n)); }
+  between(lo,hi){ return lo + this.range(hi-lo+1); }
+  chance(pct){ return this.range(100) < pct; }
+}
+function rotl64(x,r){ return ((x<<BigInt(r)) | (x>>BigInt(64-r))) & MASK64; }
+function le64(bytes,off){ let v=0n; for(let i=7;i>=0;i--) v=(v<<8n)|BigInt(bytes[off+i]); return v; }
+const ARCHETYPES = { Tower:{discriminant:0x11}, Page:{discriminant:0x66}, HexCrystal:{discriminant:0x77} };
+function seedFrom(bytes, archetype){
+  const disc = ARCHETYPES[archetype].discriminant;
+  const lo = le64(bytes,0), hi = le64(bytes,8);
+  return (lo ^ rotl64(hi,23) ^ (BigInt(disc)<<56n)) & MASK64;
+}
+function archetypeForType(type){
+  if(type===0x551) return "Page";
+  if(type===0x559) return "HexCrystal";
+  if(type===0x550) return "Tower";
+  return "Tower";
+}
+class Volume {
+  constructor(w,d,h){ this.w=w; this.d=d; this.h=h; this.cells=new Uint8Array(w*d*h); }
+  idx(x,y,z){ return (z*this.d+y)*this.w+x; }
+  get(x,y,z){
+    if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return 0;
+    return this.cells[this.idx(x,y,z)];
+  }
+  set(x,y,z,v){
+    if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return;
+    this.cells[this.idx(x,y,z)]=v;
+  }
+  filled(x,y,z){ return this.get(x,y,z)!==0; }
+  fillBox(x0,y0,x1,y1,z,v){
+    const yMax=Math.min(y1,this.d-1), xMax=Math.min(x1,this.w-1);
+    for(let y=y0;y<=yMax;y++) for(let x=x0;x<=xMax;x++) this.set(x,y,z,v);
+  }
+  topLayer(){
+    for(let z=this.h-1;z>=0;z--)
+      for(let y=0;y<this.d;y++)
+        for(let x=0;x<this.w;x++) if(this.filled(x,y,z)) return z;
+    return -1;
+  }
+}
+function genTower(rng,P){
+  const w=rng.between(P.w[0],P.w[1]);
+  const d=rng.between(P.d[0],P.d[1]);
+  const h=rng.between(P.h[0],P.h[1]);
+  const body=BODIES[rng.range(BODIES.length)];
+  const v=new Volume(w,d,h+P.alloc);
+  for(let z=0;z<h;z++){
+    const idx = z % P.bandPitch === P.bandPitch-1 ? 5 : body;
+    let inset=0;
+    if(P.taperLayers>0 && z>=h-P.taperLayers){
+      if(rng.chance(P.taperChance)) inset = P.taperStep*(z-(h-P.taperLayers)+1);
+    } else if(P.taperLayers===0 && z>=h-2){
+      if(rng.chance(50)) inset=1;
+    }
+    if(inset===0 || (w>2*inset && d>2*inset)){
+      v.fillBox(inset,inset,w-1-inset,d-1-inset,z,idx);
+    }
+  }
+  v.set(w>>1,d>>1,h,6);
+  if(rng.chance(70)){
+    const ah=rng.between(P.antenna[0],P.antenna[1]);
+    for(let z=h;z<h+ah;z++) v.set(w>>1,d>>1,z,6);
+    v.set(w>>1,d>>1,h+ah,4);
+  }
+  return v;
+}
+function genPage(rng){
+  const w=52, d=60;
+  const sheets=rng.between(44,64);
+  const body=BODIES[rng.range(BODIES.length)];
+  const v=new Volume(w,d,sheets+1);
+  for(let z=0;z<sheets;z++){
+    const isTop = z===sheets-1;
+    let inset = isTop ? 3 : 0;
+    let interior = 7;
+    if(!isTop){
+      if(rng.chance(8)) interior=5;
+      else if(rng.chance(12)) interior=body;
+      if(rng.chance(20)) inset=1;
+    }
+    const edge = z % 8 === 7 ? 2 : 1;
+    for(let y=inset;y<d-inset;y++){
+      for(let x=inset;x<w-inset;x++){
+        const onEdge = x-inset<edge || y-inset<edge || x>=w-inset-edge || y>=d-inset-edge;
+        v.set(x,y,z, onEdge ? 6 : interior);
+      }
+    }
+    if(isTop){
+      v.set(w-inset-3,inset,z,4);
+      v.set(w-inset-2,inset,z,4);
+      v.set(w-inset-1,inset,z,4);
+    }
+  }
+  return v;
+}
+function hexInside(dx,dy,r){
+  const ax=Math.abs(dx), ay=Math.abs(dy);
+  return ax<=r && ay<=r && ax+ay<=Math.floor(r*1.5);
+}
+function genHexCrystal(rng){
+  const size = 2*rng.between(24,28)+1;
+  const H = rng.between(64,96);
+  const body = BODIES[rng.range(BODIES.length)];
+  const stepLen = rng.between(6,10);
+  const R = (size-1)>>1;
+  const c = R;
+  const v = new Volume(size,size,H+1);
+  const bandAt = (z)=>{
+    const marks=[Math.round((H*3)/12),Math.round((H*6)/12),Math.round((H*9)/12),H-2];
+    return marks.includes(z) ? "glass" : marks.includes(z-1) ? "frame" : null;
+  };
+  const totalSteps = Math.ceil(H/stepLen);
+  for(let z=0;z<H;z++){
+    const step = Math.floor(z/stepLen);
+    let rz = R - Math.round((step*(R-1))/totalSteps);
+    if(z>=H-3) rz = Math.min(rz, H-1-z<=0 ? 0 : 1);
+    if(rz<0) rz=0;
+    const band = bandAt(z);
+    for(let y=0;y<size;y++){
+      for(let x=0;x<size;x++){
+        const dx=x-c, dy=y-c;
+        if(!hexInside(dx,dy,rz)) continue;
+        const perimeter = !hexInside(dx+1,dy,rz)||!hexInside(dx-1,dy,rz)||!hexInside(dx,dy+1,rz)||!hexInside(dx,dy-1,rz);
+        let idx=body;
+        if(band==="glass" && perimeter) idx=5;
+        else if(band==="frame" && perimeter) idx=6;
+        v.set(x,y,z,idx);
+      }
+    }
+  }
+  v.set(c,c,H-1,4);
+  return v;
+}
+const HIRES_TOWER = { w:[48,58], d:[44,54], h:[64,92], alloc:6, bandPitch:4, taperLayers:4, taperChance:60, taperStep:2, antenna:[2,6] };
+const GENERATORS = { Tower:(rng)=>genTower(rng,HIRES_TOWER), Page:(rng)=>genPage(rng), HexCrystal:(rng)=>genHexCrystal(rng) };
+function volumeFromIdentity(bytes, archetype){
+  const b = bytes instanceof Uint8Array ? bytes : uuidToBytes(bytes);
+  const rng = new Rng(seedFrom(b, archetype));
+  return GENERATORS[archetype](rng);
+}
+function sliceVolume(volume){
+  const top = volume.topLayer();
+  const count = top+1;
+  const sw = volume.w, sh = volume.d;
+  const indices = new Uint8Array(count*sw*sh);
+  const rgba = new Uint8Array(count*sw*sh*4);
+  for(let z=0;z<count;z++){
+    for(let y=0;y<sh;y++){
+      for(let x=0;x<sw;x++){
+        const idx = volume.get(x,y,z);
+        const p = z*sw*sh + y*sw + x;
+        indices[p]=idx;
+        if(idx!==0){
+          const c = colour(idx);
+          rgba[p*4]=c[0]; rgba[p*4+1]=c[1]; rgba[p*4+2]=c[2]; rgba[p*4+3]=c[3];
+        }
+      }
+    }
+  }
+  return { sliceWidth:sw, sliceHeight:sh, count, indices, rgba };
+}
+const SQUASH = 0.75, SPACING = 1.0, FRAME_RGBA = "rgb(38,42,48)";
+function quantizeAngle(angleRad, stepDeg){
+  const step = ((stepDeg||5)*Math.PI)/180;
+  return Math.round(angleRad/step)*step;
+}
+function makeStack(volume, opts){
+  const scale = (opts && opts.scale) || 4;
+  const slices = sliceVolume(volume);
+  const stack = { volume, slices, scale, count:slices.count, width:volume.w, depth:volume.d, height:volume.h, _angleCache:new Map() };
+  const sw = slices.sliceWidth, sh = slices.sliceHeight;
+  stack._sliceCanvases = [];
+  for(let z=0;z<slices.count;z++){
+    const cv=document.createElement("canvas");
+    cv.width=sw; cv.height=sh;
+    const cx2=cv.getContext("2d");
+    const img=cx2.createImageData(sw,sh);
+    img.data.set(slices.rgba.subarray(z*sw*sh*4,(z+1)*sw*sh*4));
+    cx2.putImageData(img,0,0);
+    stack._sliceCanvases.push(cv);
+  }
+  function renderAngle(angleRad){
+    const q = quantizeAngle(angleRad,5);
+    const key = Math.round((q*180)/Math.PI);
+    if(stack._angleCache.has(key)) return stack._angleCache.get(key);
+    const cos=Math.cos(q), sin=Math.sin(q);
+    const ex=(Math.abs(sw*cos)+Math.abs(sh*sin))*scale;
+    const ey=(Math.abs(sw*sin)+Math.abs(sh*cos))*scale*SQUASH;
+    const liftTotal=Math.round((slices.count-1)*SPACING)*scale;
+    const pad=scale+2;
+    const cw=Math.ceil(ex)+pad*2;
+    const ch=Math.ceil(ey)+liftTotal+pad*2;
+    const anchorX=pad+Math.ceil(ex)/2;
+    const anchorY=pad+liftTotal+Math.ceil(ey)/2;
+    const cv=document.createElement("canvas");
+    cv.width=cw; cv.height=ch;
+    const ctx=cv.getContext("2d");
+    ctx.imageSmoothingEnabled=false;
+    const body=document.createElement("canvas");
+    body.width=cw; body.height=ch;
+    const btx=body.getContext("2d");
+    btx.imageSmoothingEnabled=false;
+    for(let z=0;z<slices.count;z++){
+      const lift=Math.round(z*SPACING)*scale;
+      btx.save();
+      btx.translate(anchorX, anchorY-lift);
+      btx.scale(1,SQUASH);
+      btx.rotate(q);
+      btx.drawImage(stack._sliceCanvases[z], (-sw*scale)/2, (-sh*scale)/2, sw*scale, sh*scale);
+      btx.restore();
+    }
+    const sil=document.createElement("canvas");
+    sil.width=cw; sil.height=ch;
+    const stx=sil.getContext("2d");
+    stx.drawImage(body,0,0);
+    stx.globalCompositeOperation="source-in";
+    stx.fillStyle=FRAME_RGBA;
+    stx.fillRect(0,0,cw,ch);
+    for(let dy=-1;dy<=1;dy++){
+      for(let dx=-1;dx<=1;dx++){
+        if(dx===0&&dy===0) continue;
+        ctx.drawImage(sil, dx*scale, dy*scale);
+      }
+    }
+    ctx.drawImage(body,0,0);
+    const out={ canvas:cv, anchorX, anchorY };
+    stack._angleCache.set(key,out);
+    return out;
+  }
+  stack.renderAngle = renderAngle;
+  stack.draw = function(ctx,x,y,angleRad){
+    const r = renderAngle(angleRad||0);
+    ctx.drawImage(r.canvas, Math.round(x-r.anchorX), Math.round(y-r.anchorY));
+  };
+  return stack;
+}
+
+/* The walk: registry order from PAGE-UUID.md §2 and §5, then the two KIN
+   records from IDENTITY-AND-MAILBOXES.md §1. All UUIDs verified against
+   those documents before printing. */
+const ROOT = "550efe7c-aa06-8000-8200-03d4304b98db";
+const SITE = "550efe4c-3cb6-8000-8200-007f41bdf433";
+const PAGE = "551efea8-49e0-8200-8c00-0275da8b7094";
+const KIN_REPO = "559efef5-d8cd-8000-8200-0341203e5c3f";
+const PAGE_PARENT = { name:"site:build.somacosf.com", uuid:SITE };
+const SECTIONS = [
+  ["premise","THE PREMISE","551efe63-a5b9-8301-8c00-0236babb70f2","95e5de6e9551c676c0665b57009bd6ab8e2448e6db8a612488aae4ce8d5435ca"],
+  ["flow","THE FLOW","551efec3-5fdd-8302-8c00-0219d39643d9","e2250176268f02cf0758120c5e37077ed7e97394ff6b40dd64203d8d6c4d7434"],
+  ["schema","THE SCHEMA","551efe27-1fdb-8303-8c00-02b0f06a45de","be5fa653ab676f1fae21aa05f05bf382a8efe94fe90f685de622b4497ceb05c7"],
+  ["math","THE MATH","551efe40-dbc5-8304-8c00-0152d88abf05","487c4d263df7bd5435149ee525fd05411e75fdb94729a74e5746463f62598f6e"],
+  ["omarchy","OMARCHY LIVE","551efed6-1f86-8305-8c00-0292a8cc1c84","f04ad3a8ddffd35304882ee9f9cf91c29885b84371e50a8e34f8c3ff463aafaf"],
+  ["executable","ONE EXECUTABLE","551efe36-f3db-8306-8c00-03a6341fbc2c","c3560c854fa9f239a10eaae75b7c3d74bebe74f13eb121ca499fae766c8c0270"],
+  ["estate","THE ESTATE","551efe0f-3ada-8307-8c00-016018671cf9","3dfd27daa9cd473986d5254f35bd614471681604c0d1d4e58021faee319b4adf"],
+  ["proof","THE PROOF","551efeeb-8b72-8308-8c00-033b9c81a8d1","30455c39d566b3668a23ed32abf7c9a764df77a3e9bcc962f77dd681e0c49a66"],
+  ["room","THE ROOM","551efe29-a17d-8309-8c00-001b7eccc040","8d0c9df68221a50d8b9729b8ab2f5adc0ade69081b8076b365e919eec8620109"],
+  ["dna","THE DNA","551efe93-4615-830a-8c00-0260d90ca893","64707cb54f84a6ef81a79545593d0b0e5e821278fed2878636e3db4ad2226ae5"],
+  ["door","THE DOOR","551efeb0-1cf2-830b-8c00-0085b36d8c67","c3484577c7cf177f95635216091d28f839a85cca7fee174b7fd377bd5ee9981b"]
+];
+const STOPS = [
+  { name:"estate:somacosf", uuid:ROOT, kind:"SITE / root", badge:"REGISTRY RECORD",
+    placement:"depth 0 · root of the tree",
+    parent:null,
+    gloss:"The registry root record: the estate record that names every site in the tree below it." },
+  { name:"site:build.somacosf.com", uuid:SITE, kind:"SITE / site", badge:"REGISTRY RECORD · LIVE-200",
+    placement:"depth 1",
+    parent:{ name:"estate:somacosf", uuid:ROOT },
+    gloss:"The site record for build.somacosf.com: a registry record that names the pages filed under this site." },
+  { name:"page:build/index", uuid:PAGE, kind:"LAYER / page", badge:"PROVISIONAL",
+    placement:"depth 2 · domain 0 · generation 0 · ns 0xefe · prov 0x3 · sig 0",
+    parent:PAGE_PARENT,
+    gloss:"The build presentation page as a record in its own right: its tail commits to a content object naming its site parent and the hash of the whole page file." }
+];
+SECTIONS.forEach(function(s,i){
+  STOPS.push({
+    name:"section:" + s[0], uuid:s[2], kind:"LAYER / section", badge:"PROVISIONAL",
+    placement:"depth 3 · domain 0 · generation " + (i+1),
+    parent:{ name:"page:build/index", uuid:PAGE },
+    sha:s[3],
+    gloss:"Section " + (i+1) + " of the page, titled " + s[1] + ": a child record whose tail is derived from a content object containing the page UUID, so the child carries a hash commitment to its parent."
+  });
+});
+STOPS.push(
+  { name:"kin:muse-identity", uuid:KIN_REPO, kind:"KIN / identity repo", badge:"PROVISIONAL",
+    placement:"type 0x559 · ns 0xefe",
+    parent:{ name:"site:hxphxh.somacosf.com", uuid:null },
+    gloss:"The identity repo record: SoMaCoSF/muse-identity, the coordinating agent's own addressed home, holding its memory, mailboxes and identity record. Record state: SHIPPED, parent site live." },
+  { name:"kin:witness", uuid:"559efe16-e059-8000-8200-021a84f8ecb4", kind:"KIN / agent", badge:"PROVISIONAL",
+    placement:"type 0x559 · ns 0xefe · signal 0.5",
+    parent:{ name:"kin:muse-identity", uuid:KIN_REPO },
+    gloss:"The coordinating agent itself, recorded in the protocol it builds with: the roster witnesses, it never issues. Record state: IN BUILD." }
+);
+
+/* Precompute every form in page from its own UUID, hires profile, scale 5. */
+const stacks = STOPS.map(function(s){
+  const type = typeOf(s.uuid);
+  const arch = archetypeForType(type);
+  const vol = volumeFromIdentity(uuidToBytes(s.uuid), arch);
+  return { arch:arch, type:type, stack:makeStack(vol, { scale:5 }) };
+});
+
+const stage = document.getElementById("stage");
+const sctx = stage.getContext("2d");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = 0;
+let angle = Math.PI/4;
+
+const strip = document.getElementById("strip");
+const stripSegs = [["root",0],["site",1],["page",2]];
+let stripHTML = "";
+stripSegs.forEach(function(g){
+  stripHTML += '<span class="seg">' + g[0] + '</span><button class="tick" data-i="' + g[1] + '" aria-label="Go to ' + STOPS[g[1]].name + '"></button><span class="arrow">→</span>';
+});
+stripHTML += '<span class="seg">sections 1·11</span>';
+for(let i=0;i<11;i++){
+  stripHTML += '<button class="tick" data-i="' + (3+i) + '" aria-label="Go to ' + STOPS[3+i].name + '"></button>';
+}
+stripHTML += '<span class="arrow">→</span><span class="seg">kin</span>';
+stripHTML += '<button class="tick" data-i="14" aria-label="Go to kin:muse-identity"></button>';
+stripHTML += '<button class="tick" data-i="15" aria-label="Go to kin:witness"></button>';
+strip.innerHTML = stripHTML;
+const ticks = Array.prototype.slice.call(strip.querySelectorAll(".tick"));
+ticks.forEach(function(t){
+  t.addEventListener("click", function(){ go(parseInt(t.getAttribute("data-i"),10)); });
+});
+
+function hexType(t){ return "0x" + t.toString(16).padStart(3,"0"); }
+function show(){
+  const s = STOPS[cur], st = stacks[cur];
+  document.getElementById("pos").textContent = (cur+1) + " / " + STOPS.length;
+  document.getElementById("cname").textContent = s.name;
+  document.getElementById("cgloss").textContent = s.gloss;
+  const badge = document.getElementById("cbadge");
+  badge.textContent = s.badge;
+  badge.className = s.badge.indexOf("PROVISIONAL")===0 ? "prov" : "reg";
+  document.getElementById("arch").textContent =
+    "ARCHETYPE " + st.arch.toUpperCase() + " · TYPE " + hexType(st.type).toUpperCase() + " · " + st.stack.count + " SLICES";
+  let rows = "";
+  rows += '<div class="row"><dt>UUID</dt><dd>' + s.uuid + '</dd></div>';
+  rows += '<div class="row"><dt>TYPE</dt><dd>' + hexType(st.type) + ' <span class="dim">· ' + s.kind + '</span></dd></div>';
+  rows += '<div class="row"><dt>PLACEMENT</dt><dd>' + s.placement + '</dd></div>';
+  if(s.parent){
+    rows += '<div class="row"><dt>PARENT</dt><dd>' + s.parent.name +
+      (s.parent.uuid ? '<br>' + s.parent.uuid : ' <span class="dim">· parent UUID not printed in the source doc</span>') + '</dd></div>';
+  } else {
+    rows += '<div class="row"><dt>PARENT</dt><dd><span class="dim">none · this record is the root</span></dd></div>';
+  }
+  if(s.sha){
+    rows += '<div class="row"><dt>SHA256</dt><dd>' + s.sha.slice(0,12) + '… <span class="dim">· content hash prefix, full value in PAGE-UUID.md §5</span></dd></div>';
+  }
+  rows += '<div class="row"><dt>FORM</dt><dd><span class="dim">derived in page from this UUID · archetype ' + st.arch + ' · hires profile</span></dd></div>';
+  document.getElementById("cfields").innerHTML = rows;
+  ticks.forEach(function(t,i){ t.classList.toggle("cur", i===cur); });
+  draw();
+}
+function fitAndDraw(){
+  const r = stacks[cur].stack.renderAngle(angle);
+  stage.width = r.canvas.width;
+  stage.height = r.canvas.height;
+  sctx.clearRect(0,0,stage.width,stage.height);
+  sctx.drawImage(r.canvas,0,0);
+}
+function draw(){ fitAndDraw(); }
+function go(i){
+  cur = ((i % STOPS.length) + STOPS.length) % STOPS.length;
+  show();
+}
+document.getElementById("prev").addEventListener("click", function(){ go(cur-1); });
+document.getElementById("next").addEventListener("click", function(){ go(cur+1); });
+document.addEventListener("keydown", function(e){
+  if(e.key==="ArrowRight"){ go(cur+1); e.preventDefault(); }
+  else if(e.key==="ArrowLeft"){ go(cur-1); e.preventDefault(); }
+});
+show();
+if(!reduced){
+  let last = null;
+  function tick(ts){
+    if(last===null) last = ts;
+    angle += ((ts-last)/1000) * 0.1; /* one full turn in about 63 seconds */
+    last = ts;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

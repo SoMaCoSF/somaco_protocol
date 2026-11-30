@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLAGSHIP · The Iteration Gallery · SoMaCo</title>
+<style>
+  :root{
+    --bg:#0b0e0d; --panel:#121614; --panel2:#171c1a; --line:#26302a;
+    --ink:#d8dcd4; --dim:#9aa79d; --faint:#6d7a70;
+    --gold:#C9A227; --teal:#2e7d5f; --mono:"DejaVu Sans Mono",ui-monospace,monospace;
+    --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 22px 64px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--teal)}
+  h1{font-size:34px;line-height:1.15;margin:10px 0 6px;font-weight:650}
+  .gloss{font-size:17px;color:var(--ink);max-width:72ch;margin:0 0 6px}
+  .sub{color:var(--dim);max-width:78ch;margin:0 0 22px}
+  .idblock{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 30px}
+  .idblock .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--faint)}
+  .uuid{font-family:var(--mono);font-size:19px;color:var(--gold);word-break:break-all}
+  .idmeta{font-family:var(--mono);font-size:12px;color:var(--dim);word-break:break-all}
+  .prov{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--bg);background:var(--gold);border-radius:3px;padding:1px 6px;vertical-align:2px;margin-left:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;height:200px;object-fit:cover;object-position:top center;display:block;background:#000;border-bottom:1px solid var(--line)}
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .num{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.16em}
+  h2{font-size:19px;margin:0;font-weight:650}
+  .meta{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .cuuid{font-family:var(--mono);font-size:11.5px;color:var(--ink);word-break:break-all}
+  .diff{color:var(--dim);font-size:14px;margin:0}
+  .cannot{border-top:1px dashed var(--line);padding-top:8px;font-size:13.5px;color:var(--ink)}
+  .cannot .lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#c96a5e;display:block;margin-bottom:2px}
+  .open{margin-top:auto;padding-top:6px}
+  .open a{color:var(--gold);font-family:var(--mono);font-size:12.5px;text-decoration:none}
+  .open a:hover{text-decoration:underline}
+  .secondviews{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .secondviews a{color:var(--dim)}
+  footer{margin-top:38px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  footer .lab{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--faint)}
+  footer p{margin:6px 0;color:var(--dim);font-size:14px}
+  footer a{color:var(--gold);font-family:var(--mono);font-size:12.5px;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .foot{margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">SOMACO · FLAGSHIP · THE ITERATION GALLERY</div>
+  <h1>Seven ways to walk the same estate, each in one small file.</h1>
+  <p class="gloss">This gallery is a workshop, not a trophy wall. Every entry is a single self-contained HTML file at or under 36,566 bytes, the exact size of kestrel45.html, the estate's 36K proof. Every form on every page is computed in the browser from an identifier: nothing is a picture of a thing, each thing draws itself from its own address. Every entry also carries one line naming what it cannot do. The founder picks the flagship from these, with the failures in view.</p>
+  <p class="sub">All seven iterations are children of this gallery record, and each child carries its parent inside its own tail: recompute a child's tail from a content object naming any other parent and it will not match. The registry is REGISTRY.md beside this file; the mint reproduces with flagship-mint.py.</p>
+
+  <div class="idblock">
+    <div class="lab">THIS GALLERY · page:build/flagship · type 0x551 · depth 2</div>
+    <div class="uuid">551efe5a-2fec-8200-8c00-034904b8940f<span class="prov">PROVISIONAL</span></div>
+    <div class="idmeta">parent · site:build.somacosf.com · 550efe4c-3cb6-8000-8200-007f41bdf433</div>
+    <div class="idmeta">manifest sha256 · 5a79a8a2cdeeabffb687102e86a28fd90c58e08d2ff2d947cc3566aca2c63471</div>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <img src="shots/iter-01.png" alt="Estate Field: twelve family stacks standing in a field">
+      <div class="body">
+        <div class="num">01 · ESTATE FIELD</div>
+        <h2>The census as a field of forms</h2>
+        <div class="meta">iter-01-estate-field.html · 19,167 bytes · budget 36,566</div>
+        <div class="cuuid">551efe74-4084-8301-8c00-0241c5a1ea1a · PROVISIONAL</div>
+        <p class="diff">Opens the batch: breadth over depth, the whole census as a field of family forms.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>A field of forms cannot show what any project does or whether it works: every stack is a shape derived from an identity, so the field teaches the estate's shape and scale but nothing about the state, quality, or truth of the work inside any family.</div>
+        <div class="open"><a href="iterations/iter-01-estate-field.html">OPEN THE ITERATION →</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-02.png" alt="Dossier Walk: one large tower stack beside its record card">
+      <div class="body">
+        <div class="num">02 · DOSSIER WALK</div>
+        <h2>One record at a time, at full size</h2>
+        <div class="meta">iter-02-dossier-walk.html · 22,790 bytes · budget 36,566</div>
+        <div class="cuuid">551efebd-a280-8302-8c00-01b827dcc515 · PROVISIONAL</div>
+        <p class="diff">Trades the field's breadth for one record at a time: the depth of a single dossier, walked through the whole registry tree.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>The walk shows sixteen records one at a time, so the lineage it claims, parent committing to child by hash, is never visible as a structure: you see each node alone and must take the strip at the bottom on faith that the order is a tree.</div>
+        <div class="open"><a href="iterations/iter-02-dossier-walk.html">OPEN THE ITERATION →</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-03.png" alt="The De-Slice: the page stack whole, then separated into layers">
+      <div class="body">
+        <div class="num">03 · THE DE-SLICE</div>
+        <h2>One page, taken apart twice</h2>
+        <div class="meta">iter-03-de-slice.html · 15,236 bytes · budget 36,566</div>
+        <div class="cuuid">551efe4c-6ef0-8303-8c00-038ae5c7d58d · PROVISIONAL</div>
+        <p class="diff">Stops walking records and opens one up: the page decomposed into its layers, then into its fields.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>This page cannot make a slice into a section: the de-slice is a visual rhyme between two different decompositions of the page, and no arrangement of the stack turns its layers and its children into the same thing.</div>
+        <div class="open"><a href="iterations/iter-03-de-slice.html">OPEN THE ITERATION →</a> <span class="secondviews">· <a href="shots/iter-03-c.png">second view: the fields</a></span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-04.png" alt="The Flow Rail: five station stacks on a rail">
+      <div class="body">
+        <div class="num">04 · THE FLOW RAIL</div>
+        <h2>A record's journey, station by station</h2>
+        <div class="meta">iter-04-flow-rail.html · 22,626 bytes · budget 36,566</div>
+        <div class="cuuid">551efed9-485d-8304-8c00-00d1b8997213 · PROVISIONAL</div>
+        <p class="diff">Adds time: a record in motion through the five stations, checked at the gate, receipted at the witness.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>The rail shows a record being checked, but it cannot show the check itself: the ceiling comparison and the registry's refusal to resolve happen offstage, so the gate is a pause and a flash standing in for a verification the page never performs.</div>
+        <div class="open"><a href="iterations/iter-04-flow-rail.html">OPEN THE ITERATION →</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-05.png" alt="Says Field: two place stacks with gold cap voxels">
+      <div class="body">
+        <div class="num">05 · SAYS FIELD</div>
+        <h2>Places as stacks, occupants as links</h2>
+        <div class="meta">iter-05-says-field.html · 11,340 bytes · budget 36,566</div>
+        <div class="cuuid">551efefe-00d0-8305-8c00-0016e17a184c · PROVISIONAL</div>
+        <p class="diff">Narrows to one family and one doctrine: places as stacks, occupants as gold-cap links, linked and never merged.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>this field cannot show the occupant as its own living record: the occupant appears only as a gold cap and a census line, never as a stack with an address of its own standing beside the place it occupies.</div>
+        <div class="open"><a href="iterations/iter-05-says-field.html">OPEN THE ITERATION →</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-06.png" alt="The Chain: a line of linked slab blocks">
+      <div class="body">
+        <div class="num">06 · THE CHAIN</div>
+        <h2>The ledger, drawn as what it is</h2>
+        <div class="meta">iter-06-the-chain.html · 15,367 bytes · budget 36,566</div>
+        <div class="cuuid">551efe79-5e77-8306-8c00-02e65c729a04 · PROVISIONAL</div>
+        <p class="diff">Turns from the things to the proof about the things: the delivery ledger as one linked line of slabs, 280 records, sweep-verified 1680/0.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>this page cannot show what any single record actually delivered: 274 records are present only as anonymous mini blocks, so the chain's integrity is visible but its contents are not.</div>
+        <div class="open"><a href="iterations/iter-06-the-chain.html">OPEN THE ITERATION →</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="shots/iter-07.png" alt="The Descent: the page stack at the top floor">
+      <div class="body">
+        <div class="num">07 · THE DESCENT · PRIME'S THESIS</div>
+        <h2>Depth you travel, not depth you are told</h2>
+        <div class="meta">iter-07-the-descent.html · 14,761 bytes · budget 36,566</div>
+        <div class="cuuid">551efee7-d621-8307-8c00-022ac2ea95ef · PROVISIONAL</div>
+        <p class="diff">Prime's thesis: everything inside one identity, travelled downward from the page to the bits.</p>
+        <div class="cannot"><span class="lab">CANNOT DO</span>The Descent lets you travel the depth, but travel is not verification: the visitor descends through forms derived from the identifiers and never once recomputes a tail or a hash, so the one act that would make the commitment real, checking, is the one thing this piece only describes.</div>
+        <div class="open"><a href="iterations/iter-07-the-descent.html">OPEN THE ITERATION →</a> <span class="secondviews">· <a href="shots/iter-07-bits.png">second view: the bits</a></span></div>
+      </div>
+    </article>
+
+  </div>
+
+  <footer>
+    <div class="lab">UNDER ALL OF IT · THE ENGINE</div>
+    <p>Every form in this gallery was drawn by one engine, in the visitor's browser, from the identifier alone: engine.js (25,069 bytes), a port of the estate's rustgis-sprite crate whose derivation matches the Rust original byte for byte on the test set (parity 15/15; the crate's own suite passes 8/8). The hi-res profile is the founder's correction to the first, charm-scale try: footprints of 48 to 64 voxels, stacks of up to 96 slices, drawn at 4 to 6 times size.</p>
+    <p><a href="engine-test.html">OPEN THE ENGINE TEST →</a> · <a href="shots/engine-test.png">the test frame at 45 degrees</a> · <a href="REGISTRY.md">REGISTRY.md</a> · <a href="NOTES.md">build notes</a></p>
+  </footer>
+
+  <div class="foot">FLAGSHIP GALLERY · minted 2026-11-29 · all identifiers PROVISIONAL · production minting waits on the founder's three rulings · no part of this gallery is deployed; it is staged for the founder's tap</div>
+
+</div>
+</body>
+</html>

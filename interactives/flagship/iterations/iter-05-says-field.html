@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAYS FIELD · iter 05</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e0d;color:#d8dcd9;font-family:ui-monospace,Menlo,Consolas,monospace;padding:22px 26px}
+h1{font-size:21px;letter-spacing:.14em;color:#eef1ee}
+.gloss{font-size:14px;line-height:1.55;max-width:880px;margin-top:8px;color:#c9cfc9}
+.gloss b{color:#fff}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid #2c332f;padding:7px 11px;font-size:12px;background:#111514}
+.chip b{color:#fff;font-size:15px}
+.legend{font-size:12.5px;color:#c9cfc9;border-left:3px solid #C9A227;padding:6px 10px;margin:10px 0 14px;background:#111514;max-width:880px}
+canvas{display:block;background:#0e1210;border:1px solid #232926;max-width:100%}
+.labels{display:flex;max-width:1180px}
+.lab{flex:1;text-align:center;font-size:12.5px;padding:7px 4px;color:#aeb6ae}
+.lab b{color:#eef1ee;display:block;font-size:13.5px}
+#panel{margin-top:14px;border:1px solid #2c332f;background:#111514;padding:14px 16px;max-width:880px;font-size:13px;line-height:1.65}
+#panel h2{font-size:16px;color:#fff;margin-bottom:6px}
+#panel .row{color:#c9cfc9}
+#panel .row b{color:#eef1ee}
+.uuid{word-break:break-all;color:#9fd8cf}
+footer{margin-top:16px;font-size:11.5px;color:#7d867d}
+button{background:#1a201d;color:#d8dcd9;border:1px solid #39423c;font-family:inherit;font-size:12px;padding:6px 12px;cursor:pointer;margin-top:10px}
+</style></head><body>
+<h1>SAYS FIELD</h1>
+<p class="gloss"><b>What this means:</b> every Says place is its own addressed stack, and its occupant is a separate record that sits on top as a link, never folded into the place. Place and occupant are <b>linked, never merged</b>: the gold cap is the link, the stack underneath is the place alone.</p>
+<div class="counts">
+<span class="chip">says family custom domains · <b>56</b> · vercel census, counted live 2026-11-29</span>
+<span class="chip">itemized Says projects placed here · <b>2</b> · counted from census.md, Says and Vox family</span>
+<span class="chip">registry addressed · <b>2</b> · name seeded · <b>0</b></span>
+</div>
+<p class="legend">gold cap · the occupant link · the occupant is a separate record, linked, never merged</p>
+<canvas id="cv" width="1180" height="460"></canvas>
+<div class="labels"><div class="lab"><b>Says Network (all cities)</b>city surface · Tower · click the stack</div><div class="lab"><b>SonomaSays + Vox / voxel IMBUUID</b>vox twin · HexCrystal · click the stack</div></div>
+<div id="panel"><h2>Select a place</h2><p class="row">Click a stack to read its place record: name, gloss, address, and the occupant row the census supports. The field turns slowly and turns on selection.</p></div>
+<footer>iter-05-says-field · single file · zero external assets · forms derived in page from registry identity · 11340 bytes total</footer>
+<script>
+"use strict";
+const PALETTE=[[0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],[168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]];
+const BODIES=[1,2,3,8,9],MASK64=(1n<<64n)-1n;
+function colour(i){return i===0?PALETTE[0]:(PALETTE[i]||[255,0,255,255]);}
+class Rng{constructor(s){this.state=BigInt(s)&MASK64;}nextU64(){this.state=(this.state+0x9e3779b97f4a7c15n)&MASK64;let z=this.state;z=((z^(z>>30n))*0xbf58476d1ce4e5b9n)&MASK64;z=((z^(z>>27n))*0x94d049bb133111ebn)&MASK64;return(z^(z>>31n))&MASK64;}range(n){return n===0?0:Number(this.nextU64()%BigInt(n));}between(a,b){return a+this.range(b-a+1);}chance(p){return this.range(100)<p;}}
+function rotl(x,r){return((x<<BigInt(r))|(x>>BigInt(64-r)))&MASK64;}
+function le64(b,o){let v=0n;for(let i=7;i>=0;i--)v=(v<<8n)|BigInt(b[o+i]);return v;}
+const DISC={Tower:0x11,HexCrystal:0x77};
+function seedFrom(b,a){return(le64(b,0)^rotl(le64(b,8),23)^(BigInt(DISC[a])<<56n))&MASK64;}
+function uuidBytes(u){const h=u.replace(/-/g,""),o=new Uint8Array(16);for(let i=0;i<16;i++)o[i]=parseInt(h.substr(2*i,2),16);return o;}
+async function nameSeed(name){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("place:"+name));return new Uint8Array(buf).slice(0,16);}
+class Volume{constructor(w,d,h){this.w=w;this.d=d;this.h=h;this.cells=new Uint8Array(w*d*h);}idx(x,y,z){return(z*this.d+y)*this.w+x;}get(x,y,z){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return 0;return this.cells[this.idx(x,y,z)];}set(x,y,z,v){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return;this.cells[this.idx(x,y,z)]=v;}fillBox(x0,y0,x1,y1,z,v){for(let y=y0;y<=Math.min(y1,this.d-1);y++)for(let x=x0;x<=Math.min(x1,this.w-1);x++)this.set(x,y,z,v);}topLayer(){for(let z=this.h-1;z>=0;z--)for(let y=0;y<this.d;y++)for(let x=0;x<this.w;x++)if(this.get(x,y,z))return z;return -1;}}
+function genTower(rng){const w=rng.between(48,58),d=rng.between(44,54),h=rng.between(64,92),body=BODIES[rng.range(5)],v=new Volume(w,d,h+6);
+for(let z=0;z<h;z++){const idx=z%4===3?5:body;let inset=0;if(z>=h-4){if(rng.chance(60))inset=2*(z-(h-4)+1);}if(inset===0||(w>2*inset&&d>2*inset))v.fillBox(inset,inset,w-1-inset,d-1-inset,z,idx);}
+v.set(w>>1,d>>1,h,6);if(rng.chance(70)){const ah=rng.between(2,6);for(let z=h;z<h+ah;z++)v.set(w>>1,d>>1,z,6);v.set(w>>1,d>>1,h+ah,4);}return v;}
+function hexIn(dx,dy,r){const ax=Math.abs(dx),ay=Math.abs(dy);return ax<=r&&ay<=r&&ax+ay<=Math.floor(r*1.5);}
+function genHex(rng){const size=2*rng.between(24,28)+1,H=rng.between(64,96),body=BODIES[rng.range(5)],stepLen=rng.between(6,10),R=(size-1)>>1,c=R,v=new Volume(size,size,H+1),total=Math.ceil(H/stepLen);
+const band=z=>[Math.round(H*3/12),Math.round(H*6/12),Math.round(H*9/12),H-2].includes(z)?"g":[Math.round(H*3/12),Math.round(H*6/12),Math.round(H*9/12),H-2].includes(z-1)?"f":null;
+for(let z=0;z<H;z++){let rz=R-Math.round((Math.floor(z/stepLen)*(R-1))/total);if(z>=H-3)rz=Math.min(rz,H-1-z<=0?0:1);if(rz<0)rz=0;const b=band(z);
+for(let y=0;y<size;y++)for(let x=0;x<size;x++){const dx=x-c,dy=y-c;if(!hexIn(dx,dy,rz))continue;const per=!hexIn(dx+1,dy,rz)||!hexIn(dx-1,dy,rz)||!hexIn(dx,dy+1,rz)||!hexIn(dx,dy-1,rz);let i=body;if(b==="g"&&per)i=5;else if(b==="f"&&per)i=6;v.set(x,y,z,i);}}
+v.set(c,c,H-1,4);return v;}
+function volumeFrom(bytes,arch){const rng=new Rng(seedFrom(bytes,arch));return arch==="Tower"?genTower(rng):genHex(rng);}
+function addCap(v){for(let i=0;i<v.cells.length;i++)if(v.cells[i]===4)v.cells[i]=6;const t=v.topLayer();v.set(v.w>>1,v.d>>1,t+1,4);}
+const SQUASH=0.75;
+function sliceVol(v){const top=v.topLayer(),n=top+1,sw=v.w,sh=v.d,rgba=new Uint8Array(n*sw*sh*4);
+for(let z=0;z<n;z++)for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const idx=v.get(x,y,z),p=z*sw*sh+y*sw+x;if(idx){const c=colour(idx);rgba[p*4]=c[0];rgba[p*4+1]=c[1];rgba[p*4+2]=c[2];rgba[p*4+3]=255;}}return{sw,sh,n,rgba};}
+function makeStack(volume,scale){const sl=sliceVol(volume),cvs=[];
+for(let z=0;z<sl.n;z++){const cv=document.createElement("canvas");cv.width=sl.sw;cv.height=sl.sh;const cx=cv.getContext("2d"),im=cx.createImageData(sl.sw,sl.sh);im.data.set(sl.rgba.subarray(z*sl.sw*sl.sh*4,(z+1)*sl.sw*sl.sh*4));cx.putImageData(im,0,0);cvs.push(cv);}
+const cache=new Map();
+function render(angle){const q=Math.round(angle/(Math.PI/36))*(Math.PI/36),key=Math.round(q*180/Math.PI);if(cache.has(key))return cache.get(key);
+const cos=Math.cos(q),sin=Math.sin(q),ex=(Math.abs(sl.sw*cos)+Math.abs(sl.sh*sin))*scale,ey=(Math.abs(sl.sw*sin)+Math.abs(sl.sh*cos))*scale*SQUASH,lift=Math.round(sl.n-1)*scale,pad=scale+2,cw=Math.ceil(ex)+pad*2,ch=Math.ceil(ey)+lift+pad*2,ax=pad+Math.ceil(ex)/2,ay=pad+lift+Math.ceil(ey)/2;
+const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+const body=document.createElement("canvas");body.width=cw;body.height=ch;const bx=body.getContext("2d");bx.imageSmoothingEnabled=false;
+for(let z=0;z<sl.n;z++){bx.save();bx.translate(ax,ay-Math.round(z)*scale);bx.scale(1,SQUASH);bx.rotate(q);bx.drawImage(cvs[z],-sl.sw*scale/2,-sl.sh*scale/2,sl.sw*scale,sl.sh*scale);bx.restore();}
+const sil=document.createElement("canvas");sil.width=cw;sil.height=ch;const sx=sil.getContext("2d");sx.drawImage(body,0,0);sx.globalCompositeOperation="source-in";sx.fillStyle="rgb(38,42,48)";sx.fillRect(0,0,cw,ch);
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(dx||dy)ctx.drawImage(sil,dx*scale,dy*scale);}
+ctx.drawImage(body,0,0);const out={canvas:cv,ax,ay};cache.set(key,out);return out;}
+return{render};}
+const PLACES=[
+{name:"Says Network (all cities)",arch:"Tower",kind:"city surface",uuid:"550efede-ad33-8000-8200-02ea002b74e4",gloss:"Every city gets the same addressing system, so a place in Sonoma and a place in Austin are citizens of one map: 11 root cities, 79 deployed URLs, 2,108 places (measured 2026-11-18)",occ:"occupant · not itemized in the census"},
+{name:"SonomaSays + Vox / voxel IMBUUID",arch:"HexCrystal",kind:"vox twin",uuid:"550efe7e-fdc8-8000-8200-033ade93b50b",gloss:"One voxel, one IMBUUID: a place and its occupant are linked, never merged · and a winery\u2019s voxel opens a purchasing menu where the wine\u2019s identity is the SKU",occ:"occupant · the census names a winery: \u201ca winery\u2019s voxel opens a purchasing menu where the wine\u2019s identity is the SKU\u201d"}];
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),panel=document.getElementById("panel");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stacks=[],sel=-1,angle=Math.PI/4,target=Math.PI/4,boxes=[];
+async function init(){for(const p of PLACES){let bytes;p.seedNote="registry address on record";if(p.uuid)bytes=uuidBytes(p.uuid);else{bytes=await nameSeed(p.name);p.seedNote="form seeded from the place name · no registry address on record";}const vol=volumeFrom(bytes,p.arch);addCap(vol);p.stack=makeStack(vol,2.4);stacks.push(p);}draw();if(!reduced)requestAnimationFrame(tick);}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle="#1d2420";for(let gx=0;gx<cv.width;gx+=40){ctx.beginPath();ctx.moveTo(gx,375);ctx.lineTo(gx-160,460);ctx.stroke();}
+boxes=[];const pos=[{x:295,y:415},{x:885,y:415}];
+stacks.forEach((p,i)=>{const r=p.stack.render(angle);const dx=Math.round(pos[i].x-r.ax),dy=Math.round(pos[i].y-r.ay);ctx.drawImage(r.canvas,dx,dy);boxes.push({x:dx,y:dy,w:r.canvas.width,h:r.canvas.height});
+if(i===sel){ctx.strokeStyle="#C9A227";ctx.lineWidth=2;ctx.strokeRect(dx-3,dy-3,r.canvas.width+6,r.canvas.height+6);}});}
+let last=0;function tick(t){if(t-last>50){angle+=0.006;if(sel>=0)angle+=0.01;draw();last=t;}requestAnimationFrame(tick);}
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*(cv.width/r.width),my=(e.clientY-r.top)*(cv.height/r.height);
+for(let i=0;i<boxes.length;i++){const b=boxes[i];if(mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h){sel=i;const p=stacks[i];
+panel.innerHTML="<h2>"+p.name+"</h2><p class=row><b>gloss · </b>"+p.gloss+"</p><p class=row><b>address · </b>"+(p.uuid?"<span class=uuid>"+p.uuid+"</span>":"form seeded from the place name · no registry address on record")+"</p><p class=row><b>"+p.occ+"</b></p><p class=row>form · "+p.arch+" · "+p.kind+" · gold cap at the top is the occupant link only</p>";
+draw();return;}}});
+init();
+</script></body></html>

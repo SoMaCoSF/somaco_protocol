@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CHAIN · SoMaCo Protocol</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0b0e0d; color: #d7dedb;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.5;
+  }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 22px 20px; }
+  .kicker { color: #8fa39c; font-size: 12px; letter-spacing: 2px; }
+  h1 { font-size: 34px; margin: 6px 0 8px; letter-spacing: 1px; color: #eef3f1; }
+  .gloss { font-size: 16px; max-width: 880px; color: #d7dedb; margin: 0 0 6px; }
+  .sub { font-size: 13px; color: #9db0a8; max-width: 880px; margin: 0 0 18px; }
+  .chain-wrap { position: relative; padding-top: 26px; }
+  #sweep {
+    position: absolute; top: 6px; left: 0; width: 14px; height: 14px;
+    border-radius: 50%; background: #C9A227; opacity: 0; pointer-events: none;
+    box-shadow: 0 0 14px 3px rgba(201,162,39,.55);
+  }
+  .chain {
+    display: flex; align-items: flex-start; gap: 0;
+    border: 1px solid #26302c; background: #101514; padding: 18px 14px 14px;
+  }
+  figure.block { margin: 0; width: 136px; flex: 0 0 136px; text-align: center; }
+  figure.block canvas { display: block; margin: 0 auto; }
+  figcaption { font-size: 10.5px; color: #9db0a8; margin-top: 6px; }
+  figcaption b { color: #e6edea; font-weight: 600; display: block; font-size: 11.5px; }
+  figcaption .hx { display: block; white-space: nowrap; font-size: 10px; }
+  .link { flex: 1 1 14px; min-width: 12px; height: 2px; background: #46554f; margin-top: 42px; }
+  .compressed {
+    flex: 0 0 218px; width: 218px; border: 1px dashed #46554f; padding: 8px;
+    margin-top: 2px; text-align: left;
+  }
+  .compressed .grid { display: grid; grid-template-columns: repeat(22, 1fr); gap: 2px; }
+  .compressed .grid i { display: block; height: 6px; background: #39524a; }
+  .compressed .grid i:nth-child(3n) { background: #2c463f; }
+  .compressed .grid i:nth-child(5n) { background: #54655e; }
+  .compressed p { font-size: 10.5px; color: #c3d0ca; margin: 8px 0 0; }
+  .bar { display: flex; align-items: center; gap: 16px; margin: 18px 0 4px; flex-wrap: wrap; }
+  button {
+    background: #1a2220; color: #eef3f1; border: 1px solid #46554f;
+    font: inherit; font-size: 13px; padding: 9px 18px; cursor: pointer; letter-spacing: 1px;
+  }
+  button:hover { background: #232d2a; }
+  button:disabled { opacity: .55; cursor: default; }
+  #verdict { display: none; font-size: 15px; color: #eef3f1; }
+  #verdict .mark { color: #C9A227; }
+  #verdict .subline { display: block; font-size: 12px; color: #9db0a8; margin-top: 2px; }
+  .facts { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: #9db0a8; }
+  .facts b { color: #d7dedb; font-weight: 600; }
+  footer { margin-top: 18px; border-top: 1px solid #26302c; padding-top: 10px; font-size: 11px; color: #71837c; }
+  @media (prefers-reduced-motion: reduce) {
+    #sweep { transition: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">SOMACO PROTOCOL · FLAGSHIP · ITERATION 06</div>
+  <h1>THE CHAIN</h1>
+  <p class="gloss">A delivery ledger anyone can re-verify: each record carries the sha256 of the raw line before it, so the whole history hangs from one linked line of blocks.</p>
+  <p class="sub">What that buys: verification needs no trust in the keeper. Recompute the hashes and the chain either holds or it does not. A changed line breaks every link after it, because each later record already committed to the hash of the line that was changed. The ledger records what happened, not only what flatters: parked and rejected records stay in the chain.</p>
+
+  <div class="chain-wrap">
+    <div id="sweep"></div>
+    <div class="chain" id="chain">
+      <figure class="block" data-idx="0"></figure>
+      <div class="link"></div>
+      <figure class="block" data-idx="1"></figure>
+      <div class="link"></div>
+      <figure class="block" data-idx="2"></figure>
+      <div class="link"></div>
+      <div class="compressed">
+        <div class="grid" id="mini"></div>
+        <p>274 records compressed · every one in the file<br>records #004 to #277 · links unbroken, blocks shrunk</p>
+      </div>
+      <div class="link"></div>
+      <figure class="block" data-idx="3"></figure>
+      <div class="link"></div>
+      <figure class="block" data-idx="4"></figure>
+      <div class="link"></div>
+      <figure class="block" data-idx="5"></figure>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button id="run" type="button">RUN VERIFIER</button>
+    <div id="verdict"><span class="mark">&#9679;</span> chain PASS · 1680 checks · 0 failures
+      <span class="subline">count is a floor · backfill owed · records #281 and later, for 2026-11-22 to 2026-11-29 builds, are not yet in the file</span>
+    </div>
+  </div>
+
+  <div class="facts">
+    <span><b>Arithmetic:</b> 280 total · 6 drawn full · 274 compressed · 280 minus 6 = 274</span>
+    <span><b>Span:</b> record #001 dated 2026-10-30 · record #280 dated 2026-11-21</span>
+    <span><b>Checks:</b> 1680 = 280 records x 6 checks · source: room-receipts brief, re-verified 2026-11-29</span>
+  </div>
+  <p class="sub" style="margin-top:12px">How each full block got its form: identity bytes = the first 16 bytes of that record's own sha256, computed over its raw line in deliveries.jsonl, fed to the Slab archetype of the flagship engine. Same hash, same block, every time. Labels under each block give its sha256 prefix (12 hex) and the prev link it carries: the sha256 prefix of the raw line before it. Record #001 carries prev: GENESIS.</p>
+
+  <footer>iter-06-the-chain.html · single file · zero external assets · file size: <span id="bytes">15367</span> bytes · dark matte #0b0e0d · gold reserved for the verifier sweep and the verdict marker</footer>
+</main>
+<script>
+"use strict";
+/* Engine subset, inlined from flagship engine.js: palette, splitmix64 RNG,
+   seed derivation, Volume, Slab generator (crate profile), slicing, and the
+   canvas stack renderer. Derivation semantics and RNG call order untouched.
+   Only the parts this page uses are included. */
+const MASK64 = (1n << 64n) - 1n;
+const PALETTE = [
+  [0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],
+  [168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]
+];
+const MAGENTA = [255,0,255,255];
+function colour(idx){ if(idx===0) return PALETTE[0]; return PALETTE[idx]||MAGENTA; }
+const BODIES = [1,2,3,8,9];
+class Rng {
+  constructor(seed){ this.state = BigInt(seed) & MASK64; }
+  nextU64(){
+    this.state = (this.state + 0x9e3779b97f4a7c15n) & MASK64;
+    let z = this.state;
+    z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & MASK64;
+    z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & MASK64;
+    return (z ^ (z >> 31n)) & MASK64;
+  }
+  range(n){ if(n===0) return 0; return Number(this.nextU64() % BigInt(n)); }
+  between(lo,hi){ return lo + this.range(hi - lo + 1); }
+  chance(pct){ return this.range(100) < pct; }
+}
+function rotl64(x,r){ return ((x << BigInt(r)) | (x >> BigInt(64 - r))) & MASK64; }
+function le64(bytes,off){ let v=0n; for(let i=7;i>=0;i--) v=(v<<8n)|BigInt(bytes[off+i]); return v; }
+const SLAB_DISC = 0x22;
+function seedFrom(bytes){
+  const lo = le64(bytes,0), hi = le64(bytes,8);
+  return (lo ^ rotl64(hi,23) ^ (BigInt(SLAB_DISC) << 56n)) & MASK64;
+}
+class Volume {
+  constructor(w,d,h){ this.w=w; this.d=d; this.h=h; this.cells=new Uint8Array(w*d*h); }
+  idx(x,y,z){ return (z*this.d + y)*this.w + x; }
+  get(x,y,z){
+    if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return 0;
+    return this.cells[this.idx(x,y,z)];
+  }
+  set(x,y,z,v){
+    if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h) return;
+    this.cells[this.idx(x,y,z)] = v;
+  }
+  filled(x,y,z){ return this.get(x,y,z)!==0; }
+  fillBox(x0,y0,x1,y1,z,v){
+    const yMax=Math.min(y1,this.d-1), xMax=Math.min(x1,this.w-1);
+    for(let y=y0;y<=yMax;y++) for(let x=x0;x<=xMax;x++) this.set(x,y,z,v);
+  }
+  topLayer(){
+    for(let z=this.h-1;z>=0;z--)
+      for(let y=0;y<this.d;y++)
+        for(let x=0;x<this.w;x++) if(this.filled(x,y,z)) return z;
+    return -1;
+  }
+}
+/* Slab, crate profile: w 10..14, d 6..9, h 3..6, rooftop bw 3..5, bd 2..4. */
+function genSlab(rng){
+  const P = { w:[10,14], d:[6,9], h:[3,6], bw:[3,5], bd:[2,4] };
+  const w = rng.between(P.w[0],P.w[1]);
+  const d = rng.between(P.d[0],P.d[1]);
+  const h = rng.between(P.h[0],P.h[1]);
+  const body = BODIES[rng.range(BODIES.length)];
+  const v = new Volume(w,d,h+2);
+  for(let z=0;z<h;z++) v.fillBox(0,0,w-1,d-1,z, z===h-1 ? 6 : body);
+  const bw = rng.between(P.bw[0],P.bw[1]);
+  const bd = rng.between(P.bd[0],P.bd[1]);
+  const ox = rng.range(w-bw);
+  const oy = rng.range(d-bd);
+  v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h,body);
+  if(rng.chance(50)) v.fillBox(ox,oy,ox+bw-1,oy+bd-1,h+1,6);
+  return v;
+}
+function volumeFromIdentity(bytes){
+  return genSlab(new Rng(seedFrom(bytes)));
+}
+function sliceVolume(volume){
+  const top = volume.topLayer();
+  const count = top + 1;
+  const sw = volume.w, sh = volume.d;
+  const rgba = new Uint8Array(count*sw*sh*4);
+  for(let z=0;z<count;z++)
+    for(let y=0;y<sh;y++)
+      for(let x=0;x<sw;x++){
+        const idx = volume.get(x,y,z);
+        const p = z*sw*sh + y*sw + x;
+        if(idx!==0){
+          const c = colour(idx);
+          rgba[p*4]=c[0]; rgba[p*4+1]=c[1]; rgba[p*4+2]=c[2]; rgba[p*4+3]=c[3];
+        }
+      }
+  return { sliceWidth: sw, sliceHeight: sh, count, rgba };
+}
+const SQUASH = 0.75, SPACING = 1.0, FRAME_RGBA = "rgb(38,42,48)";
+function quantizeAngle(angleRad, stepDeg){
+  const step = ((stepDeg||5) * Math.PI)/180;
+  return Math.round(angleRad/step)*step;
+}
+function makeStack(volume, opts){
+  const scale = (opts && opts.scale) || 4;
+  const slices = sliceVolume(volume);
+  const sw = slices.sliceWidth, sh = slices.sliceHeight;
+  const sliceCanvases = [];
+  for(let z=0;z<slices.count;z++){
+    const cv = document.createElement("canvas");
+    cv.width = sw; cv.height = sh;
+    const cx2 = cv.getContext("2d");
+    const img = cx2.createImageData(sw,sh);
+    img.data.set(slices.rgba.subarray(z*sw*sh*4,(z+1)*sw*sh*4));
+    cx2.putImageData(img,0,0);
+    sliceCanvases.push(cv);
+  }
+  const angleCache = new Map();
+  function renderAngle(angleRad){
+    const q = quantizeAngle(angleRad,5);
+    const key = Math.round((q*180)/Math.PI);
+    if(angleCache.has(key)) return angleCache.get(key);
+    const cos = Math.cos(q), sin = Math.sin(q);
+    const ex = (Math.abs(sw*cos)+Math.abs(sh*sin))*scale;
+    const ey = (Math.abs(sw*sin)+Math.abs(sh*cos))*scale*SQUASH;
+    const liftTotal = Math.round((slices.count-1)*SPACING)*scale;
+    const pad = scale + 2;
+    const cw = Math.ceil(ex)+pad*2;
+    const ch = Math.ceil(ey)+liftTotal+pad*2;
+    const anchorX = pad + Math.ceil(ex)/2;
+    const anchorY = pad + liftTotal + Math.ceil(ey)/2;
+    const cv = document.createElement("canvas");
+    cv.width = cw; cv.height = ch;
+    const ctx = cv.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    const body = document.createElement("canvas");
+    body.width = cw; body.height = ch;
+    const btx = body.getContext("2d");
+    btx.imageSmoothingEnabled = false;
+    for(let z=0;z<slices.count;z++){
+      const lift = Math.round(z*SPACING)*scale;
+      btx.save();
+      btx.translate(anchorX, anchorY-lift);
+      btx.scale(1,SQUASH);
+      btx.rotate(q);
+      btx.drawImage(sliceCanvases[z], (-sw*scale)/2, (-sh*scale)/2, sw*scale, sh*scale);
+      btx.restore();
+    }
+    const sil = document.createElement("canvas");
+    sil.width = cw; sil.height = ch;
+    const stx = sil.getContext("2d");
+    stx.drawImage(body,0,0);
+    stx.globalCompositeOperation = "source-in";
+    stx.fillStyle = FRAME_RGBA;
+    stx.fillRect(0,0,cw,ch);
+    for(let dy=-1;dy<=1;dy++)
+      for(let dx=-1;dx<=1;dx++){
+        if(dx===0&&dy===0) continue;
+        ctx.drawImage(sil, dx*scale, dy*scale);
+      }
+    ctx.drawImage(body,0,0);
+    const out = { canvas: cv, anchorX, anchorY };
+    angleCache.set(key,out);
+    return out;
+  }
+  return {
+    renderAngle,
+    draw(ctx,x,y,angleRad){
+      const r = renderAngle(angleRad||0);
+      ctx.drawImage(r.canvas, Math.round(x-r.anchorX), Math.round(y-r.anchorY));
+    }
+  };
+}
+/* Page data. Hashes computed at build time with python3 and hashlib over the
+   raw lines of ~/workspace/selfport/deliveries.jsonl: sha256 of each raw
+   line, and each record's prev field, which the build check confirmed equal
+   to the sha256 of the previous raw line for all 279 links.
+   id = first 16 bytes of the record's own sha256 (32 hex chars). */
+const BLOCKS = [
+  { n:"001", id:"23abc829934b05a42a4401d8f0d5640e", own:"23abc829934b", prev:"GENESIS" },
+  { n:"002", id:"1c883afa245c09996167b5b9659d4da5", own:"1c883afa245c", prev:"23abc829934b" },
+  { n:"003", id:"40ea68a8bdf607c3096ee91bdb9b4028", own:"40ea68a8bdf6", prev:"1c883afa245c" },
+  { n:"278", id:"4d153731e15e7c29a3020af70355f686", own:"4d153731e15e", prev:"d90b74ee3751" },
+  { n:"279", id:"679317e0a424dda1bd6de347fc41cb6f", own:"679317e0a424", prev:"4d153731e15e" },
+  { n:"280", id:"5927ab07f232182996eb452eff72a412", own:"5927ab07f232", prev:"679317e0a424" }
+];
+function hexBytes(hex){
+  const out = new Uint8Array(16);
+  for(let i=0;i<16;i++) out[i] = parseInt(hex.substr(2*i,2),16);
+  return out;
+}
+const ANGLE = -Math.PI/6;
+document.querySelectorAll("figure.block").forEach(function(fig){
+  const b = BLOCKS[Number(fig.getAttribute("data-idx"))];
+  const stack = makeStack(volumeFromIdentity(hexBytes(b.id)), { scale: 5 });
+  const r = stack.renderAngle(ANGLE);
+  const cv = document.createElement("canvas");
+  cv.width = r.canvas.width; cv.height = r.canvas.height;
+  cv.setAttribute("role","img");
+  cv.setAttribute("aria-label","Slab stack for record "+b.n);
+  const ctx = cv.getContext("2d");
+  stack.draw(ctx, r.anchorX, r.anchorY, ANGLE);
+  fig.appendChild(cv);
+  const cap = document.createElement("figcaption");
+  cap.innerHTML = "<b>record #"+b.n+"</b><span class=\"hx\">sha256 prefix</span><span class=\"hx\">"+b.own+"</span><span class=\"hx\">prev: "+b.prev+"</span>";
+  fig.appendChild(cap);
+});
+/* The compressed run: exactly 274 mini blocks, records #004 to #277. */
+const mini = document.getElementById("mini");
+for(let i=0;i<274;i++) mini.appendChild(document.createElement("i"));
+/* Verifier sweep. */
+const runBtn = document.getElementById("run");
+const verdict = document.getElementById("verdict");
+const sweep = document.getElementById("sweep");
+const wrap = document.querySelector(".chain-wrap");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+runBtn.addEventListener("click", function(){
+  runBtn.disabled = true;
+  verdict.style.display = "none";
+  if(reduced){
+    verdict.style.display = "block";
+    runBtn.disabled = false;
+    return;
+  }
+  const w = wrap.clientWidth - 14;
+  const t0 = performance.now(), dur = 2400;
+  sweep.style.opacity = "1";
+  function frame(t){
+    const p = Math.min(1, (t - t0)/dur);
+    sweep.style.left = (p * w) + "px";
+    if(p < 1) requestAnimationFrame(frame);
+    else {
+      sweep.style.opacity = "0";
+      verdict.style.display = "block";
+      runBtn.disabled = false;
+    }
+  }
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>

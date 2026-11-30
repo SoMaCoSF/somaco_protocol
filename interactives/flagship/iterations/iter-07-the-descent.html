@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Descent · page:build/index · PROVISIONAL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e0d;color:#d8dcd9;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+header{padding:18px 22px 10px;border-bottom:1px solid #232826}
+h1{font-size:20px;letter-spacing:.14em;color:#eef1ee}
+.sub{color:#9aa39d;font-size:12px;margin-top:4px}
+.gold{color:#C9A227}
+#wrap{display:flex;min-height:560px}
+nav#rail{width:168px;flex:0 0 168px;border-right:1px solid #232826;padding:18px 12px;display:flex;flex-direction:column;gap:8px}
+nav#rail button{background:#121615;color:#9aa39d;border:1px solid #2a302d;padding:10px 8px;text-align:left;font:inherit;font-size:12px;letter-spacing:.08em;cursor:pointer}
+nav#rail button.cur{color:#C9A227;border-color:#C9A227}
+nav#rail .hint{color:#6d766f;font-size:11px;margin-top:10px}
+main{flex:1;padding:20px 24px;overflow:hidden}
+.floor{display:none}
+.floor.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.gloss{font-size:17px;color:#eef1ee;max-width:640px}
+.receipt{color:#9aa39d;font-size:12px;margin-top:10px;word-break:break-all;max-width:680px}
+canvas{display:block;margin:8px auto}
+.ctl{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.ctl button,.pick button{background:#171b1a;color:#d8dcd9;border:1px solid #39413d;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-width:700px}
+.pick button.sel{color:#C9A227;border-color:#C9A227}
+.grid11{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:860px;margin:0 auto}
+.cell{width:150px;text-align:center}
+.cell .lab{font-size:11px;color:#c9cdc9}
+.cell .lab b{color:#eef1ee}
+#bitbar{display:flex;width:100%;height:92px;border:1px solid #39413d;margin:18px 0 6px}
+#bitbar div{border-right:1px solid #0b0e0d;overflow:hidden;padding:6px 4px;font-size:10px;color:#0b0e0d}
+#bitbar div span{display:block;font-size:11px;font-weight:700}
+#dec{font-size:12.5px;color:#d8dcd9;max-width:760px;word-break:break-all}
+footer{border-top:1px solid #232826;padding:12px 22px;color:#6d766f;font-size:11px}
+input[type=range]{width:280px;accent-color:#C9A227}
+@media(prefers-reduced-motion:reduce){.floor{animation:none}}
+body.static .floor{display:block;border-top:1px solid #232826;padding:18px 0}
+body.static nav#rail button.cur{color:#C9A227}
+</style></head><body>
+<header><h1>THE DESCENT</h1><div class="sub">One identity, four floors down. The protocol depth is something you travel, not something you are told. All identifiers PROVISIONAL.</div></header>
+<div id="wrap">
+<nav id="rail" aria-label="Floors">
+<button data-f="0">FLOOR 0 · PAGE</button>
+<button data-f="1">FLOOR 1 · SECTIONS</button>
+<button data-f="2">FLOOR 2 · ONE SECTION</button>
+<button data-f="3">FLOOR 3 · THE BITS</button>
+<div class="hint">Descend: buttons, arrow keys, or scroll steps.</div>
+</nav>
+<main>
+<section class="floor" id="f0">
+<p class="gloss">A page on this estate is a record, not a file.</p>
+<canvas id="c0" width="620" height="430"></canvas>
+<p class="receipt">page:build/index · PROVISIONAL<br>UUID 551efea8-49e0-8200-8c00-0275da8b7094 · type 0x551 · depth 2<br>Whole page sha256 4e5c7627… (prefix of 4e5c76272fc6c6793d063856e5adfe3868e77625852980af911a8af87533aa20)<br>Parent site:build 550efe4c-3cb6-8000-8200-007f41bdf433</p>
+</section>
+<section class="floor" id="f1">
+<p class="gloss">Every child carries its parent inside its own tail.</p>
+<div class="grid11" id="grid11"></div>
+<p class="receipt">Receipt: tail = low42(sha256(canon(content naming the parent))). Each section child above is derived in this page from its own child UUID. All PROVISIONAL.</p>
+</section>
+<section class="floor" id="f2">
+<p class="gloss">A section is one content object, and its hash is its receipt.</p>
+<div class="pick" id="pick"></div>
+<canvas id="c2" width="620" height="470"></canvas>
+<div class="ctl"><label>Slice spacing <input type="range" id="sp" min="1" max="6" step="0.1" value="1"></label></div>
+<p class="receipt" id="r2"></p>
+</section>
+<section class="floor" id="f3">
+<p class="gloss">Nothing here is stored anywhere else; the address is the whole story the bits can tell.</p>
+<div class="pick" id="pick3"></div>
+<div id="bitbar"></div>
+<p id="dec"></p>
+<p class="receipt">Close: decode proves class, placement, and commitment; it does not prove authorship, and every code here is PROVISIONAL.</p>
+</section>
+<div class="ctl"><button id="up">▲ Up</button><button id="dn">▼ Descend</button></div>
+</main></div>
+<footer>iter-07 · THE DESCENT · Forms computed in page from the UUIDs · Exact size: <span id="bytes">14761</span> bytes · PROVISIONAL</footer>
+<script>
+"use strict";
+/* Engine subset: Page archetype only. RNG order untouched from engine.js. */
+const MASK64=(1n<<64n)-1n,PAL=[[0,0,0,0],[96,108,120,255],[44,122,116,255],[150,84,52,255],[201,162,39,255],[168,196,200,255],[38,42,48,255],[232,236,238,255],[110,88,160,255],[70,130,76,255]],BOD=[1,2,3,8,9];
+const col=i=>i===0?PAL[0]:(PAL[i]||[255,0,255,255]);
+function u2b(u){const h=String(u).replace(/-/g,""),o=new Uint8Array(16);for(let i=0;i<16;i++)o[i]=parseInt(h.substr(2*i,2),16);return o}
+class Rng{constructor(s){this.s=BigInt(s)&MASK64}next(){this.s=(this.s+0x9e3779b97f4a7c15n)&MASK64;let z=this.s;z=((z^(z>>30n))*0xbf58476d1ce4e5b9n)&MASK64;z=((z^(z>>27n))*0x94d049bb133111ebn)&MASK64;return(z^(z>>31n))&MASK64}range(n){return n===0?0:Number(this.next()%BigInt(n))}between(a,b){return a+this.range(b-a+1)}chance(p){return this.range(100)<p}}
+function rotl(x,r){return((x<<BigInt(r))|(x>>BigInt(64-r)))&MASK64}
+function le64(b,o){let v=0n;for(let i=7;i>=0;i--)v=(v<<8n)|BigInt(b[o+i]);return v}
+function seed(b){return(le64(b,0)^rotl(le64(b,8),23)^(0x66n<<56n))&MASK64}
+class Vol{constructor(w,d,h){this.w=w;this.d=d;this.h=h;this.c=new Uint8Array(w*d*h)}idx(x,y,z){return(z*this.d+y)*this.w+x}get(x,y,z){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return 0;return this.c[this.idx(x,y,z)]}set(x,y,z,v){if(x<0||y<0||z<0||x>=this.w||y>=this.d||z>=this.h)return;this.c[this.idx(x,y,z)]=v}top(){for(let z=this.h-1;z>=0;z--)for(let y=0;y<this.d;y++)for(let x=0;x<this.w;x++)if(this.get(x,y,z))return z;return -1}}
+function genPage(rng){const w=52,d=60,sheets=rng.between(44,64),body=BOD[rng.range(BOD.length)],v=new Vol(w,d,sheets+1);
+for(let z=0;z<sheets;z++){const isTop=z===sheets-1;let inset=isTop?3:0,interior=7;
+if(!isTop){if(rng.chance(8))interior=5;else if(rng.chance(12))interior=body;if(rng.chance(20))inset=1}
+const edge=z%8===7?2:1;
+for(let y=inset;y<d-inset;y++)for(let x=inset;x<w-inset;x++){const e=x-inset<edge||y-inset<edge||x>=w-inset-edge||y>=d-inset-edge;v.set(x,y,z,e?6:interior)}
+if(isTop){v.set(w-inset-3,inset,z,4);v.set(w-inset-2,inset,z,4);v.set(w-inset-1,inset,z,4)}}
+return v}
+function volOf(uuid){return genPage(new Rng(seed(u2b(uuid))))}
+function slicesOf(v){const top=v.top(),count=top+1,sw=v.w,sh=v.d,rgba=new Uint8Array(count*sw*sh*4);
+for(let z=0;z<count;z++)for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const idx=v.get(x,y,z),p=z*sw*sh+y*sw+x;if(idx){const c=col(idx);rgba[p*4]=c[0];rgba[p*4+1]=c[1];rgba[p*4+2]=c[2];rgba[p*4+3]=c[3]}}
+return{sw,sh,count,rgba}}
+function sliceCanvases(sl){const out=[];for(let z=0;z<sl.count;z++){const cv=document.createElement("canvas");cv.width=sl.sw;cv.height=sl.sh;const cx=cv.getContext("2d"),im=cx.createImageData(sl.sw,sl.sh);im.data.set(sl.rgba.subarray(z*sl.sw*sl.sh*4,(z+1)*sl.sw*sl.sh*4));cx.putImageData(im,0,0);out.push(cv)}return out}
+const SQUASH=0.75;
+function drawStack(ctx,sl,cvs,x,y,ang,scale,spacing){
+const cos=Math.cos(ang),sin=Math.sin(ang),ex=(Math.abs(sl.sw*cos)+Math.abs(sl.sh*sin))*scale,ey=(Math.abs(sl.sw*sin)+Math.abs(sl.sh*cos))*scale*SQUASH,liftT=Math.round((sl.count-1)*spacing)*scale,pad=scale+2,cw=Math.ceil(ex)+pad*2,ch=Math.ceil(ey)+liftT+pad*2,ax=pad+Math.ceil(ex)/2,ay=pad+liftT+Math.ceil(ey)/2;
+const body=document.createElement("canvas");body.width=cw;body.height=ch;const b=body.getContext("2d");b.imageSmoothingEnabled=false;
+for(let z=0;z<sl.count;z++){const lift=Math.round(z*spacing)*scale;b.save();b.translate(ax,ay-lift);b.scale(1,SQUASH);b.rotate(ang);b.drawImage(cvs[z],(-sl.sw*scale)/2,(-sl.sh*scale)/2,sl.sw*scale,sl.sh*scale);b.restore()}
+const sil=document.createElement("canvas");sil.width=cw;sil.height=ch;const s=sil.getContext("2d");s.drawImage(body,0,0);s.globalCompositeOperation="source-in";s.fillStyle="rgb(38,42,48)";s.fillRect(0,0,cw,ch);
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(dx||dy)ctx.drawImage(sil,Math.round(x-ax)+dx*scale,Math.round(y-ay)+dy*scale)}
+ctx.drawImage(body,Math.round(x-ax),Math.round(y-ay))}
+/* Live K0 field decoder, R1 SS0 layout, MSB first. */
+function decode(u){let v=0n;for(const b of u2b(u))v=(v<<8n)|BigInt(b);const g=(sh,n)=>(v>>BigInt(sh))&((1n<<BigInt(n))-1n);
+return{type:g(116,12),ns:g(104,12),ts:g(80,24),ver:g(76,4),depth:g(72,4),domain:g(68,4),gen:g(64,4),variant:g(62,2),prov:g(58,4),sig:g(42,16),tail:g(0,42)}}
+const hx=(v,n)=>"0x"+v.toString(16).padStart(n,"0");
+/* Registry verified against PAGE-UUID.md section 5. */
+const PAGE="551efea8-49e0-8200-8c00-0275da8b7094";
+const SECS=[
+[1,"premise","551efe63-a5b9-8301-8c00-0236babb70f2","95e5de6e"],
+[2,"flow","551efec3-5fdd-8302-8c00-0219d39643d9","e2250176"],
+[3,"schema","551efe27-1fdb-8303-8c00-02b0f06a45de","be5fa653"],
+[4,"math","551efe40-dbc5-8304-8c00-0152d88abf05","487c4d26"],
+[5,"omarchy","551efed6-1f86-8305-8c00-0292a8cc1c84","f04ad3a8"],
+[6,"executable","551efe36-f3db-8306-8c00-03a6341fbc2c","c3560c85"],
+[7,"estate","551efe0f-3ada-8307-8c00-016018671cf9","3dfd27da"],
+[8,"proof","551efeeb-8b72-8308-8c00-033b9c81a8d1","30455c39"],
+[9,"room","551efe29-a17d-8309-8c00-001b7eccc040","8d0c9df6"],
+[10,"dna","551efe93-4615-830a-8c00-0260d90ca893","64707cb5"],
+[11,"door","551efeb0-1cf2-830b-8c00-0085b36d8c67","c3484577"]];
+let sel=2;
+const cache={};
+function stackOf(uuid){if(!cache[uuid]){const v=volOf(uuid),sl=slicesOf(v);cache[uuid]={sl,cvs:sliceCanvases(sl)}}return cache[uuid]}
+/* Floor state */
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let floor=0;const qf=new URLSearchParams(location.search).get("floor");if(qf!==null)floor=Math.min(3,Math.max(0,+qf||0));
+function show(n){floor=Math.min(3,Math.max(0,n));document.querySelectorAll(".floor").forEach((e,i)=>e.classList.toggle("on",i===floor));document.querySelectorAll("nav#rail button").forEach((b,i)=>b.classList.toggle("cur",i===floor));if(floor===2)animSpacing()}
+document.querySelectorAll("nav#rail button").forEach(b=>b.onclick=()=>show(+b.dataset.f));
+document.getElementById("dn").onclick=()=>show(floor+1);
+document.getElementById("up").onclick=()=>show(floor-1);
+addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="PageDown")show(floor+1);if(e.key==="ArrowUp"||e.key==="PageUp")show(floor-1)});
+let wheelLock=0;addEventListener("wheel",e=>{if(reduced)return;const now=Date.now();if(now-wheelLock<700)return;if(Math.abs(e.deltaY)<24)return;wheelLock=now;show(floor+(e.deltaY>0?1:-1))},{passive:true});
+/* Floor 0: the page stack, turning slowly */
+const c0=document.getElementById("c0"),x0=c0.getContext("2d");let ang0=0.6;
+function draw0(){const s=stackOf(PAGE);x0.clearRect(0,0,c0.width,c0.height);drawStack(x0,s.sl,s.cvs,310,215,ang0,3.4,1)}
+/* Floor 1: eleven section stacks */
+const grid=document.getElementById("grid11");
+SECS.forEach(s=>{const d=document.createElement("div");d.className="cell";d.innerHTML="<canvas width='150' height='150'></canvas><div class='lab'><b>§"+s[0]+" "+s[1]+"</b><br>gen "+s[0]+" · PROVISIONAL</div>";grid.appendChild(d);const cv=d.querySelector("canvas"),cx=cv.getContext("2d"),st=stackOf(s[2]);drawStack(cx,st.sl,st.cvs,75,82,0.6,1.05,1)});
+/* Floor 2: one section, de-sliced */
+const c2=document.getElementById("c2"),x2=c2.getContext("2d"),spEl=document.getElementById("sp");
+function draw2(){const s=SECS[sel],st=stackOf(s[2]);x2.clearRect(0,0,c2.width,c2.height);drawStack(x2,st.sl,st.cvs,310,300,0.6,2.6,+spEl.value);
+document.getElementById("r2").textContent="§"+s[0]+" "+s[1]+" · PROVISIONAL · UUID "+s[2]+" · content sha256 "+s[3]+"…";
+document.querySelectorAll("#pick button").forEach((b,i)=>b.classList.toggle("sel",i===sel))}
+function animSpacing(){if(reduced){spEl.value=4;draw2();return}const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/1400);spEl.value=(1+4*k*k).toFixed(1);draw2();if(k<1&&floor===2)requestAnimationFrame(step)})(t0)}
+spEl.oninput=draw2;
+function buildPick(id,fn){const el=document.getElementById(id);SECS.forEach((s,i)=>{const b=document.createElement("button");b.textContent="§"+s[0]+" "+s[1];b.onclick=()=>fn(i);el.appendChild(b)})}
+buildPick("pick",i=>{sel=i;syncPicks();draw2()});
+/* Floor 3: the bits */
+const BANDS=[["type",12,"#c9cdc9"],["ns",12,"#aebbb2"],["ts / coords",24,"#8fa89b"],["ver",4,"#e6ddba"],["fractal d·dom·g",12,"#d8c98a"],["var",2,"#f0e6bd"],["prov",4,"#e6ddba"],["sig",16,"#b9c6bd"],["derived tail",42,"#7e968a"]];
+function drawBits(){const s=SECS[sel],d=decode(s[2]),vals=[hx(d.type,3),hx(d.ns,3),hx(d.ts,6),""+d.ver,"d"+d.depth+" · dom"+d.domain+" · g"+d.gen,"0b"+d.variant.toString(2).padStart(2,"0"),hx(d.prov,1),hx(d.sig,4),hx(d.tail,11)];
+const bar=document.getElementById("bitbar");bar.innerHTML="";
+BANDS.forEach((b,i)=>{const div=document.createElement("div");div.style.width=(b[1]/128*100)+"%";div.style.background=b[2];div.innerHTML=b[0]+" · "+b[1]+" bits<span>"+vals[i]+"</span>";bar.appendChild(div)});
+document.getElementById("dec").textContent="Live decode of §"+s[0]+" "+s[1]+" "+s[2]+" · PROVISIONAL · type "+hx(d.type,3)+" · ns "+hx(d.ns,3)+" · ts "+hx(d.ts,6)+" · ver "+d.ver+" · depth "+d.depth+" · domain "+d.domain+" · gen "+d.gen+" · variant 0b"+d.variant.toString(2).padStart(2,"0")+" · prov "+hx(d.prov,1)+" · sig "+d.sig+" · tail "+hx(d.tail,11);
+document.querySelectorAll("#pick3 button").forEach((b,i)=>b.classList.toggle("sel",i===sel))}
+buildPick("pick3",i=>{sel=i;syncPicks();drawBits();draw2()});
+function syncPicks(){document.querySelectorAll("#pick button").forEach((b,i)=>b.classList.toggle("sel",i===sel));document.querySelectorAll("#pick3 button").forEach((b,i)=>b.classList.toggle("sel",i===sel))}
+/* Boot */
+draw0();draw2();drawBits();syncPicks();
+if(reduced){document.body.classList.add("static");document.querySelectorAll(".floor").forEach(e=>e.classList.add("on"))}else{show(floor);
+(function loop(){ang0+=0.004;if(floor===0)draw0();requestAnimationFrame(loop)})()}
+</script></body></html>
