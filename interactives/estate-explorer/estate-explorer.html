@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ESTATE EXPLORER · SoMaCo</title>
+<style>
+  :root{
+    --bg:#0b0e0d; --surface:#141815; --surface2:#181d19; --line:#232a24;
+    --text:#d8dcd2; --muted:#9aa294; --faint:#6b7263;
+    --gold:#C9A227; --emerald:#3f9e6b; --emerald-dim:#2e7d5f;
+    --rust:#c04a32; --burnt:#c07a2e;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5}
+  .wrap{max-width:1560px;margin:0 auto;padding:28px 22px 40px}
+  header h1{font-family:var(--mono);font-size:15px;letter-spacing:.22em;color:var(--text);margin:0 0 6px}
+  header h1 .gold{color:var(--gold)}
+  .gloss{color:var(--muted);font-size:14.5px;max-width:900px;margin:0 0 4px}
+  .gloss b{color:var(--text);font-weight:600}
+  .counts{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line);background:var(--surface);border-radius:10px;
+    padding:12px 16px;margin:18px 0 14px;display:flex;flex-wrap:wrap;gap:6px 22px}
+  .counts .k{color:var(--faint)}
+  .counts .v{color:var(--text)}
+  .counts .v.ready{color:var(--emerald)} .counts .v.error{color:var(--rust)}
+  .counts .v.blocked{color:var(--burnt)} .counts .v.gold{color:var(--gold)}
+  .controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-end;margin:0 0 8px}
+  .ctl label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint);margin:0 0 6px}
+  #q{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    font-family:var(--mono);font-size:13.5px;padding:9px 12px;width:300px;max-width:78vw}
+  #q:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+  .chip:hover{color:var(--text);border-color:var(--faint)}
+  .chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .chip[aria-pressed="true"]{color:#0b0e0d;background:var(--gold);border-color:var(--gold);font-weight:700}
+  .chip .n{opacity:.75}
+  .note{color:var(--faint);font-size:12.5px;margin:2px 0 14px}
+  .layout{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:1120px){ .layout{grid-template-columns:minmax(0,1fr) 340px} }
+  .field{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:7px;align-content:start}
+  .cellwrap{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#262e27;padding:2px}
+  .cellwrap:focus-within{background:var(--gold)}
+  .cellwrap.sel{background:var(--gold)}
+  .cell{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    width:100%;aspect-ratio:1.18;border:0;cursor:pointer;padding:10px 14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-family:var(--mono);text-align:center;color:var(--text)}
+  .cell:focus{outline:none}
+  .cell .nm{font-size:10.5px;line-height:1.25;word-break:break-all;max-height:2.6em;overflow:hidden}
+  .cell .st{font-size:8.5px;letter-spacing:.12em;color:var(--faint)}
+  .cell .dt{width:7px;height:7px;border-radius:50%;background:var(--emerald)}
+  .cell[data-s="READY"]{background:#131c15}
+  .cell[data-s="READY"] .st{color:var(--emerald)}
+  .cell[data-s="ERROR"]{background:#221210}
+  .cell[data-s="ERROR"] .dt{background:var(--rust)} .cell[data-s="ERROR"] .st{color:var(--rust)}
+  .cell[data-s="BLOCKED"]{background:#20180e}
+  .cell[data-s="BLOCKED"] .dt{background:var(--burnt)} .cell[data-s="BLOCKED"] .st{color:var(--burnt)}
+  .cell[data-s="NONE"]{background:repeating-linear-gradient(45deg,#10130f 0 6px,#0d100c 6px 12px)}
+  .cell[data-s="NONE"] .dt{background:transparent;border:1px solid var(--faint)}
+  .cell[data-s="NONE"] .nm{color:var(--muted)}
+  .empty{grid-column:1/-1;color:var(--muted);font-family:var(--mono);font-size:13px;
+    border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center}
+  aside.panel{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px 18px 14px;align-self:start}
+  @media (min-width:1120px){ aside.panel{position:sticky;top:18px} }
+  .panel h2{font-family:var(--mono);font-size:17px;margin:0 0 2px;word-break:break-all}
+  .panel .hint{color:var(--faint);font-size:13px}
+  .panel .row{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0}
+  .panel .row .k{color:var(--faint);letter-spacing:.1em;font-size:10.5px;display:block;margin-bottom:2px}
+  .stchip{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--emerald)}
+  .stchip.ERROR{color:var(--rust)} .stchip.BLOCKED{color:var(--burnt)} .stchip.NONE{color:var(--muted)}
+  .doms{list-style:none;margin:6px 0 0;padding:0}
+  .doms li{font-family:var(--mono);font-size:12px;padding:6px 0;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:10px;word-break:break-all}
+  .doms li:last-child{border-bottom:0}
+  .ftag{flex:none;font-size:9.5px;letter-spacing:.1em;color:var(--faint);border:1px solid var(--line);
+    border-radius:4px;padding:1px 6px;height:fit-content}
+  .ftag.somacosf{color:var(--emerald)} .ftag.says{color:#7fa8c9}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--faint);
+    font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.7}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>THE ESTATE EXPLORER <span class="gold">· SOMACO</span></h1>
+    <p class="gloss"><b>The breadth of the estate, as a field you can touch.</b>
+    Every project the Vercel census counted is one cell below. Filter by domain family,
+    filter by production state, search by name, open a cell to see its domains.
+    The counts above the field are computed from the field itself, so this page
+    cannot claim more than its own data holds. The broken edges are part of the
+    breadth: ERROR and BLOCKED cells wear the owed register and filter on their own.</p>
+  </header>
+
+  <div class="counts" id="counts" aria-live="polite"></div>
+
+  <div class="controls">
+    <div class="ctl">
+      <label for="q">SEARCH · NAME OR DOMAIN</label>
+      <input id="q" type="search" autocomplete="off" placeholder="try: spoc, hex, says, pay">
+    </div>
+    <div class="ctl">
+      <label id="famlabel">DOMAIN FAMILY</label>
+      <div class="chips" role="group" aria-labelledby="famlabel" id="famchips"></div>
+    </div>
+    <div class="ctl">
+      <label id="stlabel">PRODUCTION STATE</label>
+      <div class="chips" role="group" aria-labelledby="stlabel" id="stchips"></div>
+    </div>
+  </div>
+  <p class="note">A project whose domains span two families appears under both. Tab to a cell, Enter opens it, Esc clears the selection.</p>
+
+  <div class="layout">
+    <div class="field" id="field"></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <footer>
+    SOURCE · Vercel census 2026-11-29 (~/workspace/estate-presentation/vercel-census.md), table parsed whole, nothing fetched live.<br>
+    DOMAIN FAMILY · suffix rule: somacosf.com is somacosf, *says.com is says, everything else custom is other, no custom domain is vercel.app-only.<br>
+    BUILT · somaco_protocol/interactives/estate-explorer · one file, no CDN, no external assets.
+  </footer>
+</div>
+
+<script type="application/json" id="data">[{"n":"369","s":"READY","d":"2026-11-05","doms":[{"h":"369.somacosf.com","f":"somacosf"}]},{"n":"aero","s":"READY","d":"2026-04-05","doms":[]},{"n":"air","s":"READY","d":"2026-11-21","doms":[{"h":"air.somacosf.com","f":"somacosf"}]},{"n":"aiventix","s":"READY","d":"2026-06-08","doms":[]},{"n":"app","s":"READY","d":"2026-08-11","doms":[{"h":"poly.somacosf.com","f":"somacosf"},{"h":"time.somacosf.com","f":"somacosf"},{"h":"tim.somacosf.com","f":"somacosf"},{"h":"dry.somacosf.com","f":"somacosf"},{"h":"mc.somacosf.com","f":"somacosf"},{"h":"trade.somacosf.com","f":"somacosf"},{"h":"uuid.somacosf.com","f":"somacosf"}]},{"n":"architect-site","s":"READY","d":"2026-10-07","doms":[{"h":"architect.somacosf.com","f":"somacosf"}]},{"n":"atlas","s":"READY","d":"2026-11-14","doms":[{"h":"atlas.somacosf.com","f":"somacosf"}]},{"n":"austinsays","s":"READY","d":"2026-11-15","doms":[]},{"n":"austinsays-platform","s":"READY","d":"2026-09-28","doms":[]},{"n":"belly","s":"READY","d":"2026-11-24","doms":[{"h":"belly.somacosf.com","f":"somacosf"}]},{"n":"board-mission-control","s":"READY","d":"2026-11-19","doms":[]},{"n":"boardy","s":"READY","d":"2026-11-10","doms":[{"h":"boardy.somacosf.com","f":"somacosf"}]},{"n":"bodypackers","s":"READY","d":"2026-07-27","doms":[]},{"n":"bouncelang","s":"READY","d":"2026-08-13","doms":[]},{"n":"brdy-somacosf","s":"READY","d":"2026-10-31","doms":[{"h":"brdy.somacosf.com","f":"somacosf"}]},{"n":"build","s":"READY","d":"2026-11-20","doms":[{"h":"build.somacosf.com","f":"somacosf"}]},{"n":"built-site","s":"READY","d":"2026-10-11","doms":[{"h":"built.somacosf.com","f":"somacosf"}]},{"n":"ca-sonomasays","s":"READY","d":"2026-08-15","doms":[{"h":"shit.lasays.com","f":"says"},{"h":"shit.miamisays.com","f":"says"},{"h":"shit.napasays.com","f":"says"},{"h":"shit.tokyosays.com","f":"says"},{"h":"shit.parissays.com","f":"says"},{"h":"shit.londonsays.com","f":"says"},{"h":"shit.sanfranciscosays.com","f":"says"},{"h":"shit.losangelessages.com","f":"other"},{"h":"shit.chicagosays.com","f":"says"},{"h":"shit.austinsays.com","f":"says"},{"h":"shit.newyorksays.com","f":"says"},{"h":"shit.sonomasays.com","f":"says"},{"h":"ca.sonomasays.com","f":"says"}]},{"n":"californias-platform","s":"READY","d":"2026-03-07","doms":[{"h":"californias.vin","f":"other"}]},{"n":"captains-quarters","s":"READY","d":"2026-10-17","doms":[]},{"n":"caren","s":"READY","d":"2026-11-15","doms":[{"h":"caren.sonomasays.com","f":"says"}]},{"n":"caren-somacosf","s":"READY","d":"2026-11-15","doms":[{"h":"caren.somacosf.com","f":"somacosf"}]},{"n":"cayman","s":"READY","d":"2026-11-21","doms":[{"h":"cayman.somacosf.com","f":"somacosf"}]},{"n":"chicagosays","s":"READY","d":"2026-11-15","doms":[{"h":"*.chicagosays.com","f":"says"}]},{"n":"citysays","s":"BLOCKED","d":"2026-09-29","doms":[]},{"n":"cja","s":"READY","d":"2026-11-15","doms":[{"h":"cja.somacosf.com","f":"somacosf"}]},{"n":"command-center","s":"READY","d":"2026-11-08","doms":[{"h":"board.somacosf.com","f":"somacosf"}]},{"n":"contour","s":"READY","d":"2026-11-22","doms":[{"h":"contour.somacosf.com","f":"somacosf"}]},{"n":"cyber","s":"READY","d":"2026-11-18","doms":[{"h":"cyber.somacosf.com","f":"somacosf"}]},{"n":"dc-report","s":"NONE","d":null,"doms":[]},{"n":"demo","s":"READY","d":"2026-11-08","doms":[{"h":"demo.somacosf.com","f":"somacosf"}]},{"n":"devin-atlas","s":"READY","d":"2026-11-09","doms":[{"h":"devin.somacosf.com","f":"somacosf"}]},{"n":"dominos","s":"BLOCKED","d":"2026-11-18","doms":[]},{"n":"dragonfly-dev","s":"READY","d":"2026-10-04","doms":[{"h":"dev.somacosf.com","f":"somacosf"}]},{"n":"dymium-site","s":"READY","d":"2026-10-05","doms":[{"h":"dymium.somacosf.com","f":"somacosf"}]},{"n":"elemental-sandbox-game","s":"ERROR","d":"2026-08-12","doms":[]},{"n":"estate-globe","s":"READY","d":"2026-11-22","doms":[{"h":"globe.somacosf.com","f":"somacosf"}]},{"n":"flightr","s":"READY","d":"2026-05-06","doms":[]},{"n":"founder-taps","s":"READY","d":"2026-10-18","doms":[]},{"n":"fractal","s":"READY","d":"2026-11-15","doms":[{"h":"fractal.somacosf.com","f":"somacosf"}]},{"n":"frances-platform","s":"READY","d":"2026-03-07","doms":[{"h":"frances.vin","f":"other"}]},{"n":"gc-directory","s":"READY","d":"2026-10-07","doms":[]},{"n":"geohex","s":"READY","d":"2026-11-14","doms":[{"h":"geohex.somacosf.com","f":"somacosf"}]},{"n":"gev-supplychain","s":"READY","d":"2026-11-18","doms":[{"h":"dc.somacosf.com","f":"somacosf"},{"h":"live.somacosf.com","f":"somacosf"},{"h":"ex.somacosf.com","f":"somacosf"},{"h":"status.somacosf.com","f":"somacosf"},{"h":"scpm.somacosf.com","f":"somacosf"}]},{"n":"gods-eye-spike","s":"READY","d":"2026-11-21","doms":[]},{"n":"guppy","s":"READY","d":"2026-11-15","doms":[{"h":"guppy.somacosf.com","f":"somacosf"}]},{"n":"gyst-ai-clipper","s":"READY","d":"2026-06-02","doms":[]},{"n":"gyst-uuid-proof","s":"READY","d":"2026-09-10","doms":[]},{"n":"help-somacosf","s":"READY","d":"2026-08-02","doms":[]},{"n":"hermes-vercel-test","s":"READY","d":"2026-06-28","doms":[]},{"n":"hex","s":"READY","d":"2026-11-05","doms":[{"h":"hex.somacosf.com","f":"somacosf"}]},{"n":"hexaphexah","s":"READY","d":"2026-04-04","doms":[]},{"n":"hexlab","s":"ERROR","d":"2026-11-19","doms":[{"h":"hexlab.somacosf.com","f":"somacosf"}]},{"n":"hexsays","s":"READY","d":"2026-02-25","doms":[]},{"n":"hexstep-site","s":"READY","d":"2026-10-06","doms":[{"h":"hexstep.somacosf.com","f":"somacosf"}]},{"n":"hexux","s":"READY","d":"2026-11-03","doms":[{"h":"hexux.somacosf.com","f":"somacosf"}]},{"n":"hippocratics","s":"READY","d":"2026-04-11","doms":[]},{"n":"hold-wfc","s":"READY","d":"2026-09-22","doms":[]},{"n":"holo-command","s":"READY","d":"2026-10-01","doms":[]},{"n":"holo-sprint-demo","s":"READY","d":"2026-10-01","doms":[]},{"n":"hxphxh","s":"READY","d":"2026-02-25","doms":[{"h":"seadc.somacosf.com","f":"somacosf"},{"h":"fiome.somacosf.com","f":"somacosf"}]},{"n":"hxphxh-somacosf","s":"READY","d":"2026-11-04","doms":[{"h":"hxphxh.somacosf.com","f":"somacosf"}]},{"n":"hxtxt","s":"READY","d":"2026-11-03","doms":[{"h":"hxtxt.somacosf.com","f":"somacosf"}]},{"n":"ico-fog","s":"READY","d":"2026-07-30","doms":[]},{"n":"icoskin","s":"READY","d":"2026-11-22","doms":[{"h":"icoskin.somacosf.com","f":"somacosf"}]},{"n":"imbue-site","s":"READY","d":"2026-11-08","doms":[{"h":"imbue.somacosf.com","f":"somacosf"}]},{"n":"imbue-universe","s":"READY","d":"2026-10-22","doms":[{"h":"universe.somacosf.com","f":"somacosf"}]},{"n":"imbuuid","s":"READY","d":"2026-11-05","doms":[{"h":"imbuuid.somacosf.com","f":"somacosf"}]},{"n":"imbuuid-pitch","s":"READY","d":"2026-11-16","doms":[]},{"n":"imbuuid-proof","s":"READY","d":"2026-11-05","doms":[{"h":"proof.somacosf.com","f":"somacosf"}]},{"n":"issue0","s":"READY","d":"2026-10-08","doms":[]},{"n":"it-widget","s":"READY","d":"2026-10-02","doms":[{"h":"it.somacosf.com","f":"somacosf"}]},{"n":"itpm-demo","s":"READY","d":"2026-11-29","doms":[]},{"n":"iview-prep","s":"READY","d":"2026-10-12","doms":[]},{"n":"ix-machines","s":"READY","d":"2026-09-09","doms":[]},{"n":"jev-hexops","s":"READY","d":"2026-09-22","doms":[]},{"n":"kestrel","s":"READY","d":"2026-11-18","doms":[{"h":"kestrel.somacosf.com","f":"somacosf"}]},{"n":"landing-page","s":"READY","d":"2026-02-23","doms":[]},{"n":"library","s":"READY","d":"2026-11-15","doms":[{"h":"library.somacosf.com","f":"somacosf"}]},{"n":"logic","s":"READY","d":"2026-11-15","doms":[{"h":"logic.somacosf.com","f":"somacosf"}]},{"n":"londonsays","s":"READY","d":"2026-11-15","doms":[]},{"n":"losangelessays","s":"READY","d":"2026-11-15","doms":[{"h":"*.losangelessays.com","f":"says"}]},{"n":"manufactured-confidence","s":"READY","d":"2026-11-22","doms":[{"h":"loop.somacosf.com","f":"somacosf"}]},{"n":"marthas-platform","s":"READY","d":"2026-04-01","doms":[{"h":"marthas.vin","f":"other"}]},{"n":"memory-site","s":"READY","d":"2026-10-12","doms":[{"h":"mem.imbue.somacosf.com","f":"somacosf"},{"h":"mem.somacosf.com","f":"somacosf"}]},{"n":"mermaid","s":"READY","d":"2026-11-15","doms":[{"h":"mermaid.somacosf.com","f":"somacosf"}]},{"n":"miamisays","s":"READY","d":"2026-11-15","doms":[]},{"n":"mire","s":"READY","d":"2026-11-24","doms":[{"h":"mire.somacosf.com","f":"somacosf"}]},{"n":"mission-control","s":"READY","d":"2026-08-01","doms":[]},{"n":"mission-control-v2","s":"READY","d":"2026-08-02","doms":[]},{"n":"money-console","s":"READY","d":"2026-10-04","doms":[]},{"n":"musedev-site","s":"READY","d":"2026-10-08","doms":[{"h":"musedev.somacosf.com","f":"somacosf"}]},{"n":"napasays-platform","s":"READY","d":"2026-03-07","doms":[{"h":"napasays.com","f":"says"}]},{"n":"neptune","s":"READY","d":"2026-11-29","doms":[{"h":"neptune.somacosf.com","f":"somacosf"}]},{"n":"newyorksays","s":"READY","d":"2026-11-15","doms":[{"h":"*.newyorksays.com","f":"says"}]},{"n":"newyorksays-platform","s":"READY","d":"2026-03-07","doms":[]},{"n":"nvidia","s":"READY","d":"2026-06-28","doms":[]},{"n":"pages.somacosf.com","s":"READY","d":"2026-08-12","doms":[]},{"n":"parissays","s":"READY","d":"2026-11-15","doms":[]},{"n":"permit-intel-demo","s":"READY","d":"2026-10-01","doms":[]},{"n":"permits-sanfranciscosays","s":"READY","d":"2026-11-18","doms":[{"h":"permits.sanfranciscosays.com","f":"says"}]},{"n":"plank","s":"READY","d":"2026-11-14","doms":[{"h":"planck.somacosf.com","f":"somacosf"},{"h":"plank.somacosf.com","f":"somacosf"}]},{"n":"polaris","s":"READY","d":"2026-11-22","doms":[{"h":"polaris.somacosf.com","f":"somacosf"}]},{"n":"popsoc","s":"ERROR","d":"2026-09-29","doms":[]},{"n":"popsoc-hub","s":"NONE","d":null,"doms":[]},{"n":"popsoc-iter","s":"NONE","d":null,"doms":[]},{"n":"popsoc-templates","s":"NONE","d":null,"doms":[]},{"n":"portfolio","s":"READY","d":"2026-11-05","doms":[{"h":"portfolio.somacosf.com","f":"somacosf"}]},{"n":"prospect-strip","s":"NONE","d":null,"doms":[]},{"n":"rederive","s":"READY","d":"2026-11-22","doms":[{"h":"rederive.somacosf.com","f":"somacosf"}]},{"n":"rederive-demos","s":"READY","d":"2026-11-21","doms":[]},{"n":"residency","s":"READY","d":"2026-11-29","doms":[{"h":"residency.somacosf.com","f":"somacosf"}]},{"n":"rocket-reader-explainer","s":"READY","d":"2026-08-01","doms":[]},{"n":"rocket-reader-somacosf","s":"READY","d":"2026-08-01","doms":[]},{"n":"sanfranciscosays","s":"READY","d":"2026-11-15","doms":[{"h":"*.sanfranciscosays.com","f":"says"}]},{"n":"says-hub","s":"READY","d":"2026-11-08","doms":[{"h":"sonomasays.com","f":"says"},{"h":"austinsays.com","f":"says"},{"h":"www.sonomasays.com","f":"says"},{"h":"www.austinsays.com","f":"says"},{"h":"losangelessays.com","f":"says"},{"h":"sanfranciscosays.com","f":"says"},{"h":"miamisays.com","f":"says"},{"h":"chicagosays.com","f":"says"},{"h":"tokyosays.com","f":"says"},{"h":"parissays.com","f":"says"},{"h":"londonsays.com","f":"says"},{"h":"newyorksays.com","f":"says"}]},{"n":"says-previews","s":"READY","d":"2026-11-08","doms":[]},{"n":"says-somacosf","s":"READY","d":"2026-11-14","doms":[{"h":"says.somacosf.com","f":"somacosf"}]},{"n":"says-spoc","s":"READY","d":"2026-10-27","doms":[{"h":"spoctalk.somacosf.com","f":"somacosf"},{"h":"spoc.tokyosays.com","f":"says"},{"h":"spoc.londonsays.com","f":"says"},{"h":"spoc.newyorksays.com","f":"says"},{"h":"spoc.sonomasays.com","f":"says"},{"h":"spoc.austinsays.com","f":"says"}]},{"n":"self-dossier","s":"READY","d":"2026-10-12","doms":[]},{"n":"sf-isometric-demo","s":"READY","d":"2026-11-08","doms":[{"h":"isosf.somacosf.com","f":"somacosf"}]},{"n":"shit-says-feed","s":"READY","d":"2026-08-18","doms":[]},{"n":"sidc","s":"READY","d":"2026-11-14","doms":[{"h":"sidc.somacosf.com","f":"somacosf"}]},{"n":"sidc-oligarchology","s":"READY","d":"2026-10-31","doms":[]},{"n":"somaco-activation-preview","s":"READY","d":"2026-10-25","doms":[]},{"n":"somaco-atlas","s":"NONE","d":null,"doms":[]},{"n":"somaco-crystal-private","s":"READY","d":"2026-10-25","doms":[]},{"n":"somaco-domains","s":"READY","d":"2026-09-30","doms":[]},{"n":"somaco-estate","s":"READY","d":"2026-11-18","doms":[{"h":"estate.somacosf.com","f":"somacosf"}]},{"n":"somaco-fluid","s":"READY","d":"2026-10-27","doms":[{"h":"fluid.somacosf.com","f":"somacosf"}]},{"n":"somaco-hexnode","s":"READY","d":"2026-09-30","doms":[]},{"n":"somaco-imbuuid-demo","s":"READY","d":"2026-10-27","doms":[]},{"n":"somaco-motions","s":"READY","d":"2026-10-18","doms":[]},{"n":"somaco-ops","s":"READY","d":"2026-10-01","doms":[{"h":"ops.somacosf.com","f":"somacosf"}]},{"n":"somaco-pitch","s":"READY","d":"2026-10-27","doms":[{"h":"pitch.somacosf.com","f":"somacosf"}]},{"n":"somaco-protocol","s":"READY","d":"2026-09-30","doms":[]},{"n":"somaco-rustgis","s":"READY","d":"2026-10-27","doms":[]},{"n":"somaco-status","s":"READY","d":"2026-11-15","doms":[]},{"n":"somaco-tide","s":"READY","d":"2026-10-26","doms":[{"h":"tide.somacosf.com","f":"somacosf"}]},{"n":"somaco-trajectory","s":"NONE","d":null,"doms":[]},{"n":"somaco-uuid","s":"READY","d":"2026-10-25","doms":[{"h":"verify.somacosf.com","f":"somacosf"}]},{"n":"somacohex-test","s":"READY","d":"2026-09-30","doms":[]},{"n":"somacomarchy","s":"READY","d":"2026-11-18","doms":[{"h":"somacomarchy.somacosf.com","f":"somacosf"}]},{"n":"somacosf-app","s":"READY","d":"2026-08-14","doms":[{"h":"invest.somacosf.com","f":"somacosf"}]},{"n":"somacosf-builds","s":"READY","d":"2026-11-09","doms":[]},{"n":"somacosf-deck","s":"READY","d":"2026-10-08","doms":[{"h":"deck.somacosf.com","f":"somacosf"}]},{"n":"somacosf-enron","s":"READY","d":"2026-11-09","doms":[{"h":"enron.somacosf.com","f":"somacosf"}]},{"n":"somacosf-i3","s":"READY","d":"2026-11-22","doms":[{"h":"i3.somacosf.com","f":"somacosf"}]},{"n":"somacosf-landing","s":"READY","d":"2026-09-30","doms":[]},{"n":"somacosf-platform","s":"READY","d":"2026-08-04","doms":[{"h":"pages.somacosf.com","f":"somacosf"},{"h":"www.somacosf.com","f":"somacosf"},{"h":"somacosf.com","f":"somacosf"}]},{"n":"somacosf-platform-slot","s":"READY","d":"2026-08-15","doms":[{"h":"slot.somacosf.com","f":"somacosf"}]},{"n":"somacosf-popsoc","s":"ERROR","d":"2026-06-28","doms":[]},{"n":"sonoma-valley-kiosk","s":"READY","d":"2026-08-15","doms":[]},{"n":"sonomasays-platform","s":"READY","d":"2026-09-29","doms":[]},{"n":"splat-game","s":"READY","d":"2026-11-21","doms":[{"h":"game.somacosf.com","f":"somacosf"}]},{"n":"spoc-admin","s":"READY","d":"2026-02-23","doms":[]},{"n":"spoc-austin","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-chicago","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-london","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-losangeles","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-miami","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-newyork","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-paris","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-sanfrancisco","s":"READY","d":"2026-10-12","doms":[]},{"n":"spoc-sonoma","s":"READY","d":"2026-10-12","doms":[{"h":"spoc.somacosf.com","f":"somacosf"}]},{"n":"spoc-tokyo","s":"READY","d":"2026-10-12","doms":[]},{"n":"spring","s":"READY","d":"2026-11-21","doms":[{"h":"spring.somacosf.com","f":"somacosf"}]},{"n":"spring-lenses","s":"READY","d":"2026-11-21","doms":[]},{"n":"ssfde-osm-demo","s":"READY","d":"2026-10-01","doms":[]},{"n":"startup-growth-wiki","s":"READY","d":"2026-07-26","doms":[{"h":"testb.somacosf.com","f":"somacosf"},{"h":"testa.somacosf.com","f":"somacosf"},{"h":"test.somacosf.com","f":"somacosf"},{"h":"sgw.somacosf.com","f":"somacosf"},{"h":"sgw.sonomasays.com","f":"says"},{"h":"www.losangelessays.com","f":"says"},{"h":"www.chicagosays.com","f":"says"},{"h":"www.miamisays.com","f":"says"},{"h":"www.tokyosays.com","f":"says"},{"h":"www.parissays.com","f":"says"},{"h":"www.newyorksays.com","f":"says"},{"h":"cgw.newyorksays.com","f":"says"},{"h":"*.miamisays.com","f":"says"},{"h":"*.tokyosays.com","f":"says"},{"h":"*.parissays.com","f":"says"},{"h":"*.londonsays.com","f":"says"},{"h":"*.austinsays.com","f":"says"},{"h":"sgw.austinsays.com","f":"says"},{"h":"sgw.chicagosays.com","f":"says"},{"h":"sgw.losangelessays.com","f":"says"},{"h":"sgw.newyorksays.com","f":"says"},{"h":"sgw.sanfranciscosays.com","f":"says"},{"h":"sqw.sanfranciscosays.com","f":"says"}]},{"n":"status","s":"READY","d":"2026-11-19","doms":[]},{"n":"stitchlight","s":"READY","d":"2026-10-18","doms":[]},{"n":"terminal","s":"READY","d":"2026-11-18","doms":[{"h":"terminal.somacosf.com","f":"somacosf"}]},{"n":"tessomaco","s":"READY","d":"2026-11-30","doms":[{"h":"tessomaco.somacosf.com","f":"somacosf"}]},{"n":"the-wire","s":"READY","d":"2026-11-05","doms":[]},{"n":"tokyosays","s":"READY","d":"2026-11-15","doms":[]},{"n":"towers-paradigm","s":"READY","d":"2026-08-01","doms":[]},{"n":"towers-walkthrough","s":"READY","d":"2026-08-01","doms":[]},{"n":"ucsf-ambulatory-itpm","s":"READY","d":"2026-11-22","doms":[{"h":"itpm.somacosf.com","f":"somacosf"},{"h":"ucsf.somacosf.com","f":"somacosf"},{"h":"ucsf.somcacosf.com","f":"other"}]},{"n":"ucsf_pm","s":"READY","d":"2026-11-22","doms":[]},{"n":"uisdk-spike","s":"READY","d":"2026-11-21","doms":[]},{"n":"umbit","s":"READY","d":"2026-11-15","doms":[{"h":"umbit.somacosf.com","f":"somacosf"}]},{"n":"urban-wfc-viewer","s":"READY","d":"2026-10-01","doms":[]},{"n":"uuid","s":"ERROR","d":"2026-09-29","doms":[]},{"n":"uuid-payments","s":"READY","d":"2026-11-08","doms":[{"h":"pay.somacosf.com","f":"somacosf"}]},{"n":"uuid-understandings","s":"READY","d":"2026-08-01","doms":[]},{"n":"vendor-claim","s":"READY","d":"2026-10-05","doms":[]},{"n":"vox-docs","s":"READY","d":"2026-11-18","doms":[{"h":"vox.somacosf.com","f":"somacosf"}]},{"n":"vox-sonoma","s":"READY","d":"2026-11-16","doms":[{"h":"vox.sonomasays.com","f":"says"}]},{"n":"wineries-platform","s":"READY","d":"2026-03-07","doms":[]},{"n":"wire-site","s":"READY","d":"2026-11-14","doms":[{"h":"dcpm.somacosf.com","f":"somacosf"},{"h":"wire.somacosf.com","f":"somacosf"}]},{"n":"x402-somacosf","s":"READY","d":"2026-09-26","doms":[{"h":"x402.somacosf.com","f":"somacosf"}]}]</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var FAMS = ['ALL','somacosf','says','other','vercel'];
+  var FAMLABEL = {ALL:'ALL', somacosf:'SOMACOSF', says:'SAYS', other:'OTHER', vercel:'VERCEL.APP ONLY'};
+  var STS = ['ALL','READY','ERROR','BLOCKED','NONE'];
+  var STLABEL = {ALL:'ALL', READY:'READY', ERROR:'ERROR', BLOCKED:'BLOCKED', NONE:'NO PRODUCTION'};
+  var state = {q:'', fam:'ALL', st:'ALL', sel:null};
+
+  function famsOf(p){ var s={}; p.doms.forEach(function(d){ s[d.f]=1; }); return Object.keys(s); }
+  function match(p){
+    if (state.st !== 'ALL' && p.s !== state.st) return false;
+    if (state.fam === 'vercel' && p.doms.length !== 0) return false;
+    if (state.fam !== 'ALL' && state.fam !== 'vercel' && famsOf(p).indexOf(state.fam) === -1) return false;
+    if (state.q){
+      var q = state.q.toLowerCase(), hay = p.n.toLowerCase();
+      var hit = hay.indexOf(q) !== -1 || p.doms.some(function(d){ return d.h.toLowerCase().indexOf(q) !== -1; });
+      if (!hit) return false;
+    }
+    return true;
+  }
+
+  var field = document.getElementById('field');
+  var cells = DATA.map(function(p, i){
+    var w = document.createElement('div'); w.className = 'cellwrap';
+    var b = document.createElement('button'); b.className = 'cell'; b.dataset.s = p.s;
+    b.setAttribute('aria-label', p.n + ', ' + (p.s === 'NONE' ? 'no production deployment' : p.s + ', ' + p.d));
+    b.innerHTML = '<span class="dt"></span><span class="nm"></span><span class="st"></span>';
+    b.querySelector('.nm').textContent = p.n;
+    b.querySelector('.st').textContent = p.s === 'NONE' ? 'NO PROD' : p.s;
+    b.addEventListener('click', function(){ select(i, true); });
+    w.appendChild(b); field.appendChild(w);
+    return w;
+  });
+  var empty = document.createElement('div'); empty.className = 'empty';
+  empty.textContent = 'No cells match. Loosen a filter.'; empty.style.display = 'none';
+  field.appendChild(empty);
+
+  function chipRow(el, values, labels, key){
+    values.forEach(function(v){
+      var c = document.createElement('button'); c.className = 'chip'; c.dataset.v = v;
+      c.setAttribute('aria-pressed', state[key] === v ? 'true' : 'false');
+      var n = v === 'ALL' ? DATA.length
+        : key === 'fam' ? DATA.filter(function(p){ return v === 'vercel' ? p.doms.length === 0 : famsOf(p).indexOf(v) !== -1; }).length
+        : DATA.filter(function(p){ return p.s === v; }).length;
+      c.innerHTML = labels[v] + ' <span class="n">' + n + '</span>';
+      c.addEventListener('click', function(){ state[key] = v; syncHash(); render(); });
+      el.appendChild(c);
+    });
+  }
+  chipRow(document.getElementById('famchips'), FAMS, FAMLABEL, 'fam');
+  chipRow(document.getElementById('stchips'), STS, STLABEL, 'st');
+
+  function paintChips(){
+    document.querySelectorAll('#famchips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.v === state.fam ? 'true' : 'false'); });
+    document.querySelectorAll('#stchips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.v === state.st ? 'true' : 'false'); });
+  }
+
+  function render(){
+    var vis = 0, tally = {READY:0, ERROR:0, BLOCKED:0, NONE:0}, doms = 0;
+    DATA.forEach(function(p, i){
+      var m = match(p);
+      cells[i].style.display = m ? '' : 'none';
+      if (m){ vis++; tally[p.s]++; doms += p.doms.length; }
+    });
+    empty.style.display = vis ? 'none' : '';
+    document.getElementById('counts').innerHTML =
+      '<span><span class="k">SHOWING</span> <span class="v gold">' + vis + '</span> <span class="k">/ ' + DATA.length + ' PROJECTS</span></span>' +
+      '<span><span class="k">READY</span> <span class="v ready">' + tally.READY + '</span></span>' +
+      '<span><span class="k">ERROR</span> <span class="v error">' + tally.ERROR + '</span></span>' +
+      '<span><span class="k">BLOCKED</span> <span class="v blocked">' + tally.BLOCKED + '</span></span>' +
+      '<span><span class="k">NO PRODUCTION</span> <span class="v">' + tally.NONE + '</span></span>' +
+      '<span><span class="k">CUSTOM DOMAINS IN VIEW</span> <span class="v">' + doms + '</span></span>';
+    paintChips();
+  }
+
+  var panel = document.getElementById('panel');
+  function select(i, focusPanel){
+    state.sel = i;
+    cells.forEach(function(w, j){ w.classList.toggle('sel', j === i); });
+    var p = DATA[i];
+    var fams = famsOf(p);
+    var html = '<h2>' + p.n + '</h2>' +
+      '<p class="row"><span class="k">LATEST PRODUCTION</span>' +
+      '<span class="stchip ' + p.s + '">' + (p.s === 'NONE' ? 'NO PRODUCTION DEPLOYMENT' : p.s + ' · ' + p.d) + '</span></p>' +
+      '<p class="row"><span class="k">DOMAIN FAMILY</span>' +
+      (p.doms.length ? fams.join(' · ') : 'vercel.app only') + '</p>' +
+      '<p class="row"><span class="k">CUSTOM DOMAINS · ' + p.doms.length + '</span></p>';
+    if (p.doms.length){
+      html += '<ul class="doms">' + p.doms.map(function(d){
+        return '<li><span>' + d.h + '</span><span class="ftag ' + d.f + '">' + d.f.toUpperCase() + '</span></li>';
+      }).join('') + '</ul>';
+    } else {
+      html += '<p class="hint">No custom domains. This project lives on its *.vercel.app address only.</p>';
+    }
+    panel.innerHTML = html;
+  }
+  function clearSel(){
+    state.sel = null;
+    cells.forEach(function(w){ w.classList.remove('sel'); });
+    panel.innerHTML = '<h2>Open a cell</h2><p class="hint">Select any hex in the field to read its domains and its latest production state. ' +
+      DATA.length + ' projects, ' + DATA.reduce(function(a,p){ return a + p.doms.length; }, 0) + ' custom domains, counted from the census table itself.</p>';
+  }
+
+  var q = document.getElementById('q');
+  q.addEventListener('input', function(){ state.q = q.value.trim(); syncHash(); render(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') clearSel(); });
+
+  function syncHash(){
+    var parts = [];
+    if (state.fam !== 'ALL') parts.push('fam=' + state.fam);
+    if (state.st !== 'ALL') parts.push('st=' + state.st);
+    if (state.q) parts.push('q=' + encodeURIComponent(state.q));
+    history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search);
+  }
+  (function fromHash(){
+    var h = location.hash.replace(/^#/, '');
+    h.split('&').forEach(function(kv){
+      var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
+      if (k === 'fam' && FAMS.indexOf(v) !== -1) state.fam = v;
+      if (k === 'st' && STS.indexOf(v) !== -1) state.st = v;
+      if (k === 'q'){ state.q = v; q.value = v; }
+    });
+  })();
+
+  clearSel();
+  render();
+})();
+</script>
+</body>
+</html>
