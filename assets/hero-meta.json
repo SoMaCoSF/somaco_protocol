@@ -1,0 +1,117 @@
+{
+ "cells": 11491,
+ "agg": 3,
+ "countryLod0": 102376,
+ "lod1Total": 1638840,
+ "topMaxM": 619.0,
+ "bounds": [
+  -123.05,
+  38.18,
+  -122.36,
+  38.83
+ ],
+ "gridW": 335,
+ "gridH": 406,
+ "tileNames": [
+  "Sonoma Valley Floor",
+  "Guerneville (RR-1)",
+  "Forestville (RR-2A)",
+  "Healdsburg South (RR-2B)",
+  "Dry Creek South (DC-1)",
+  "Dry Creek North (DC-2)",
+  "Alexander Valley (AV-1A)",
+  "Alexander Valley (AV-1B)",
+  "Alexander Valley (AV-2A)",
+  "Alexander Valley (AV-2B)",
+  "Carneros (CA-1A)",
+  "Carneros (CA-1B)"
+ ],
+ "tileRegions": [
+  "Sonoma Valley",
+  "Russian River",
+  "Russian River",
+  "Russian River",
+  "Dry Creek",
+  "Dry Creek",
+  "Alexander Valley",
+  "Alexander Valley",
+  "Alexander Valley",
+  "Alexander Valley",
+  "Carneros",
+  "Carneros"
+ ],
+ "tileBounds": [
+  [
+   -122.47,
+   38.2835,
+   -122.413,
+   38.3123
+  ],
+  [
+   -123.02,
+   38.48,
+   -122.95,
+   38.53
+  ],
+  [
+   -122.95,
+   38.53,
+   -122.9,
+   38.58
+  ],
+  [
+   -122.9,
+   38.58,
+   -122.85,
+   38.63
+  ],
+  [
+   -123.0,
+   38.54,
+   -122.94,
+   38.58
+  ],
+  [
+   -122.99,
+   38.58,
+   -122.93,
+   38.65
+  ],
+  [
+   -122.92,
+   38.61,
+   -122.87,
+   38.66
+  ],
+  [
+   -122.9,
+   38.66,
+   -122.83,
+   38.72
+  ],
+  [
+   -123.05,
+   38.72,
+   -122.99,
+   38.78
+  ],
+  [
+   -123.03,
+   38.78,
+   -122.96,
+   38.83
+  ],
+  [
+   -122.48,
+   38.18,
+   -122.42,
+   38.23
+  ],
+  [
+   -122.42,
+   38.18,
+   -122.36,
+   38.25
+  ]
+ ]
+}

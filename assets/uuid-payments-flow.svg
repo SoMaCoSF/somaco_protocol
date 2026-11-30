@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a958a"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2ec4a8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9a227"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="660" fill="#07080a"/>
+  <rect x="0" y="0" width="1240" height="8" fill="#c9a227"/>
+  <text x="36" y="48" font-size="24" font-weight="bold" fill="#ece9e2">THE UUID PAYMENT FLOW</text>
+  <text x="36" y="74" font-size="14" fill="#9a958a">control layer: Somaco Protocol UUIDv8 &#183; money layer: existing rails, at the boundary</text>
+  <text x="1204" y="48" font-size="14" font-weight="bold" fill="#c9a227" text-anchor="end">SPEC &#183; DESIGN</text>
+
+  <!-- ===== main chain, row 1 ===== -->
+  <!-- payer -->
+  <g>
+    <rect x="36" y="110" width="212" height="96" rx="10" fill="#0d0f13" stroke="#2ec4a8" stroke-width="2"/>
+    <text x="56" y="140" font-size="15" font-weight="bold" fill="#ece9e2">PAYER WALLET</text>
+    <text x="56" y="163" font-size="13" fill="#2ec4a8">0x400 &#183; depth 0</text>
+    <text x="56" y="185" font-size="12" fill="#9a958a">ceiling committed in profile</text>
+  </g>
+  <line x1="248" y1="158" x2="292" y2="158" stroke="#9a958a" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- business -->
+  <g>
+    <rect x="296" y="110" width="212" height="96" rx="10" fill="#0d0f13" stroke="#2ec4a8" stroke-width="2"/>
+    <text x="316" y="140" font-size="15" font-weight="bold" fill="#ece9e2">BUSINESS SUBWALLET</text>
+    <text x="316" y="163" font-size="13" fill="#2ec4a8">0x401 &#183; depth 1</text>
+    <text x="316" y="185" font-size="12" fill="#9a958a">one per business &#183; deterministic</text>
+  </g>
+  <line x1="508" y1="158" x2="552" y2="158" stroke="#9a958a" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- transaction -->
+  <g>
+    <rect x="556" y="110" width="212" height="96" rx="10" fill="#0d0f13" stroke="#2ec4a8" stroke-width="2"/>
+    <text x="576" y="140" font-size="15" font-weight="bold" fill="#ece9e2">TRANSACTION UUID</text>
+    <text x="576" y="163" font-size="13" fill="#2ec4a8">0x402 &#183; depth 2 &#183; DISPOSABLE</text>
+    <text x="576" y="185" font-size="12" fill="#9a958a">bound: payee + cap + TTL</text>
+  </g>
+  <line x1="768" y1="158" x2="812" y2="158" stroke="#2ec4a8" stroke-width="2" marker-end="url(#arrT)"/>
+  <!-- gateway -->
+  <g>
+    <rect x="816" y="110" width="188" height="96" rx="10" fill="#0d0f13" stroke="#ece9e2" stroke-width="2"/>
+    <text x="836" y="140" font-size="15" font-weight="bold" fill="#ece9e2">GATEWAY</text>
+    <text x="836" y="163" font-size="13" fill="#ece9e2">registry resolution</text>
+    <text x="836" y="185" font-size="12" fill="#9a958a">capability-gated callers only</text>
+  </g>
+  <line x1="1004" y1="158" x2="1048" y2="158" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- rail credential -->
+  <g>
+    <rect x="1052" y="110" width="152" height="96" rx="10" fill="#0d0f13" stroke="#a78bfa" stroke-width="2"/>
+    <text x="1070" y="140" font-size="15" font-weight="bold" fill="#ece9e2">RAIL CRED.</text>
+    <text x="1070" y="163" font-size="13" fill="#a78bfa">disposable</text>
+    <text x="1070" y="185" font-size="12" fill="#9a958a">licensed partner</text>
+  </g>
+
+  <!-- rail credential down to merchant -->
+  <line x1="1128" y1="206" x2="1128" y2="252" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+  <g>
+    <rect x="1004" y="256" width="200" height="72" rx="10" fill="#0d0f13" stroke="#a78bfa" stroke-width="2"/>
+    <text x="1024" y="284" font-size="15" font-weight="bold" fill="#ece9e2">MERCHANT</text>
+    <text x="1024" y="306" font-size="12" fill="#9a958a">sees only the rail credential</text>
+  </g>
+
+  <!-- settlement: rail reports back to gateway/registry, record appended in our layer -->
+  <path d="M1004,292 L910,292 L910,232" fill="none" stroke="#c9a227" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="898" y="284" font-size="12" fill="#c9a227" text-anchor="end">settlement reported</text>
+
+  <g>
+    <rect x="556" y="256" width="212" height="72" rx="10" fill="#0d0f13" stroke="#c9a227" stroke-width="2"/>
+    <text x="576" y="284" font-size="15" font-weight="bold" fill="#ece9e2">SETTLEMENT RECORD</text>
+    <text x="576" y="306" font-size="12" fill="#c9a227">0x409 &#183; depth 3 &#183; hash-chained</text>
+  </g>
+  <path d="M816,250 L700,250 L700,252" fill="none" stroke="#c9a227" stroke-width="2"/>
+  <line x1="700" y1="232" x2="700" y2="252" stroke="#c9a227" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="684" y="352" font-size="12" fill="#9a958a">on settlement: rail credential BURNED &#183; UUID dead as instrument, alive as receipt</text>
+
+  <!-- ===== escrow branch, row 3 ===== -->
+  <text x="36" y="416" font-size="16" font-weight="bold" fill="#ece9e2">ESCROW BRANCH</text>
+  <text x="36" y="440" font-size="13" fill="#9a958a">disputable value never hands off directly</text>
+  <line x1="662" y1="328" x2="662" y2="446" stroke="#2ec4a8" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="676" y="392" font-size="12" fill="#9a958a">if the purchase can wait / be disputed</text>
+
+  <g>
+    <rect x="556" y="450" width="212" height="88" rx="10" fill="#0d0f13" stroke="#2ec4a8" stroke-width="2"/>
+    <text x="576" y="480" font-size="15" font-weight="bold" fill="#ece9e2">ESCROW UUID</text>
+    <text x="576" y="503" font-size="13" fill="#2ec4a8">0x403 &#183; depth 2</text>
+    <text x="576" y="524" font-size="12" fill="#9a958a">funds parked &#183; terms + TTL</text>
+  </g>
+
+  <!-- approvals -->
+  <g>
+    <rect x="816" y="436" width="168" height="52" rx="8" fill="#0d0f13" stroke="#ece9e2" stroke-width="2"/>
+    <text x="900" y="468" font-size="14" font-weight="bold" fill="#ece9e2" text-anchor="middle">BUYER APPROVES</text>
+  </g>
+  <g>
+    <rect x="816" y="500" width="168" height="52" rx="8" fill="#0d0f13" stroke="#ece9e2" stroke-width="2"/>
+    <text x="900" y="532" font-size="14" font-weight="bold" fill="#ece9e2" text-anchor="middle">SELLER APPROVES</text>
+  </g>
+  <text x="900" y="576" font-size="12" fill="#9a958a" text-anchor="middle">each approval is a 0x406 record</text>
+  <line x1="768" y1="462" x2="812" y2="462" stroke="#9a958a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="768" y1="526" x2="812" y2="526" stroke="#9a958a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="984" y1="494" x2="1028" y2="494" stroke="#c9a227" stroke-width="2" marker-end="url(#arrG)"/>
+  <g>
+    <rect x="1032" y="450" width="172" height="88" rx="10" fill="#0d0f13" stroke="#c9a227" stroke-width="2"/>
+    <text x="1050" y="480" font-size="15" font-weight="bold" fill="#ece9e2">RELEASE</text>
+    <text x="1050" y="503" font-size="12" fill="#c9a227">both approvals present</text>
+    <text x="1050" y="524" font-size="12" fill="#9a958a">then: 0x409 settlement</text>
+  </g>
+
+  <!-- TTL return -->
+  <path d="M556,494 L402,494 L402,210" fill="none" stroke="#9a958a" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+  <text x="392" y="464" font-size="12" fill="#9a958a" text-anchor="end">TTL expires / no release</text>
+  <text x="392" y="482" font-size="12" fill="#9a958a" text-anchor="end">funds return to the subwallet (0x40A)</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#9a958a">
+    <rect x="36" y="586" width="14" height="14" fill="none" stroke="#2ec4a8" stroke-width="2"/>
+    <text x="58" y="598">Somaco control layer</text>
+    <rect x="230" y="586" width="14" height="14" fill="none" stroke="#a78bfa" stroke-width="2"/>
+    <text x="252" y="598">partner rail surface</text>
+    <rect x="430" y="586" width="14" height="14" fill="none" stroke="#c9a227" stroke-width="2"/>
+    <text x="452" y="598">settlement / live event</text>
+    <text x="700" y="598">types 0x400&#8211;0x40A: the protocol&#8217;s existing finance block</text>
+  </g>
+  <text x="36" y="632" font-size="12" fill="#5f5c55">PROTOCOL DESIGN (SPEC) &#8212; not a live product. Layout after SOM-DOC-10651. No field-level mechanism shown.</text>
+</svg>

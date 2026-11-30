@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE GYST SYSTEM - Mathematical Foundations</title>
+<style>
+:root{--paper:#08090A;--panel:#101214;--ink:#E8E6E1;--muted:#9A978E;--soft:#565A60;--rule:#2A2D31;--gold:#C9A227}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 ui-monospace,'IBM Plex Mono',Menlo,Consolas,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{letter-spacing:.18em;color:var(--muted);font-size:11px;text-transform:uppercase}
+h1{font-size:34px;letter-spacing:.04em;margin:10px 0 4px}
+.sub{color:var(--muted);letter-spacing:.1em;font-size:13px;text-transform:uppercase}
+.lede{max-width:72ch;margin-top:14px}
+.sec{margin-top:48px;border-top:1px solid var(--rule);padding-top:22px}
+.sec h2{font-size:17px;letter-spacing:.12em;margin:0 0 6px;text-transform:uppercase}
+.hex{display:inline-block;width:12px;height:13px;background:var(--soft);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);vertical-align:-2px;margin-right:9px}
+.muted{color:var(--muted)} .gold{color:var(--gold)} .small{font-size:11.5px;color:var(--muted)}
+.bitbar{display:flex;height:54px;border:1px solid var(--rule);margin:16px 0 10px;overflow:hidden}
+.bitbar div{background:var(--panel);border-right:1px solid var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden}
+.bitbar div.alt{background:#17191C}
+.flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px;margin-top:10px}
+.fld{background:var(--panel);border:1px solid var(--rule);color:var(--ink);text-align:left;padding:10px 12px;cursor:pointer;font:inherit}
+.fld b{display:block;font-size:13px;font-weight:700}
+.fld span{color:var(--muted);font-size:12px}
+.fld[aria-pressed="true"]{border-color:var(--gold)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:14px 16px;margin-top:12px}
+.sumline{font-size:16px;margin:14px 0 2px}
+.sumline b{color:var(--gold);font-size:19px}
+.constline{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:18px 0 6px;max-width:78ch}
+.constline p{margin:6px 0}
+button.act{background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;cursor:pointer;font:inherit;letter-spacing:.08em;font-size:12.5px}
+button.act.dim{border-color:var(--rule);color:var(--muted)}
+button.act[aria-pressed="true"]{background:var(--gold);color:#08090A}
+.bignum{font-size:clamp(16px,3.3vw,29px);color:var(--gold);word-break:break-all;line-height:1.55;font-weight:700;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--rule);padding:8px 12px;background:var(--panel);font-size:12.5px}
+.chip b{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th,td{border:1px solid var(--rule);padding:7px 9px;text-align:right}
+th{color:var(--muted);font-weight:400}
+td:first-child,th:first-child{text-align:left}
+input{background:var(--paper);border:1px solid var(--rule);color:var(--ink);font:inherit;padding:8px;width:104px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:13px;letter-spacing:.12em}
+.stat{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed var(--rule)}
+.stat span{color:var(--muted)} .stat b{white-space:nowrap}
+.tag{display:inline-block;border:1px solid var(--soft);color:var(--muted);font-size:10.5px;letter-spacing:.1em;padding:2px 7px;margin-bottom:8px}
+canvas{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--rule)}
+.verbs{display:flex;flex-wrap:wrap;gap:10px 26px;border:1px solid var(--rule);padding:16px;background:var(--panel);margin-top:14px}
+.verbs div span{color:var(--muted)}
+.foot{margin-top:34px;border-top:1px solid var(--rule);padding-top:14px}
+.kbd{color:var(--ink)}
+input[type=range]{width:220px;accent-color:var(--gold);padding:0;border:none}
+@media(max-width:480px){h1{font-size:25px}body{font-size:13px}.flds{grid-template-columns:1fr 1fr}input{width:84px}.bignum{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">SOM-DOC-10517 &#183; SoMaCoSF</div>
+  <h1>THE GYST SYSTEM</h1>
+  <div class="sub">Mathematical Foundations of a Universal Data Substrate</div>
+  <p class="lede">A 128-bit identifier format, a deterministic icospheric construction, and the
+  arithmetic that connects them. Every figure on this page is computed from the construction:
+  expand a derivation, recompute a count, mint a cell and decode it back. Nothing is asserted
+  that is not also shown.</p>
+</header>
+
+<section class="sec" id="frame">
+  <h2><span class="hex"></span>1 &#183; The Frame &#8212; 128 Bits</h2>
+  <p class="muted">Ten fields, fixed widths, one order. The widths are the contract; the sum is checkable.</p>
+  <div class="bitbar" id="bitbar" aria-hidden="true"></div>
+  <div class="sumline" id="sumline"></div>
+  <div class="flds" id="flds"></div>
+  <div class="panel" id="deriv">Select a field to see what it commits.</div>
+  <div class="constline">
+    <p><b>Every identifier = CONST + RAND.</b> CONST is the hierarchy address &#8212; type, namespace,
+    position in the constant tessellation. RAND is the instance entropy &#8212; derived, never drawn:
+    structured, parsable by anyone holding the dialect, and recursively hashable down the fractal,
+    so a child's payload recomputes its ancestry.</p>
+    <p class="muted">You can't hide the tree, the branch, or the twig &#8212; the hierarchy is decodable
+    by construction. But always the leaf: content lives in records, and the recursive hash commits it
+    without revealing it. Structure is public; instances are private.</p>
+  </div>
+</section>
+
+<section class="sec" id="space">
+  <h2><span class="hex"></span>2 &#183; The Address Space</h2>
+  <p class="muted">2<sup>128</sup> identifiers. One number, stated once, in full:</p>
+  <div class="bignum" id="addrnum">340,282,366,920,938,463,463,374,607,431,768,211,456</div>
+  <p>&#8776; 3.4 &#215; 10<sup>38</sup> &#8212; the count of distinct values the 128-bit frame can name.</p>
+  <p><button class="act" id="recompute">RECOMPUTE 2^128</button>
+  <span id="recompute-out" class="muted" style="margin-left:12px"></span></p>
+</section>
+
+<section class="sec" id="collisions">
+  <h2><span class="hex"></span>3 &#183; Collisions &#8212; None by Construction</h2>
+  <p>No birthday slogans. A canonical construction cannot collide: a GEOhex cell UUID is a
+  deterministic function of (q, r, layer, domain), and its coordinate packing is a bijection &#8212;
+  the packed 32 bits are stored raw, so decode is the exact inverse of mint. Two different cells
+  cannot produce one identifier, because their identifiers differ in fields that are read, not hashed.</p>
+  <div class="chips">
+    <div class="chip"><b>201,152</b> cell mints &#8212; <b>0</b> collisions &#8212; <b>0</b> decode failures (measured, SOM-DOC-10515)</div>
+    <div class="chip">canonicality panel: <b>36</b> UUIDs identical across 3 processes</div>
+    <div class="chip">Python &#8801; JavaScript encoders: <b>1,200 / 1,200</b> byte-equal</div>
+  </div>
+  <p class="muted">Mint a cell and decode it back, here, in your browser:</p>
+  <p>
+    <label>q <input id="in-q" type="number" value="3" min="-32768" max="32767"></label>
+    <label>r <input id="in-r" type="number" value="-2" min="-32768" max="32767"></label>
+    <label>layer <input id="in-l" type="number" value="1" min="0" max="15"></label>
+    <button class="act" id="mint">MINT + DECODE</button>
+  </p>
+  <div class="panel">
+    <div>UUID&nbsp;&nbsp;<span class="kbd" id="mint-out" style="word-break:break-all">3403e703-fffe-81e0-9600-000147b91aef</span></div>
+    <div style="margin-top:6px">decoded&nbsp;&nbsp;<span class="kbd" id="dec-out">(q 3, r -2, layer 1, domain 0xE)</span>
+    <span id="rt-out" class="gold" style="margin-left:12px">ROUND TRIP: EXACT</span></div>
+    <div class="small" style="margin-top:8px">The default cell (3, -2) is the estate's known vector:
+    three independent implementations mint the identical string. Enforcement lives at gates, never
+    in the identifier. Objects (type 0x341) carry layer and domain only &#8212; an object's cell lives
+    in its record (measured, SOM-DOC-10515 &#167;5).</div>
+  </div>
+</section>
+
+<section class="sec" id="shelling">
+  <h2><span class="hex"></span>4 &#183; Fractal Shelling &#8212; a Volumetric Scale-Space</h2>
+  <p>Not a map of a surface. The addressing axes are five:
+  <span class="kbd">direction (2) &#215; radius (1) &#215; fractal depth (1) &#215; time (1)</span>.
+  Shells subdivide as the surface does; the structure recurses in radius as well as angle.
+  Each cell of a shell is the Voronoi cell of a sphere vertex, and its centre lies on the
+  <b>normal ray</b> from the origin &#8212; direction is the address. Extruded along their normals,
+  the cells of every shell partition the volume into voxels, at every depth.</p>
+  <div class="grid2">
+    <div>
+      <canvas id="sph" width="880" height="880"></canvas>
+      <p class="small">PROJECTION &#8212; one shell of the volume, flattened for a flat screen.
+      The construction is volumetric; any 2D rendering of it, including our own pulse, is a
+      presentation. Gold points: the 12 original corners &#8212; the pentagon cells sit there at every depth.</p>
+      <p>
+        <button class="act dim" data-nu="1">&#957; = 1</button>
+        <button class="act dim" data-nu="2">&#957; = 2</button>
+        <button class="act dim" data-nu="4">&#957; = 4</button>
+        <button class="act dim" data-nu="8" aria-pressed="true">&#957; = 8</button>
+      </p>
+      <p>vertices generated by the construction: <b class="kbd" id="geo-count">&#8212;</b><br>
+      formula 10&#957;<sup>2</sup> + 2: <b class="kbd" id="geo-formula">&#8212;</b>
+      <span id="geo-verdict" class="gold" style="margin-left:10px"></span></p>
+    </div>
+    <div>
+      <table id="celltable">
+        <tr><th>&#957;</th><th>cells = 10&#957;&#178;+2</th><th>hexagons</th><th>pentagons</th><th>check</th></tr>
+        <tr data-nu="1"><td>1</td><td>12</td><td>0</td><td>12</td><td class="chk"></td></tr>
+        <tr data-nu="2"><td>2</td><td>42</td><td>30</td><td>12</td><td class="chk"></td></tr>
+        <tr data-nu="8"><td>8</td><td>642</td><td>630</td><td>12</td><td class="chk"></td></tr>
+        <tr data-nu="64"><td>64</td><td>40,962</td><td>40,950</td><td>12</td><td class="chk"></td></tr>
+        <tr data-nu="256"><td>256</td><td>655,362</td><td>655,350</td><td>12</td><td class="chk"></td></tr>
+      </table>
+      <p class="small">The pentagon count is not a defect to engineer away: Euler's theorem forces
+      exactly 12 in any hexagonal tiling of a sphere. They are permanent landmarks &#8212; and measured:
+      the smallest cell at every depth is a pentagon cell (below).</p>
+      <div class="panel">
+        <b>THE DENSITY LAW</b>
+        <p style="margin:8px 0">&#961;(s) = 1 / (&#937;<sup>1.5</sup> &#183; s<sup>3</sup>), with
+        &#937; = 4&#960; / (10&#957;<sup>2</sup>+2) the mean solid angle per cell.
+        Voxel size at radius s is s&#183;&#8730;&#937; &#8212; and a splat's spread is the same quantity:
+        &#963; = s&#183;&#8730;&#937;. Density and splat ignorance are one number, fixed by &#957; alone.</p>
+        <p style="margin:8px 0"><label>radius s (at &#957; = 64): <input type="range" id="in-s" min="0" max="100" value="30"></label>
+        <span class="kbd" id="s-val"></span></p>
+        <p style="margin:4px 0" class="small">voxel size / &#963;: <span class="kbd" id="vox-out"></span> &#183;
+        &#961;(s): <span class="kbd" id="rho-out"></span> per unit volume &#183;
+        &#961;&#183;s&#179; = <span class="kbd" id="rho3-out"></span> at every radius</p>
+        <p style="margin:8px 0" class="small">Measured: &#961;&#183;s&#179; is constant to all printed digits and the
+        closed form agrees <span class="kbd" style="color:var(--ink)">100.0000%</span> (SOM-DOC-10516).
+        Cell solid angles run 0.45&#215; to 1.21&#215; of the mean &#8212; max/min 2.69 at &#957; = 64, bounded &#8776;2.8,
+        defect-pinned: the minimum is always a pentagon cell, the maximum sits at face centres.
+        Centre-vs-normal deviation: max 0.34&#176;, falling as 1/&#957; (SOM-DOC-10516).</p>
+      </div>
+      <div class="panel">
+        <b>THE PYRAMID COSTS 8/7</b>
+        <p style="margin:8px 0">With halving subdivision, each coarser depth holds 1/8 the addresses
+        of the depth below it (2<sup>3</sup>: the structure branches in volume, not on a surface).
+        Summed over every depth: 1 + 1/8 + 1/64 + &#8230; = 1 / (1 &#8722; 1/8) = <b class="gold">8/7</b>.
+        The whole fractal pyramid &#8212; every depth, addressable &#8212; costs 8/7 &#215; the finest
+        level's addresses alone. Fractal shelling is nearly free in address space.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:16px">The witnesses addressed here are 4D spacetime Gaussians &#8212;
+  splat = { thing, Gaussian4 } (the SIDC doctrine). The voxel commits where a witness lives in the
+  five-axis space; the record carries the Gaussian itself.</p>
+  <p class="small">Surface grids (S2, HEALPix, H3) tile a sphere's skin; this construction shells its
+  volume. Its mathematical neighbours are octrees, scale-space, volumetric grid research, and 4D
+  Gaussian splatting &#8212; the binding of that volume to a canonical semantic identifier is the contribution.</p>
+</section>
+
+<section class="sec" id="accurates">
+  <h2><span class="hex"></span>5 &#183; The Accurates &#8212; per Namespace, per Concept</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>PER NAMESPACE</h3>
+      <div class="stat"><span>namespaces (2<sup>12</sup>)</span><b>4,096</b></div>
+      <div class="stat"><span>identifiers per namespace (2<sup>116</sup>)</span><b>&#8776; 8.3 &#215; 10<sup>34</sup></b></div>
+      <div class="stat"><span>(type, namespace) classes (2<sup>24</sup>)</span><b>16,777,216</b></div>
+      <p class="small">2<sup>116</sup> in full: 83,076,749,736,557,242,056,487,941,267,521,536.
+      Fixing type and namespace spends 24 of the 128 bits; the remaining 116 are the span of one namespace.</p>
+      <p><button class="act dim" data-check="ns">CHECK</button> <span class="small chk-out"></span></p>
+    </div>
+    <div class="card">
+      <h3>HEX DIALECT &#8212; ns 0x3E7</h3>
+      <div class="stat"><span>(q, r) window per layer per domain (2<sup>32</sup>)</span><b>4,294,967,296</b></div>
+      <div class="stat"><span>layers &#215; domains</span><b>16 &#215; 16</b></div>
+      <div class="stat"><span>canonical cell identities (2<sup>40</sup>)</span><b>&#8776; 1.1 &#215; 10<sup>12</sup></b></div>
+      <p class="small">In full: 1,099,511,627,776 cell identities, each the canonical function of its
+      (q, r, layer, domain). Decode is exact &#8212; a bijection &#8212; so decode error is zero by construction,
+      not by testing luck (the testing is in &#167;3 anyway).</p>
+      <p><button class="act dim" data-check="hex">CHECK</button> <span class="small chk-out"></span></p>
+    </div>
+    <div class="card">
+      <h3>ICOSPHERIC AT EARTH SCALE</h3>
+      <table>
+        <tr><th>&#957;</th><th>cells</th><th>&#937; (sr)</th><th>cell size</th><th>at R = 6,371 km</th></tr>
+        <tr><td>64</td><td>40,962</td><td>3.07e-4</td><td>1.00&#176;</td><td>111.6 km</td></tr>
+        <tr><td>256</td><td>655,362</td><td>1.92e-5</td><td>0.251&#176;</td><td>27.9 km</td></tr>
+        <tr><td>1024</td><td>10,485,762</td><td>1.20e-6</td><td>0.0627&#176;</td><td>6.98 km</td></tr>
+      </table>
+      <p class="small">The grid's precision is a percentage, not a distance: relative voxel accuracy is
+      &#8730;&#937; at <i>every</i> radius &#8212; at &#957; = 64, &#8776;1.75%, at the Earth's surface and at any
+      other shell alike. A global 10 m surface addressing needs &#8776;43 bits of cell index &#8212; it fits
+      the frame. At &#957; = 1024 the full spatial address is 39 bits (24 cell + 15 shell) with 27 payload
+      bits spare &#8212; and the cell index is exactly 24 bits, precisely the width of the frame's
+      coordinate field (SOM-DOC-10516).</p>
+      <p><button class="act dim" data-check="earth">CHECK</button> <span class="small chk-out"></span></p>
+    </div>
+    <div class="card">
+      <h3>RGB LENS</h3>
+      <div class="stat"><span>sectors (2<sup>12</sup>)</span><b>4,096</b></div>
+      <div class="stat"><span>direction resolution &#8776;</span><b>&#957; &#8776; 20 tessellation</b></div>
+      <p class="small">A &#957; = 20 shell has 4,002 cells; the 12-bit colour lens resolves direction to
+      about the same coarseness. That is the design: the lens groups directions into sectors a glance
+      can hold. It never leaf-addresses &#8212; identity lives in the full 128 bits, not in the colour.</p>
+      <p><button class="act dim" data-check="rgb">CHECK</button> <span class="small chk-out"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="presentations">
+  <h2><span class="hex"></span>6 &#183; Presentations &#8212; Labeled as Presentations</h2>
+  <p class="muted">Three views of one identifier. Each is computed from the bits, deterministically;
+  none carries information the bits do not.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">DETERMINISTIC DERIVATION</span>
+      <h3>GEOMETRY</h3>
+      <p class="small">The shelling of &#167;4: direction, radius, depth &#8212; the identifier unfolded
+      into the volume it addresses. Recompute it anywhere and it agrees, because it is a function.</p></div>
+    <div class="card"><span class="tag">DETERMINISTIC DERIVATION</span>
+      <h3>RGB SECTOR LENS</h3>
+      <p class="small">12 bits of colour over the fractal field: 4,096 coarse sectors for the eye.
+      A lens that groups, never a name that addresses.</p></div>
+    <div class="card"><span class="tag">DETERMINISTIC DERIVATION</span>
+      <h3>VECTOR POINT-CLOUD ARRAYS</h3>
+      <p class="small">Direction vectors and shell radii as arrays &#8212; the substrate read as a field
+      of witnesses (&#167;4). A density display is a statistic and is captioned as one.</p></div>
+  </div>
+  <p style="margin-top:16px">One identity, many views; views never add payload.<br>
+  <b>Identifiers commit CLASS and PLACEMENT. Records commit CONTENT.</b></p>
+</section>
+
+<footer class="foot">
+  <div class="verbs">
+    <div><b>mint</b> <span>= commit</span></div>
+    <div><b>decode</b> <span>= know</span></div>
+    <div><b>receipt</b> <span>= witness</span></div>
+    <div><b>supersede</b> <span>= correct</span></div>
+    <div><span>the registry issues, never resolves</span></div>
+  </div>
+  <p class="small" style="margin-top:14px">Every figure computed from the construction;
+  verification: SOM-DOC-10515 / SOM-DOC-10516. &#183; SOM-DOC-10517 &#183; SoMaCoSF</p>
+</footer>
+
+</div>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.from(document.querySelectorAll(s))};
+function grp(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+/* ---- the frame ---- */
+var FIELDS=[["type",12,"The class of the thing. 4,096 classes fit; the class is committed by the identifier itself, readable by anyone, with no lookup."],
+["namespace",12,"The world the identifier belongs to. 4,096 namespaces; a dialect pins its own (the hex dialect pins 0x3E7)."],
+["timestamp / coordinates",24,"When the thing was minted - or, in a dialect that packs coordinates here, the low 24 bits of position. The type field says which reading applies: semantics in the identifier."],
+["version",4,"Value 8. The frame is UUIDv8: a custom layout inside the standard's own rules for one."],
+["fractal",12,"Three 4-bit axes: depth (where in the fractal), domain (which facet of the world), generation (which supersession line). It splits 4 + 4 + 4 = 12."],
+["variant",2,"The RFC variant bits. Two bits spent so the frame stays a citizen of the UUID standard."],
+["provenance",4,"Which authority path minted it: 16 provenance classes, committed at mint, not asserted later."],
+["signal",16,"A graded value carried in the identifier - quality, confidence, strength - 65,536 steps, read at K0 with the rest."],
+["tail",42,"DERIVED, never random. The tail is a hash of the record: the same record always yields the same tail, so identity is recomputable and duplicates are detectable. No entropy is drawn because none is needed."]];
+var bar=$("#bitbar"), flds=$("#flds");
+FIELDS.forEach(function(f,i){var d=document.createElement("div");d.style.flexGrow=f[1];if(i%2)d.className="alt";d.textContent=f[1];bar.appendChild(d);
+var b=document.createElement("button");b.className="fld";b.setAttribute("aria-pressed","false");
+b.innerHTML="<b></b><span></span>";b.querySelector("b").textContent=f[0];b.querySelector("span").textContent=f[1]+" bits";
+b.addEventListener("click",function(){$$(".fld").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+$("#deriv").innerHTML="<b>"+f[0]+" - "+f[1]+" bits.</b> "+f[2];});flds.appendChild(b);});
+$("#sumline").innerHTML=FIELDS.map(function(f){return f[1]}).join(" + ")+" = <b>128</b>";
+/* ---- mint / decode (encoder port, byte-equal to the corpus Python: SOM-DOC-10515) ---- */
+function fmtUUID(v){var h=v.toString(16).padStart(32,"0");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
+function xmur3Next(t){var h=(1779033703^t.length)>>>0;for(var i=0;i<t.length;i++){h=Math.imul((h^t.charCodeAt(i))>>>0,3432918353)>>>0;h=((h<<13)|(h>>>19))>>>0}
+return function(){h=Math.imul((h^(h>>>16))>>>0,2246822507)>>>0;h=Math.imul((h^(h>>>13))>>>0,3266489909)>>>0;h=(h^(h>>>16))>>>0;return h}}
+function random42FromSeed(t){var n=xmur3Next(String(t));var a=n(),b=n();return a*2097152+(b>>>11)}
+function mintHexCell(q,r,layer){layer=(layer===undefined?1:layer)&0xF;var packed=(((q&0xFFFF)<<16)|(r&0xFFFF))>>>0;
+var ts=packed&0xFFFFFF,hi=(packed>>>24)&0xFF,tail=random42FromSeed("hexcell:"+q+":"+r);
+var rand=hi*17179869184+(tail%17179869184),fr=(layer<<8)|(0xE<<4);
+var v=(0x340n<<116n)|(0x3E7n<<104n)|(BigInt(ts)<<80n)|(8n<<76n)|(BigInt(fr)<<64n)|(2n<<62n)|(5n<<58n)|(32768n<<42n)|BigInt(Math.floor(rand));
+return fmtUUID(v)}
+function parseU(s){var h=String(s).replace(/-/g,"");if(!/^[0-9a-f]{32}$/i.test(h))return null;var v=BigInt("0x"+h);
+function f(sh,w){return Number((v>>BigInt(sh))&((1n<<BigInt(w))-1n))}
+return{type:f(116,12),time:f(80,24),depth:f(72,4),domain:f(68,4),rand:v&((1n<<42n)-1n)}}
+function decodeHexCell(s){var p=parseU(s);if(!p||p.type!==0x340)return null;
+var hi=Number((p.rand>>34n)&0xFFn),packed=((p.time&0xFFFFFF)|(hi<<24))>>>0;
+function s16(x){x&=0xFFFF;return x&0x8000?x-0x10000:x}
+return{q:s16(packed>>>16),r:s16(packed&0xFFFF),layer:p.depth,domain:p.domain}}
+$("#mint").addEventListener("click",function(){var q=+$("#in-q").value|0,r=+$("#in-r").value|0,l=+$("#in-l").value|0;
+if(q<-32768||q>32767||r<-32768||r>32767||l<0||l>15){$("#rt-out").textContent="OUT OF CONTRACT: q, r are int16; layer is 4 bits";return}
+var u=mintHexCell(q,r,l),d=decodeHexCell(u);$("#mint-out").textContent=u;
+$("#dec-out").textContent="(q "+d.q+", r "+d.r+", layer "+d.layer+", domain 0x"+d.domain.toString(16).toUpperCase()+")";
+var ok=d.q===q&&d.r===r&&d.layer===l;$("#rt-out").textContent=ok?"ROUND TRIP: EXACT":"ROUND TRIP: MISMATCH";});
+/* ---- address space ---- */
+$("#recompute").addEventListener("click",function(){var v=(2n**128n).toString();
+var match=grp(v)===$("#addrnum").textContent.trim();
+$("#recompute-out").textContent="computed in your browser just now: "+grp(v)+(match?" - MATCHES the figure above":" - MISMATCH");});
+/* ---- cell table checks ---- */
+function cells(nu){return 10*nu*nu+2}
+$$("#celltable tr[data-nu]").forEach(function(tr){var nu=+tr.dataset.nu;
+var ok=+tr.children[1].textContent.replace(/,/g,"")===cells(nu)&&+tr.children[2].textContent.replace(/,/g,"")===cells(nu)-12&&+tr.children[3].textContent===12;
+tr.querySelector(".chk").textContent=ok?"EXACT":"CHECK FAILED";tr.querySelector(".chk").style.color=ok?"var(--gold)":"inherit";});
+/* ---- tessellation, computed in-page ---- */
+var ICO={v:[],e:[],f:[]};
+(function(){var t=(1+Math.sqrt(5))/2;var raw=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+ICO.v=raw.map(function(p){var l=Math.hypot(p[0],p[1],p[2]);return[p[0]/l,p[1]/l,p[2]/l]});
+ICO.f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+function edges(){var s=new Set();ICO.f.forEach(function(f){[[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(function(p){s.add(Math.min(p[0],p[1])+"_"+Math.max(p[0],p[1]))})});
+ICO.e=Array.from(s).map(function(k){return k.split("_").map(Number)})}edges();})();
+var geoCache={1:ICO};
+function subdivide(g){var v=g.v.slice(),cache={};function mid(a,b){var k=a<b?a+"_"+b:b+"_"+a;if(cache[k]!==undefined)return cache[k];
+var m=[(v[a][0]+v[b][0])/2,(v[a][1]+v[b][1])/2,(v[a][2]+v[b][2])/2];var l=Math.hypot(m[0],m[1],m[2]);m=[m[0]/l,m[1]/l,m[2]/l];
+v.push(m);cache[k]=v.length-1;return cache[k]}
+var f=[];g.f.forEach(function(F){var a=F[0],b=F[1],c=F[2],ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);
+f.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca])});
+var s=new Set();f.forEach(function(F){[[F[0],F[1]],[F[1],F[2]],[F[2],F[0]]].forEach(function(p){s.add(Math.min(p[0],p[1])+"_"+Math.max(p[0],p[1]))})});
+return{v:v,e:Array.from(s).map(function(k){return k.split("_").map(Number)}),f:f}}
+function geo(nu){if(geoCache[nu])return geoCache[nu];var l=Math.round(Math.log2(nu));var g=ICO;for(var i=0;i<l;i++)g=subdivide(g);geoCache[nu]=g;return g}
+var cv=$("#sph"),ctx=cv.getContext("2d"),curNu=8,ang=0.6,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){var g=geo(curNu),cx=440,cy=440,R=392,ct=Math.cos(0.42),st=Math.sin(0.42),ca=Math.cos(ang),sa=Math.sin(ang);
+ctx.clearRect(0,0,880,880);var P=g.v.map(function(p){var x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1];
+return[cx+R*x,cy+R*(y*ct-z*st),y*st+z*ct]});
+ctx.lineWidth=1;g.e.forEach(function(e){var a=P[e[0]],b=P[e[1]];var d=(a[2]+b[2])/2;
+ctx.strokeStyle="rgba(154,151,142,"+(0.10+0.13*(d+1)/2)+")";ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});
+P.forEach(function(p,i){var gold=i<12;ctx.fillStyle=gold?"#C9A227":"rgba(232,230,225,"+(0.35+0.4*(p[2]+1)/2)+")";
+ctx.beginPath();ctx.arc(p[0],p[1],gold?5:3,0,7);ctx.fill()});
+$("#geo-count").textContent=grp(g.v.length);$("#geo-formula").textContent=grp(cells(curNu));
+$("#geo-verdict").textContent=g.v.length===cells(curNu)?"EQUAL":"MISMATCH";
+if(!reduced){ang+=0.0035;requestAnimationFrame(draw)}}
+$$("[data-nu]").forEach(function(b){if(b.tagName!=="BUTTON")return;b.addEventListener("click",function(){
+$$("[data-nu]").forEach(function(x){if(x.tagName==="BUTTON")x.setAttribute("aria-pressed","false")});
+b.setAttribute("aria-pressed","true");curNu=+b.dataset.nu;if(reduced)draw();});});
+draw();
+/* ---- density slider (nu = 64) ---- */
+var OM64=4*Math.PI/cells(64);
+function updS(){var t=+$("#in-s").value/100,s=Math.pow(10,3*t),sq=Math.sqrt(OM64);
+$("#s-val").textContent="s = "+(s<10?s.toFixed(2):s.toFixed(0));
+$("#vox-out").textContent=(s*sq).toFixed(3)+" units";
+$("#rho-out").textContent=Math.pow(OM64,-1.5)*Math.pow(s,-3)<0.001?(Math.pow(OM64,-1.5)*Math.pow(s,-3)).toExponential(2):(Math.pow(OM64,-1.5)*Math.pow(s,-3)).toFixed(3);
+$("#rho3-out").textContent=Math.pow(OM64,-1.5).toFixed(1)}
+$("#in-s").addEventListener("input",updS);updS();
+/* ---- accurates checks ---- */
+var CHECKS={ns:function(){return grp(2n**12n)+" namespaces; span "+grp(2n**116n)+"; classes "+grp(2n**24n)+" - computed"},
+hex:function(){return "window "+grp(2n**32n)+"; total "+grp(2n**40n)+" - computed"},
+earth:function(){function row(nu){var om=4*Math.PI/cells(nu),sq=Math.sqrt(om);return "nu="+nu+": "+grp(cells(nu))+" cells, Om "+om.toExponential(2)+" sr, "+(sq*180/Math.PI).toFixed(nu===64?2:3)+" deg, "+(6371*sq).toFixed(1)+" km"}
+return[64,256,1024].map(row).join("; ")},
+rgb:function(){return "sectors "+grp(2**12)+"; nu=20 shell has "+grp(cells(20))+" cells - computed"}};
+$$("[data-check]").forEach(function(b){b.addEventListener("click",function(){
+b.parentElement.querySelector(".chk-out").textContent=CHECKS[b.dataset.check]();});});
+/* ---- harness hooks ---- */
+window.GYST={sumWidths:function(){return FIELDS.reduce(function(a,f){return a+f[1]},0)},
+address:function(){return grp(2n**128n)},cells:cells,
+omega:function(nu){return 4*Math.PI/cells(nu)},
+earthKm:function(nu){return 6371*Math.sqrt(4*Math.PI/cells(nu))},
+mint:mintHexCell,decodeCell:decodeHexCell,geoCount:function(nu){return geo(nu).v.length},
+pyramid:function(){return 8/7}};
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 896" width="1440" height="896">
+<rect x="0" y="0" width="1440" height="4000" fill="#0b0e0d"/>
+<text x="64" y="52" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b" letter-spacing="0.18em">SOMACO PROTOCOL &#183; IMBUUID</text>
+<text x="64" y="92" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="26" fill="#ccd3cc" font-weight="bold">THE PAGE, ENCODED &#183; ONE UUID, ELEVEN CHILDREN</text>
+<text x="64" y="120" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#8b948b">Minted values drawn in full: the page UUID, eleven child UUIDs, every child tail a hash commitment to the parent.</text>
+<line x1="64" y1="140" x2="1376" y2="140" stroke="#232a24" stroke-width="1"/>
+<polygon points="530,166 910,166 972,224 910,282 530,282 468,224" fill="#141815" stroke="#C9A227" stroke-width="2"/>
+<text x="720" y="188" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#C9A227" text-anchor="middle" letter-spacing="0.16em">THE PAGE &#183; PAGE:BUILD/INDEX</text>
+<text x="720" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" text-anchor="middle" font-weight="bold">build.somacosf.com</text>
+<text x="720" y="236" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle">551efea8-49e0-8200-8c00-0275da8b7094</text>
+<text x="720" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9" fill="#8b948b" text-anchor="middle">PROVISIONAL &#183; TYPE 0x551 &#183; DEPTH 2 &#183; GEN 0</text>
+<text x="720" y="274" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle">CONTENT SHA256 4e5c76272fc6&#8230;</text>
+<line x1="720" y1="282" x2="720" y2="336" stroke="#5d665d" stroke-width="1"/>
+<line x1="120" y1="336" x2="1320" y2="336" stroke="#5d665d" stroke-width="1"/>
+<line x1="120" y1="336" x2="120" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="68" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="120" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">01</text>
+<text x="120" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">PREMISE</text>
+<text x="120" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe63-a5b9-8301</text>
+<text x="120" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0236babb70f2</text>
+<text x="120" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 95e5de6e9551&#8230;</text>
+<text x="120" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 1 &#183; PROVISIONAL</text>
+<rect x="92" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="92" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="92" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="240" y1="336" x2="240" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="188" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="240" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">02</text>
+<text x="240" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">FLOW</text>
+<text x="240" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efec3-5fdd-8302</text>
+<text x="240" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0219d39643d9</text>
+<text x="240" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 e2250176268f&#8230;</text>
+<text x="240" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 2 &#183; PROVISIONAL</text>
+<rect x="212" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="212" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="212" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="360" y1="336" x2="360" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="308" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="360" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">03</text>
+<text x="360" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">SCHEMA</text>
+<text x="360" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe27-1fdb-8303</text>
+<text x="360" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-02b0f06a45de</text>
+<text x="360" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 be5fa653ab67&#8230;</text>
+<text x="360" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 3 &#183; PROVISIONAL</text>
+<rect x="332" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="332" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="332" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="480" y1="336" x2="480" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="428" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="480" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">04</text>
+<text x="480" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">MATH</text>
+<text x="480" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe40-dbc5-8304</text>
+<text x="480" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0152d88abf05</text>
+<text x="480" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 487c4d263df7&#8230;</text>
+<text x="480" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 4 &#183; PROVISIONAL</text>
+<rect x="452" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="452" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="452" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="600" y1="336" x2="600" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="548" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="600" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">05</text>
+<text x="600" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">OMARCHY</text>
+<text x="600" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efed6-1f86-8305</text>
+<text x="600" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0292a8cc1c84</text>
+<text x="600" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 f04ad3a8ddff&#8230;</text>
+<text x="600" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 5 &#183; PROVISIONAL</text>
+<rect x="572" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="572" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="572" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="720" y1="336" x2="720" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="668" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="720" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">06</text>
+<text x="720" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">EXECUTABLE</text>
+<text x="720" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe36-f3db-8306</text>
+<text x="720" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-03a6341fbc2c</text>
+<text x="720" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 c3560c854fa9&#8230;</text>
+<text x="720" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 6 &#183; PROVISIONAL</text>
+<rect x="692" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="692" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="692" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="840" y1="336" x2="840" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="788" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="840" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">07</text>
+<text x="840" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">ESTATE</text>
+<text x="840" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe0f-3ada-8307</text>
+<text x="840" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-016018671cf9</text>
+<text x="840" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 3dfd27daa9cd&#8230;</text>
+<text x="840" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 7 &#183; PROVISIONAL</text>
+<rect x="812" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="812" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="812" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="960" y1="336" x2="960" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="908" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="960" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">08</text>
+<text x="960" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">PROOF</text>
+<text x="960" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efeeb-8b72-8308</text>
+<text x="960" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-033b9c81a8d1</text>
+<text x="960" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 30455c39d566&#8230;</text>
+<text x="960" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 8 &#183; PROVISIONAL</text>
+<rect x="932" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="932" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="932" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="1080" y1="336" x2="1080" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="1028" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="1080" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">09</text>
+<text x="1080" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">ROOM</text>
+<text x="1080" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe29-a17d-8309</text>
+<text x="1080" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-001b7eccc040</text>
+<text x="1080" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 8d0c9df68221&#8230;</text>
+<text x="1080" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 9 &#183; PROVISIONAL</text>
+<rect x="1052" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1052" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1052" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="1200" y1="336" x2="1200" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="1148" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="1200" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">10</text>
+<text x="1200" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">DNA</text>
+<text x="1200" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efe93-4615-830a</text>
+<text x="1200" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0260d90ca893</text>
+<text x="1200" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 64707cb54f84&#8230;</text>
+<text x="1200" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 10 &#183; PROVISIONAL</text>
+<rect x="1172" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1172" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1172" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<line x1="1320" y1="336" x2="1320" y2="384" stroke="#5d665d" stroke-width="1"/>
+<rect x="1268" y="384" width="104" height="140" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="1320" y="408" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" text-anchor="middle" letter-spacing="0.1em">11</text>
+<text x="1320" y="430" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#ccd3cc" text-anchor="middle" font-weight="bold">DOOR</text>
+<text x="1320" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">551efeb0-1cf2-830b</text>
+<text x="1320" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#ccd3cc" text-anchor="middle">8c00-0085b36d8c67</text>
+<text x="1320" y="490" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7" fill="#5d665d" text-anchor="middle">SHA256 c3484577c7cf&#8230;</text>
+<text x="1320" y="510" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="7.5" fill="#5d665d" text-anchor="middle" letter-spacing="0.04em">GEN 11 &#183; PROVISIONAL</text>
+<rect x="1292" y="538" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1292" y="551" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<rect x="1292" y="564" width="56" height="7" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<text x="720" y="612" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b" text-anchor="middle">BENEATH EVERY SECTION: THE RECORDS IT RESOLVES TO &#183; DELIVERIES, RECEIPTS, REGISTRY ENTRIES</text>
+<text x="720" y="636" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b" text-anchor="middle">DECODE THE TITLE UUID, WALK THE CHILDREN, RESOLVE THE RECORDS: THE PAGE RE-DERIVES ITSELF</text>
+<rect x="64" y="692" width="1312" height="84" fill="#141815" stroke="#1d4d3a" stroke-width="1" rx="4"/>
+<text x="88" y="724" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">THE REGISTRY ENCODES THE PAGE</text>
+<text x="88" y="750" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">87 RECORDS &#183; SITE 46 (0x550) &#183; LAYER 40 (0x551) &#183; REGISTRY 1 (0x558) &#183; THE LIST NAMES ITSELF &#183; THE REGISTRY ISSUES, NEVER RESOLVES &#183; THIS TREE IN FULL: DOCS/PAGE-UUID.MD SECTION 5</text>
+<line x1="64" y1="812" x2="1376" y2="812" stroke="#232a24" stroke-width="1"/>
+<text x="64" y="840" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#ccd3cc">VALUES AS MINTED IN DOCS/PAGE-UUID.MD &#183; VERIFIED IN THE MINT RUN: K0 DECODE RE-EXTRACTED, EVERY TAIL RECOMPUTED, 12 OF 12 EQUAL</text>
+<text x="64" y="860" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5d665d">ALL IDENTITIES PROVISIONAL &#183; PRODUCTION MINTING WAITS ON THE FOUNDER'S THREE RULINGS</text>
+</svg>

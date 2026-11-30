@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ghost Catalog: SOM-DOC-10410-v1.0.0 | geohex.somacosf.com diagrams | 2026-10-16 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="1200" height="790" fill="#07080a" rx="8"/>
+<text x="40" y="52" font-size="20" fill="#ece9e2" text-anchor="start" font-weight="700">THE ANCHOR LAW — what is inside the UUID, what is outside it</text>
+<rect x="40" y="80" width="520" height="500" rx="14" fill="#0d0f13" stroke="#2ec4a8" stroke-width="2"/>
+<text x="70" y="124" font-size="18" fill="#2ec4a8" text-anchor="start" font-weight="700">INSIDE THE UUID</text>
+<rect x="70" y="146" width="460" height="76" rx="10" fill="#07080a" stroke="#2a2e38" stroke-width="2"/>
+<text x="300" y="178" font-size="15" fill="#ece9e2" text-anchor="middle" font-weight="600">7e9f3a2c-4b1d-8f2a-9c3d-2a1b3c4d5e6f</text>
+<text x="300" y="202" font-size="13" fill="#9a958a" text-anchor="middle" font-weight="600">gyst-hex/1.0.0 · synthetic illustration</text>
+<line x1="300" y1="236" x2="300" y2="276" stroke="#2ec4a8" stroke-width="2"/>
+<text x="300" y="258" font-size="13" fill="#2ec4a8" text-anchor="middle" font-weight="600">decode</text>
+<rect x="70" y="284" width="108" height="72" rx="10" fill="#07080a" stroke="#2ec4a8" stroke-width="2"/>
+<text x="124" y="312" font-size="14" fill="#2ec4a8" text-anchor="middle" font-weight="700">q</text>
+<text x="124" y="340" font-size="18" fill="#ece9e2" text-anchor="middle" font-weight="700">14</text>
+<rect x="190" y="284" width="108" height="72" rx="10" fill="#07080a" stroke="#2ec4a8" stroke-width="2"/>
+<text x="244" y="312" font-size="14" fill="#2ec4a8" text-anchor="middle" font-weight="700">r</text>
+<text x="244" y="340" font-size="18" fill="#ece9e2" text-anchor="middle" font-weight="700">-7</text>
+<rect x="310" y="284" width="108" height="72" rx="10" fill="#07080a" stroke="#2ec4a8" stroke-width="2"/>
+<text x="364" y="312" font-size="14" fill="#2ec4a8" text-anchor="middle" font-weight="700">layer</text>
+<text x="364" y="340" font-size="18" fill="#ece9e2" text-anchor="middle" font-weight="700">9</text>
+<rect x="430" y="284" width="108" height="72" rx="10" fill="#07080a" stroke="#2ec4a8" stroke-width="2"/>
+<text x="484" y="312" font-size="14" fill="#2ec4a8" text-anchor="middle" font-weight="700">domain</text>
+<text x="484" y="340" font-size="18" fill="#ece9e2" text-anchor="middle" font-weight="700">1</text>
+<text x="70" y="396" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">exactly four fields come out.</text>
+<text x="70" y="420" font-size="15" fill="#9a958a" text-anchor="start" font-weight="700">nothing else.</text>
+<text x="70" y="470" font-size="18" fill="#e24b4b" text-anchor="start" font-weight="700">lat / lon</text>
+<text x="240" y="470" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">is NEVER in the bits</text>
+<line x1="66" y1="462" x2="170" y2="478" stroke="#e24b4b" stroke-width="3"/>
+<rect x="640" y="80" width="520" height="500" rx="14" fill="#0d0f13" stroke="#c9a227" stroke-width="2"/>
+<text x="670" y="124" font-size="18" fill="#c9a227" text-anchor="start" font-weight="700">OUTSIDE THE UUID — the geodetic anchor</text>
+<text x="670" y="168" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">origin</text>
+<text x="830" y="168" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">37.785, -122.4 · WGS84</text>
+<text x="670" y="208" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">rev</text>
+<text x="830" y="208" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">0 · versioned</text>
+<text x="670" y="248" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">orientation</text>
+<text x="830" y="248" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">— awaiting ruling</text>
+<text x="670" y="288" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">base-size</text>
+<text x="830" y="288" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">— awaiting ruling</text>
+<text x="670" y="328" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">epoch</text>
+<text x="830" y="328" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">— awaiting ruling</text>
+<text x="670" y="368" font-size="15" fill="#ece9e2" text-anchor="start" font-weight="700">provenance</text>
+<text x="830" y="368" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">— awaiting ruling</text>
+<rect x="670" y="412" width="330" height="44" rx="10" fill="#1a1608" stroke="#c9a227" stroke-width="2"/>
+<text x="688" y="441" font-size="15" fill="#c9a227" text-anchor="start" font-weight="700">CANDIDATE_NOT_RATIFIED</text>
+<text x="670" y="560" font-size="15" fill="#9a958a" text-anchor="start" font-weight="600">GPS comes from here — never from the UUID.</text>
+<line x1="300" y1="580" x2="300" y2="626" stroke="#ece9e2" stroke-width="2"/>
+<polygon points="300,640 292,626 308,626" fill="#ece9e2"/>
+<line x1="900" y1="580" x2="900" y2="626" stroke="#ece9e2" stroke-width="2"/>
+<polygon points="900,640 892,626 908,626" fill="#ece9e2"/>
+<rect x="380" y="640" width="440" height="110" rx="12" fill="#0d0f13" stroke="#c9a227" stroke-width="2"/>
+<text x="600" y="676" font-size="17" fill="#c9a227" text-anchor="middle" font-weight="700">DERIVE — anchor + axial</text>
+<text x="600" y="704" font-size="17" fill="#ece9e2" text-anchor="middle" font-weight="600">centroid + polygon</text>
+<text x="600" y="730" font-size="14" fill="#9a958a" text-anchor="middle" font-weight="600">cached, never canonical</text>
+</svg>

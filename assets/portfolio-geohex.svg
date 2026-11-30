@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+<title>Portfolio GeoHex — the Somaco Estate as a field of head splats</title>
+<rect x="0" y="0" width="1600" height="1200" fill="#0D0F13"/>
+<polygon points="928,508 928,660 800,736 672,660 672,508 800,432" fill="none" stroke="#262B33" stroke-width="1"/>
+<polygon points="1096,416 1096,752 800,924 504,752 504,416 800,244" fill="none" stroke="#262B33" stroke-width="1"/>
+<polygon points="1232,336 1232,832 800,1084 368,832 368,332 800,84" fill="none" stroke="#262B33" stroke-width="1"/>
+<polygon points="872,540 872,628 800,668 728,628 728,540 800,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="796,672 796,760 724,800 652,760 652,672 724,632" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="948,672 948,760 876,800 804,760 804,672 876,632" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1024,540 1024,628 952,668 880,628 880,540 952,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="948,408 948,496 876,536 804,496 804,408 876,368" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="796,408 796,496 724,536 652,496 652,408 724,368" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="720,540 720,628 648,668 576,628 576,540 648,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="720,804 720,892 648,932 576,892 576,804 648,764" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="872,804 872,892 800,932 728,892 728,804 800,764" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1024,804 1024,892 952,932 880,892 880,804 952,764" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1100,672 1100,760 1028,800 956,760 956,672 1028,632" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1176,540 1176,628 1104,668 1032,628 1032,540 1104,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1100,408 1100,496 1028,536 956,496 956,408 1028,368" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1024,276 1024,364 952,404 880,364 880,276 952,236" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="872,276 872,364 800,404 728,364 728,276 800,236" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="720,276 720,364 648,404 576,364 576,276 648,236" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="644,408 644,496 572,536 500,496 500,408 572,368" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="568,540 568,628 496,668 424,628 424,540 496,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="644,672 644,760 572,800 500,760 500,672 572,632" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="644,936 644,1024 572,1064 500,1024 500,936 572,896" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1100,936 1100,1024 1028,1064 956,1024 956,936 1028,896" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1328,540 1328,628 1256,668 1184,628 1184,540 1256,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="1100,144 1100,232 1028,272 956,232 956,144 1028,104" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="644,144 644,232 572,272 500,232 500,144 572,104" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<polygon points="416,540 416,628 344,668 272,628 272,540 344,500" fill="#12151A" stroke="#262B33" stroke-width="1"/>
+<line x1="800" y1="584" x2="648" y2="848" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="800" y2="848" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="952" y2="848" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1028" y2="716" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1104" y2="584" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1028" y2="452" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="952" y2="320" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="800" y2="320" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="648" y2="320" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="572" y2="452" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="496" y2="584" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="572" y2="716" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="572" y2="980" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1028" y2="980" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1256" y2="584" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="1028" y2="188" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="572" y2="188" stroke="#3A4048" stroke-width="1"/>
+<line x1="800" y1="584" x2="344" y2="584" stroke="#3A4048" stroke-width="1"/>
+<line x1="648" y1="848" x2="648" y2="760" stroke="#262B33" stroke-width="1"/>
+<circle cx="636" cy="764" r="2" fill="#6D747E"/>
+<circle cx="664" cy="744" r="2" fill="#6D747E"/>
+<circle cx="660" cy="776" r="2" fill="#6D747E"/>
+<circle cx="644" cy="772" r="2" fill="#6D747E"/>
+<circle cx="672" cy="756" r="2" fill="#6D747E"/>
+<circle cx="668" cy="760" r="2" fill="#6D747E"/>
+<circle cx="648" cy="760" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="648" cy="760" r="6" fill="#C9A227"/>
+<line x1="648" y1="848" x2="724" y2="892" stroke="#262B33" stroke-width="1"/>
+<circle cx="728" cy="872" r="2" fill="#6D747E"/>
+<circle cx="708" cy="880" r="2" fill="#6D747E"/>
+<circle cx="716" cy="884" r="2" fill="#6D747E"/>
+<circle cx="732" cy="872" r="2" fill="#6D747E"/>
+<circle cx="744" cy="892" r="2" fill="#6D747E"/>
+<circle cx="700" cy="896" r="2" fill="#6D747E"/>
+<circle cx="724" cy="892" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="724" cy="892" r="6" fill="#C9A227"/>
+<line x1="648" y1="848" x2="572" y2="892" stroke="#262B33" stroke-width="1"/>
+<circle cx="560" cy="892" r="2" fill="#6D747E"/>
+<circle cx="584" cy="908" r="2" fill="#6D747E"/>
+<circle cx="584" cy="880" r="2" fill="#6D747E"/>
+<circle cx="576" cy="872" r="2" fill="#6D747E"/>
+<circle cx="580" cy="876" r="2" fill="#6D747E"/>
+<circle cx="572" cy="876" r="2" fill="#6D747E"/>
+<circle cx="572" cy="892" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="572" cy="892" r="6" fill="#C9A227"/>
+<line x1="800" y1="848" x2="800" y2="760" stroke="#262B33" stroke-width="1"/>
+<circle cx="816" cy="756" r="2" fill="#6D747E"/>
+<circle cx="780" cy="756" r="2" fill="#6D747E"/>
+<circle cx="780" cy="752" r="2" fill="#6D747E"/>
+<circle cx="784" cy="756" r="2" fill="#6D747E"/>
+<circle cx="780" cy="756" r="2" fill="#6D747E"/>
+<circle cx="776" cy="756" r="2" fill="#6D747E"/>
+<circle cx="800" cy="760" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="800" cy="760" r="6" fill="#C9A227"/>
+<line x1="800" y1="848" x2="884" y2="820" stroke="#262B33" stroke-width="1"/>
+<circle cx="860" cy="824" r="2" fill="#6D747E"/>
+<circle cx="896" cy="832" r="2" fill="#6D747E"/>
+<circle cx="900" cy="808" r="2" fill="#6D747E"/>
+<circle cx="896" cy="840" r="2" fill="#6D747E"/>
+<circle cx="868" cy="836" r="2" fill="#6D747E"/>
+<circle cx="872" cy="832" r="2" fill="#6D747E"/>
+<circle cx="884" cy="820" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="884" cy="820" r="6" fill="#C9A227"/>
+<line x1="800" y1="848" x2="852" y2="920" stroke="#262B33" stroke-width="1"/>
+<circle cx="832" cy="916" r="2" fill="#6D747E"/>
+<circle cx="848" cy="940" r="2" fill="#6D747E"/>
+<circle cx="852" cy="896" r="2" fill="#6D747E"/>
+<circle cx="872" cy="908" r="2" fill="#6D747E"/>
+<circle cx="844" cy="912" r="2" fill="#6D747E"/>
+<circle cx="864" cy="900" r="2" fill="#6D747E"/>
+<circle cx="852" cy="920" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="852" cy="920" r="6" fill="#C9A227"/>
+<line x1="800" y1="848" x2="748" y2="920" stroke="#262B33" stroke-width="1"/>
+<circle cx="760" cy="932" r="2" fill="#6D747E"/>
+<circle cx="764" cy="932" r="2" fill="#6D747E"/>
+<circle cx="752" cy="932" r="2" fill="#6D747E"/>
+<circle cx="764" cy="920" r="2" fill="#6D747E"/>
+<circle cx="752" cy="936" r="2" fill="#6D747E"/>
+<circle cx="760" cy="924" r="2" fill="#6D747E"/>
+<circle cx="748" cy="920" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="748" cy="920" r="6" fill="#3A4048" stroke="#E24B4B" stroke-width="2"/>
+<line x1="800" y1="848" x2="716" y2="820" stroke="#262B33" stroke-width="1"/>
+<circle cx="696" cy="808" r="2" fill="#6D747E"/>
+<circle cx="700" cy="832" r="2" fill="#6D747E"/>
+<circle cx="700" cy="824" r="2" fill="#6D747E"/>
+<circle cx="712" cy="832" r="2" fill="#6D747E"/>
+<circle cx="716" cy="808" r="2" fill="#6D747E"/>
+<circle cx="712" cy="840" r="2" fill="#6D747E"/>
+<circle cx="716" cy="820" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="716" cy="820" r="6" fill="#C9A227"/>
+<line x1="952" y1="848" x2="952" y2="760" stroke="#262B33" stroke-width="1"/>
+<circle cx="968" cy="764" r="2" fill="#6D747E"/>
+<circle cx="952" cy="776" r="2" fill="#6D747E"/>
+<circle cx="940" cy="768" r="2" fill="#6D747E"/>
+<circle cx="928" cy="752" r="2" fill="#6D747E"/>
+<circle cx="964" cy="780" r="2" fill="#6D747E"/>
+<circle cx="932" cy="760" r="2" fill="#6D747E"/>
+<circle cx="952" cy="760" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="952" cy="760" r="6" fill="#C9A227"/>
+<line x1="1028" y1="716" x2="1028" y2="628" stroke="#262B33" stroke-width="1"/>
+<circle cx="1032" cy="616" r="2" fill="#6D747E"/>
+<circle cx="1004" cy="620" r="2" fill="#6D747E"/>
+<circle cx="1016" cy="624" r="2" fill="#6D747E"/>
+<circle cx="1020" cy="616" r="2" fill="#6D747E"/>
+<circle cx="1016" cy="644" r="2" fill="#6D747E"/>
+<circle cx="1044" cy="620" r="2" fill="#6D747E"/>
+<circle cx="1028" cy="628" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1028" cy="628" r="6" fill="#C9A227"/>
+<line x1="1028" y1="716" x2="1104" y2="760" stroke="#262B33" stroke-width="1"/>
+<circle cx="1096" cy="780" r="2" fill="#6D747E"/>
+<circle cx="1092" cy="764" r="2" fill="#6D747E"/>
+<circle cx="1084" cy="768" r="2" fill="#6D747E"/>
+<circle cx="1100" cy="748" r="2" fill="#6D747E"/>
+<circle cx="1100" cy="748" r="2" fill="#6D747E"/>
+<circle cx="1092" cy="776" r="2" fill="#6D747E"/>
+<circle cx="1104" cy="760" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1104" cy="760" r="6" fill="#C9A227"/>
+<line x1="1028" y1="716" x2="952" y2="760" stroke="#262B33" stroke-width="1"/>
+<circle cx="976" cy="756" r="2" fill="#6D747E"/>
+<circle cx="932" cy="752" r="2" fill="#6D747E"/>
+<circle cx="956" cy="748" r="2" fill="#6D747E"/>
+<circle cx="936" cy="760" r="2" fill="#6D747E"/>
+<circle cx="956" cy="748" r="2" fill="#6D747E"/>
+<circle cx="940" cy="752" r="2" fill="#6D747E"/>
+<circle cx="952" cy="760" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="952" cy="760" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="1028" y2="364" stroke="#262B33" stroke-width="1"/>
+<circle cx="1052" cy="364" r="2" fill="#6D747E"/>
+<circle cx="1048" cy="376" r="2" fill="#6D747E"/>
+<circle cx="1016" cy="380" r="2" fill="#6D747E"/>
+<circle cx="1016" cy="348" r="2" fill="#6D747E"/>
+<circle cx="1040" cy="356" r="2" fill="#6D747E"/>
+<circle cx="1020" cy="384" r="2" fill="#6D747E"/>
+<circle cx="1028" cy="364" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1028" cy="364" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="1096" y2="396" stroke="#262B33" stroke-width="1"/>
+<circle cx="1092" cy="412" r="2" fill="#6D747E"/>
+<circle cx="1084" cy="396" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="376" r="2" fill="#6D747E"/>
+<circle cx="1108" cy="396" r="2" fill="#6D747E"/>
+<circle cx="1076" cy="380" r="2" fill="#6D747E"/>
+<circle cx="1092" cy="416" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="396" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1096" cy="396" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="1112" y2="472" stroke="#262B33" stroke-width="1"/>
+<circle cx="1100" cy="460" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="464" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="488" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="456" r="2" fill="#6D747E"/>
+<circle cx="1108" cy="452" r="2" fill="#6D747E"/>
+<circle cx="1096" cy="464" r="2" fill="#6D747E"/>
+<circle cx="1112" cy="472" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1112" cy="472" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="1068" y2="532" stroke="#262B33" stroke-width="1"/>
+<circle cx="1080" cy="552" r="2" fill="#6D747E"/>
+<circle cx="1060" cy="544" r="2" fill="#6D747E"/>
+<circle cx="1068" cy="516" r="2" fill="#6D747E"/>
+<circle cx="1064" cy="508" r="2" fill="#6D747E"/>
+<circle cx="1068" cy="516" r="2" fill="#6D747E"/>
+<circle cx="1064" cy="520" r="2" fill="#6D747E"/>
+<circle cx="1068" cy="532" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="1068" cy="532" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="988" y2="532" stroke="#262B33" stroke-width="1"/>
+<circle cx="996" cy="520" r="2" fill="#6D747E"/>
+<circle cx="968" cy="532" r="2" fill="#6D747E"/>
+<circle cx="980" cy="548" r="2" fill="#6D747E"/>
+<circle cx="1004" cy="548" r="2" fill="#6D747E"/>
+<circle cx="976" cy="544" r="2" fill="#6D747E"/>
+<circle cx="964" cy="532" r="2" fill="#6D747E"/>
+<circle cx="988" cy="532" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="988" cy="532" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="944" y2="472" stroke="#262B33" stroke-width="1"/>
+<circle cx="940" cy="484" r="2" fill="#6D747E"/>
+<circle cx="924" cy="456" r="2" fill="#6D747E"/>
+<circle cx="940" cy="488" r="2" fill="#6D747E"/>
+<circle cx="956" cy="468" r="2" fill="#6D747E"/>
+<circle cx="968" cy="480" r="2" fill="#6D747E"/>
+<circle cx="952" cy="460" r="2" fill="#6D747E"/>
+<circle cx="944" cy="472" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="944" cy="472" r="6" fill="#C9A227"/>
+<line x1="1028" y1="452" x2="960" y2="396" stroke="#262B33" stroke-width="1"/>
+<circle cx="948" cy="388" r="2" fill="#6D747E"/>
+<circle cx="948" cy="380" r="2" fill="#6D747E"/>
+<circle cx="972" cy="400" r="2" fill="#6D747E"/>
+<circle cx="972" cy="408" r="2" fill="#6D747E"/>
+<circle cx="960" cy="408" r="2" fill="#6D747E"/>
+<circle cx="956" cy="384" r="2" fill="#6D747E"/>
+<circle cx="960" cy="396" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="960" cy="396" r="6" fill="#C9A227"/>
+<line x1="952" y1="320" x2="952" y2="232" stroke="#262B33" stroke-width="1"/>
+<circle cx="976" cy="236" r="2" fill="#6D747E"/>
+<circle cx="940" cy="244" r="2" fill="#6D747E"/>
+<circle cx="968" cy="216" r="2" fill="#6D747E"/>
+<circle cx="948" cy="212" r="2" fill="#6D747E"/>
+<circle cx="928" cy="228" r="2" fill="#6D747E"/>
+<circle cx="968" cy="232" r="2" fill="#6D747E"/>
+<circle cx="952" cy="232" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="952" cy="232" r="6" fill="#C9A227"/>
+<line x1="800" y1="320" x2="800" y2="232" stroke="#262B33" stroke-width="1"/>
+<circle cx="788" cy="212" r="2" fill="#6D747E"/>
+<circle cx="812" cy="244" r="2" fill="#6D747E"/>
+<circle cx="804" cy="252" r="2" fill="#6D747E"/>
+<circle cx="816" cy="232" r="2" fill="#6D747E"/>
+<circle cx="796" cy="208" r="2" fill="#6D747E"/>
+<circle cx="800" cy="248" r="2" fill="#6D747E"/>
+<circle cx="800" cy="232" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="800" cy="232" r="6" fill="#C9A227"/>
+<line x1="344" y1="584" x2="344" y2="496" stroke="#262B33" stroke-width="1"/>
+<circle cx="328" cy="480" r="2" fill="#6D747E"/>
+<circle cx="340" cy="508" r="2" fill="#6D747E"/>
+<circle cx="332" cy="488" r="2" fill="#6D747E"/>
+<circle cx="328" cy="492" r="2" fill="#6D747E"/>
+<circle cx="320" cy="488" r="2" fill="#6D747E"/>
+<circle cx="336" cy="488" r="2" fill="#6D747E"/>
+<circle cx="344" cy="496" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="344" cy="496" r="6" fill="#C9A227"/>
+<line x1="344" y1="584" x2="344" y2="672" stroke="#262B33" stroke-width="1"/>
+<circle cx="328" cy="664" r="2" fill="#6D747E"/>
+<circle cx="360" cy="664" r="2" fill="#6D747E"/>
+<circle cx="352" cy="688" r="2" fill="#6D747E"/>
+<circle cx="332" cy="684" r="2" fill="#6D747E"/>
+<circle cx="348" cy="652" r="2" fill="#6D747E"/>
+<circle cx="328" cy="672" r="2" fill="#6D747E"/>
+<circle cx="344" cy="672" r="14" fill="#1A1D24" opacity="0.55"/>
+<circle cx="344" cy="672" r="6" fill="#C9A227"/>
+<circle cx="792" cy="620" r="3" fill="#8A919C"/>
+<circle cx="824" cy="580" r="3" fill="#8A919C"/>
+<circle cx="776" cy="596" r="3" fill="#8A919C"/>
+<circle cx="784" cy="596" r="3" fill="#8A919C"/>
+<circle cx="784" cy="572" r="3" fill="#8A919C"/>
+<circle cx="828" cy="608" r="3" fill="#8A919C"/>
+<circle cx="772" cy="580" r="3" fill="#8A919C"/>
+<circle cx="780" cy="600" r="3" fill="#8A919C"/>
+<circle cx="768" cy="564" r="3" fill="#8A919C"/>
+<circle cx="792" cy="604" r="3" fill="#8A919C"/>
+<circle cx="800" cy="584" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="800" cy="584" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="800" cy="584" r="11" fill="#C9A227"/>
+<circle cx="800" cy="584" r="20" fill="none" stroke="#177A52" stroke-width="3"/>
+<text x="800" y="660" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">ESTATE</text>
+<text x="800" y="684" fill="#8A919C" font-size="17" text-anchor="middle">550e·98db</text>
+<circle cx="620" cy="860" r="3" fill="#8A919C"/>
+<circle cx="660" cy="824" r="3" fill="#8A919C"/>
+<circle cx="668" cy="880" r="3" fill="#8A919C"/>
+<circle cx="612" cy="832" r="3" fill="#8A919C"/>
+<circle cx="632" cy="864" r="3" fill="#8A919C"/>
+<circle cx="624" cy="880" r="3" fill="#8A919C"/>
+<circle cx="652" cy="824" r="3" fill="#8A919C"/>
+<circle cx="652" cy="820" r="3" fill="#8A919C"/>
+<circle cx="660" cy="808" r="3" fill="#8A919C"/>
+<circle cx="640" cy="824" r="3" fill="#8A919C"/>
+<circle cx="648" cy="848" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="648" cy="848" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="648" cy="848" r="11" fill="#C9A227"/>
+<text x="648" y="924" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">GEOHEX</text>
+<text x="648" y="948" fill="#8A919C" font-size="17" text-anchor="middle">550e·1345</text>
+<circle cx="820" cy="836" r="3" fill="#8A919C"/>
+<circle cx="800" cy="868" r="3" fill="#8A919C"/>
+<circle cx="776" cy="836" r="3" fill="#8A919C"/>
+<circle cx="768" cy="840" r="3" fill="#8A919C"/>
+<circle cx="788" cy="824" r="3" fill="#8A919C"/>
+<circle cx="796" cy="880" r="3" fill="#8A919C"/>
+<circle cx="780" cy="860" r="3" fill="#8A919C"/>
+<circle cx="788" cy="876" r="3" fill="#8A919C"/>
+<circle cx="820" cy="836" r="3" fill="#8A919C"/>
+<circle cx="784" cy="864" r="3" fill="#8A919C"/>
+<circle cx="800" cy="848" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="800" cy="848" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="800" cy="848" r="11" fill="#C9A227"/>
+<text x="800" y="924" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">OCTOPAY</text>
+<text x="800" y="948" fill="#8A919C" font-size="17" text-anchor="middle">550e·b8db</text>
+<circle cx="968" cy="828" r="3" fill="#8A919C"/>
+<circle cx="960" cy="868" r="3" fill="#8A919C"/>
+<circle cx="948" cy="868" r="3" fill="#8A919C"/>
+<circle cx="916" cy="856" r="3" fill="#8A919C"/>
+<circle cx="936" cy="864" r="3" fill="#8A919C"/>
+<circle cx="944" cy="824" r="3" fill="#8A919C"/>
+<circle cx="932" cy="844" r="3" fill="#8A919C"/>
+<circle cx="948" cy="828" r="3" fill="#8A919C"/>
+<circle cx="980" cy="856" r="3" fill="#8A919C"/>
+<circle cx="976" cy="828" r="3" fill="#8A919C"/>
+<circle cx="952" cy="848" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="952" cy="848" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="952" cy="848" r="11" fill="#C9A227"/>
+<text x="952" y="924" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">HXPHXH</text>
+<text x="952" y="948" fill="#8A919C" font-size="17" text-anchor="middle">550e·ed82</text>
+<circle cx="1004" cy="712" r="3" fill="#8A919C"/>
+<circle cx="1024" cy="748" r="3" fill="#8A919C"/>
+<circle cx="1060" cy="712" r="3" fill="#8A919C"/>
+<circle cx="996" cy="720" r="3" fill="#8A919C"/>
+<circle cx="1008" cy="744" r="3" fill="#8A919C"/>
+<circle cx="988" cy="712" r="3" fill="#8A919C"/>
+<circle cx="1004" cy="708" r="3" fill="#8A919C"/>
+<circle cx="1056" cy="716" r="3" fill="#8A919C"/>
+<circle cx="1048" cy="712" r="3" fill="#8A919C"/>
+<circle cx="1028" cy="688" r="3" fill="#8A919C"/>
+<circle cx="1028" cy="716" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1028" cy="716" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1028" cy="716" r="11" fill="#C9A227"/>
+<text x="1028" y="792" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">SCPM</text>
+<text x="1028" y="816" fill="#8A919C" font-size="17" text-anchor="middle">550e·4c22</text>
+<circle cx="1144" cy="580" r="3" fill="#8A919C"/>
+<circle cx="1112" cy="604" r="3" fill="#8A919C"/>
+<circle cx="1088" cy="620" r="3" fill="#8A919C"/>
+<circle cx="1088" cy="596" r="3" fill="#8A919C"/>
+<circle cx="1128" cy="584" r="3" fill="#8A919C"/>
+<circle cx="1100" cy="612" r="3" fill="#8A919C"/>
+<circle cx="1124" cy="604" r="3" fill="#8A919C"/>
+<circle cx="1128" cy="572" r="3" fill="#8A919C"/>
+<circle cx="1112" cy="604" r="3" fill="#8A919C"/>
+<circle cx="1132" cy="584" r="3" fill="#8A919C"/>
+<circle cx="1104" cy="584" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1104" cy="584" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1104" cy="584" r="11" fill="#C9A227"/>
+<text x="1104" y="660" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">STATUS</text>
+<text x="1104" y="684" fill="#8A919C" font-size="17" text-anchor="middle">550e·eed4</text>
+<circle cx="1012" cy="436" r="3" fill="#8A919C"/>
+<circle cx="1040" cy="484" r="3" fill="#8A919C"/>
+<circle cx="1004" cy="464" r="3" fill="#8A919C"/>
+<circle cx="1000" cy="472" r="3" fill="#8A919C"/>
+<circle cx="1008" cy="444" r="3" fill="#8A919C"/>
+<circle cx="1036" cy="476" r="3" fill="#8A919C"/>
+<circle cx="1064" cy="472" r="3" fill="#8A919C"/>
+<circle cx="1036" cy="416" r="3" fill="#8A919C"/>
+<circle cx="1060" cy="460" r="3" fill="#8A919C"/>
+<circle cx="1052" cy="464" r="3" fill="#8A919C"/>
+<circle cx="1028" cy="452" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1028" cy="452" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1028" cy="452" r="11" fill="#C9A227"/>
+<text x="1028" y="528" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">DC</text>
+<text x="1028" y="552" fill="#8A919C" font-size="17" text-anchor="middle">550e·3f73</text>
+<circle cx="972" cy="312" r="3" fill="#8A919C"/>
+<circle cx="944" cy="348" r="3" fill="#8A919C"/>
+<circle cx="960" cy="296" r="3" fill="#8A919C"/>
+<circle cx="960" cy="292" r="3" fill="#8A919C"/>
+<circle cx="948" cy="284" r="3" fill="#8A919C"/>
+<circle cx="944" cy="344" r="3" fill="#8A919C"/>
+<circle cx="984" cy="296" r="3" fill="#8A919C"/>
+<circle cx="916" cy="316" r="3" fill="#8A919C"/>
+<circle cx="932" cy="332" r="3" fill="#8A919C"/>
+<circle cx="984" cy="324" r="3" fill="#8A919C"/>
+<circle cx="952" cy="320" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="952" cy="320" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="952" cy="320" r="11" fill="#C9A227"/>
+<text x="952" y="396" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">LIVE</text>
+<text x="952" y="420" fill="#8A919C" font-size="17" text-anchor="middle">550e·280d</text>
+<circle cx="796" cy="296" r="3" fill="#8A919C"/>
+<circle cx="820" cy="288" r="3" fill="#8A919C"/>
+<circle cx="780" cy="316" r="3" fill="#8A919C"/>
+<circle cx="828" cy="328" r="3" fill="#8A919C"/>
+<circle cx="768" cy="340" r="3" fill="#8A919C"/>
+<circle cx="788" cy="296" r="3" fill="#8A919C"/>
+<circle cx="800" cy="300" r="3" fill="#8A919C"/>
+<circle cx="760" cy="320" r="3" fill="#8A919C"/>
+<circle cx="796" cy="344" r="3" fill="#8A919C"/>
+<circle cx="800" cy="352" r="3" fill="#8A919C"/>
+<circle cx="800" cy="320" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="800" cy="320" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="800" cy="320" r="11" fill="#C9A227"/>
+<text x="800" y="396" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">EX</text>
+<text x="800" y="420" fill="#8A919C" font-size="17" text-anchor="middle">550e·1b75</text>
+<circle cx="660" cy="300" r="3" fill="#8A919C"/>
+<circle cx="648" cy="280" r="3" fill="#8A919C"/>
+<circle cx="624" cy="332" r="3" fill="#8A919C"/>
+<circle cx="676" cy="332" r="3" fill="#8A919C"/>
+<circle cx="616" cy="328" r="3" fill="#8A919C"/>
+<circle cx="624" cy="324" r="3" fill="#8A919C"/>
+<circle cx="628" cy="288" r="3" fill="#8A919C"/>
+<circle cx="616" cy="324" r="3" fill="#8A919C"/>
+<circle cx="636" cy="288" r="3" fill="#8A919C"/>
+<circle cx="612" cy="328" r="3" fill="#8A919C"/>
+<circle cx="648" cy="320" r="58" fill="#1A1D24" opacity="0.6"/>
+<circle cx="648" cy="320" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="648" cy="320" r="50" fill="none" stroke="#C9A227" stroke-width="2"/>
+<circle cx="648" cy="320" r="14" fill="#C9A227"/>
+<text x="648" y="396" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">IMBUE</text>
+<text x="648" y="420" fill="#8A919C" font-size="17" text-anchor="middle">550e·02cd</text>
+<text x="688" y="444" fill="#E8EBEF" font-size="13" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">THE FRONT DOOR</text>
+<circle cx="548" cy="464" r="3" fill="#8A919C"/>
+<circle cx="608" cy="464" r="3" fill="#8A919C"/>
+<circle cx="552" cy="460" r="3" fill="#8A919C"/>
+<circle cx="560" cy="436" r="3" fill="#8A919C"/>
+<circle cx="580" cy="488" r="3" fill="#8A919C"/>
+<circle cx="596" cy="424" r="3" fill="#8A919C"/>
+<circle cx="544" cy="424" r="3" fill="#8A919C"/>
+<circle cx="556" cy="484" r="3" fill="#8A919C"/>
+<circle cx="596" cy="420" r="3" fill="#8A919C"/>
+<circle cx="548" cy="444" r="3" fill="#8A919C"/>
+<circle cx="572" cy="452" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="572" cy="452" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="572" cy="452" r="11" fill="#C9A227"/>
+<text x="572" y="528" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">DCPM</text>
+<text x="572" y="552" fill="#8A919C" font-size="17" text-anchor="middle">550e·91b1</text>
+<circle cx="508" cy="612" r="3" fill="#8A919C"/>
+<circle cx="488" cy="564" r="3" fill="#8A919C"/>
+<circle cx="468" cy="600" r="3" fill="#8A919C"/>
+<circle cx="508" cy="616" r="3" fill="#8A919C"/>
+<circle cx="484" cy="556" r="3" fill="#8A919C"/>
+<circle cx="520" cy="556" r="3" fill="#8A919C"/>
+<circle cx="472" cy="584" r="3" fill="#8A919C"/>
+<circle cx="512" cy="612" r="3" fill="#8A919C"/>
+<circle cx="500" cy="608" r="3" fill="#8A919C"/>
+<circle cx="476" cy="568" r="3" fill="#8A919C"/>
+<circle cx="496" cy="584" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="496" cy="584" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="496" cy="584" r="11" fill="#C9A227"/>
+<text x="496" y="660" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">PROOF</text>
+<text x="496" y="684" fill="#8A919C" font-size="17" text-anchor="middle">550e·75ad</text>
+<circle cx="552" cy="700" r="3" fill="#8A919C"/>
+<circle cx="596" cy="704" r="3" fill="#8A919C"/>
+<circle cx="608" cy="716" r="3" fill="#8A919C"/>
+<circle cx="536" cy="720" r="3" fill="#8A919C"/>
+<circle cx="580" cy="696" r="3" fill="#8A919C"/>
+<circle cx="600" cy="740" r="3" fill="#8A919C"/>
+<circle cx="580" cy="680" r="3" fill="#8A919C"/>
+<circle cx="600" cy="696" r="3" fill="#8A919C"/>
+<circle cx="604" cy="692" r="3" fill="#8A919C"/>
+<circle cx="548" cy="744" r="3" fill="#8A919C"/>
+<circle cx="572" cy="716" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="572" cy="716" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="572" cy="716" r="11" fill="#C9A227"/>
+<text x="572" y="792" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">PORTFOLIO</text>
+<text x="572" y="816" fill="#8A919C" font-size="17" text-anchor="middle">550e·7293</text>
+<circle cx="608" cy="972" r="3" fill="#8A919C"/>
+<circle cx="544" cy="992" r="3" fill="#8A919C"/>
+<circle cx="564" cy="1004" r="3" fill="#8A919C"/>
+<circle cx="580" cy="1004" r="3" fill="#8A919C"/>
+<circle cx="580" cy="1004" r="3" fill="#8A919C"/>
+<circle cx="592" cy="952" r="3" fill="#8A919C"/>
+<circle cx="604" cy="1000" r="3" fill="#8A919C"/>
+<circle cx="544" cy="968" r="3" fill="#8A919C"/>
+<circle cx="584" cy="1004" r="3" fill="#8A919C"/>
+<circle cx="604" cy="968" r="3" fill="#8A919C"/>
+<circle cx="572" cy="980" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="572" cy="980" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="572" cy="980" r="11" fill="#C9A227"/>
+<text x="500" y="912" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">369</text>
+<text x="500" y="936" fill="#8A919C" font-size="17" text-anchor="middle">550e·4e32</text>
+<circle cx="1048" cy="984" r="3" fill="#8A919C"/>
+<circle cx="1020" cy="1020" r="3" fill="#8A919C"/>
+<circle cx="1012" cy="948" r="3" fill="#8A919C"/>
+<circle cx="1048" cy="964" r="3" fill="#8A919C"/>
+<circle cx="1012" cy="996" r="3" fill="#8A919C"/>
+<circle cx="1040" cy="1008" r="3" fill="#8A919C"/>
+<circle cx="1008" cy="960" r="3" fill="#8A919C"/>
+<circle cx="1012" cy="964" r="3" fill="#8A919C"/>
+<circle cx="1024" cy="1000" r="3" fill="#8A919C"/>
+<circle cx="1012" cy="960" r="3" fill="#8A919C"/>
+<circle cx="1028" cy="980" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1028" cy="980" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1028" cy="980" r="11" fill="#C9A227"/>
+<text x="1100" y="912" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">HEX</text>
+<text x="1100" y="936" fill="#8A919C" font-size="17" text-anchor="middle">550e·e67e</text>
+<circle cx="1292" cy="584" r="3" fill="#8A919C"/>
+<circle cx="1232" cy="564" r="3" fill="#8A919C"/>
+<circle cx="1280" cy="612" r="3" fill="#8A919C"/>
+<circle cx="1276" cy="592" r="3" fill="#8A919C"/>
+<circle cx="1288" cy="580" r="3" fill="#8A919C"/>
+<circle cx="1284" cy="568" r="3" fill="#8A919C"/>
+<circle cx="1284" cy="580" r="3" fill="#8A919C"/>
+<circle cx="1268" cy="556" r="3" fill="#8A919C"/>
+<circle cx="1280" cy="560" r="3" fill="#8A919C"/>
+<circle cx="1240" cy="556" r="3" fill="#8A919C"/>
+<circle cx="1256" cy="584" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1256" cy="584" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1256" cy="584" r="11" fill="#C9BD8A"/>
+<text x="1256" y="660" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">REGISTRY</text>
+<text x="1256" y="684" fill="#8A919C" font-size="17" text-anchor="middle">558e·8e41</text>
+<circle cx="1020" cy="208" r="3" fill="#8A919C"/>
+<circle cx="996" cy="184" r="3" fill="#8A919C"/>
+<circle cx="1056" cy="176" r="3" fill="#8A919C"/>
+<circle cx="1004" cy="204" r="3" fill="#8A919C"/>
+<circle cx="1040" cy="216" r="3" fill="#8A919C"/>
+<circle cx="1016" cy="208" r="3" fill="#8A919C"/>
+<circle cx="1012" cy="220" r="3" fill="#8A919C"/>
+<circle cx="992" cy="188" r="3" fill="#8A919C"/>
+<circle cx="1004" cy="156" r="3" fill="#8A919C"/>
+<circle cx="988" cy="180" r="3" fill="#8A919C"/>
+<circle cx="1028" cy="188" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="1028" cy="188" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="1028" cy="188" r="11" fill="#C9A227"/>
+<text x="1028" y="264" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">IDENTITY</text>
+<text x="1028" y="288" fill="#8A919C" font-size="17" text-anchor="middle">550e·810a</text>
+<circle cx="584" cy="148" r="3" fill="#8A919C"/>
+<circle cx="536" cy="176" r="3" fill="#8A919C"/>
+<circle cx="552" cy="172" r="3" fill="#8A919C"/>
+<circle cx="604" cy="196" r="3" fill="#8A919C"/>
+<circle cx="556" cy="216" r="3" fill="#8A919C"/>
+<circle cx="560" cy="216" r="3" fill="#8A919C"/>
+<circle cx="556" cy="172" r="3" fill="#8A919C"/>
+<circle cx="552" cy="188" r="3" fill="#8A919C"/>
+<circle cx="580" cy="160" r="3" fill="#8A919C"/>
+<circle cx="600" cy="196" r="3" fill="#8A919C"/>
+<circle cx="572" cy="188" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="572" cy="188" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="572" cy="188" r="11" fill="#C9A227"/>
+<text x="572" y="264" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">HUB</text>
+<text x="572" y="288" fill="#8A919C" font-size="17" text-anchor="middle">550e·6c03</text>
+<circle cx="356" cy="620" r="3" fill="#8A919C"/>
+<circle cx="368" cy="568" r="3" fill="#8A919C"/>
+<circle cx="368" cy="592" r="3" fill="#8A919C"/>
+<circle cx="348" cy="608" r="3" fill="#8A919C"/>
+<circle cx="320" cy="572" r="3" fill="#8A919C"/>
+<circle cx="356" cy="560" r="3" fill="#8A919C"/>
+<circle cx="376" cy="608" r="3" fill="#8A919C"/>
+<circle cx="348" cy="616" r="3" fill="#8A919C"/>
+<circle cx="368" cy="600" r="3" fill="#8A919C"/>
+<circle cx="376" cy="580" r="3" fill="#8A919C"/>
+<circle cx="344" cy="584" r="44" fill="#1A1D24" opacity="0.6"/>
+<circle cx="344" cy="584" r="28" fill="none" stroke="#3A4048" stroke-width="1"/>
+<circle cx="344" cy="584" r="11" fill="#C9A227"/>
+<text x="344" y="660" fill="#E8EBEF" font-size="24" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="3">SLACK</text>
+<text x="344" y="684" fill="#8A919C" font-size="17" text-anchor="middle">550e·9396</text>
+<text x="48" y="64" fill="#8FC7A2" font-size="17" letter-spacing="4">THE SOMACO ESTATE — PORTFOLIO GEOHEX</text>
+<text x="48" y="112" fill="#E8EBEF" font-size="34" font-weight="400" font-family="'Optician Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="1">One substrate. Every property a splat on its own cell.</text>
+<text x="48" y="148" fill="#8A919C" font-size="19">SCHEMATIC TOPOLOGY on GeoHex grammar — arrangement is the registry hierarchy, not geography.</text>
+<text x="48" y="1044" fill="#8A919C" font-size="17">Each splat is a head: gaussian core + dither satellites seeded by its own UUID; the satellites</text>
+<text x="48" y="1072" fill="#8A919C" font-size="17">around a site are its child pages — DC carries 7, OctoPay 6, GeoHex and SCPM 3 each.</text>
+<text x="48" y="1100" fill="#8A919C" font-size="17">Gold core = LIVE. Straw = STAGED. Broken = slate, red edge. IMBUE leads — the front door.</text>
+<rect x="48" y="1124" width="193" height="36" fill="#12151A" stroke="#262B33"/>
+<text x="60" y="1148" fill="#C8CDD4" font-size="15">39 LIVE PROPERTIES</text>
+<rect x="257" y="1124" width="377" height="36" fill="#12151A" stroke="#262B33"/>
+<text x="269" y="1148" fill="#C8CDD4" font-size="15">1 BROKEN — GRADE F · SHOWN, NOT HIDDEN</text>
+<rect x="650" y="1124" width="322" height="36" fill="#12151A" stroke="#262B33"/>
+<text x="662" y="1148" fill="#C8CDD4" font-size="15">PR #17 + #19 MERGED · 2026-11-07</text>
+<rect x="988" y="1124" width="386" height="36" fill="#12151A" stroke="#262B33"/>
+<text x="1000" y="1148" fill="#C8CDD4" font-size="15">46/46 ATTACKS HELD — PROOF.SOMACOSF.COM</text>
+</svg>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMBUUID &#8212; the fractal UUID (UMBIT) &#183; SOMACOSF</title>
+<style>
+  body { margin: 0; background: #08090A; color: #E8E6E1;
+         font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 40px; }
+  svg { width: 100%; height: auto; display: block; }
+  .bar { display: flex; gap: 16px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  button { background: #101214; color: #9A978E; border: 1.5px solid #2A2D31; padding: 10px 18px;
+           font: inherit; font-size: 13px; letter-spacing: .12em; cursor: pointer; }
+  button:hover { border-color: #5EB2A8; color: #E8E6E1; }
+  #stageCaption { font-size: 15px; color: #9A978E; letter-spacing: .06em; }
+  .hint { font-size: 12px; color: #565A60; letter-spacing: .08em; }
+  #fu .blabel, #fu .band, #fu .leader { transition: opacity .6s; }
+  #fu.pre .band { opacity: .18; }
+  #fu.pre .blabel, #fu.pre .leader { opacity: 0; }
+  #fu.pre .core { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+text { font-family: ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace; }
+.eyebrow { fill: #9A978E; font-size: 14px; letter-spacing: .14em; }
+.headline { fill: #E8E6E1; font-size: 27px; font-weight: bold; letter-spacing: .04em; }
+.sub { fill: #9A978E; font-size: 15px; }
+.bmicro { fill: #9A978E; font-size: 12px; letter-spacing: .18em; }
+.bname { fill: #E8E6E1; font-size: 20px; font-weight: bold; letter-spacing: .06em; }
+.bgloss { fill: #9A978E; font-size: 14px; }
+.leader { stroke: #2A2D31; stroke-width: 1; }
+.cell { fill: #0D2623; stroke: #5EB2A8; stroke-opacity: .55; stroke-width: 1.5; transition: fill .45s, stroke .45s; }
+.corebase { fill: #0D2623; stroke: #5EB2A8; stroke-opacity: .55; stroke-width: 1.5; }
+.inner { fill: none; stroke: #5EB2A8; stroke-width: 1; transition: opacity .45s; }
+.micro { fill: none; stroke: #5EB2A8; stroke-width: 1; transition: opacity .45s; }
+.dot { fill: #5EB2A8; transition: opacity .45s; }
+.core { fill: #C9A227; stroke: #08090A; stroke-width: 1; pointer-events: none; }
+.band.lit .cell { fill: #26200A; stroke: #C9A227; stroke-opacity: 1; stroke-width: 2.5; }
+.band.lit .inner, .band.lit .micro { stroke: #C9A227; }
+.blabel.lit .bmicro, .blabel.lit .bname { fill: #C9A227; }
+[data-depth="0"] .inner, [data-depth="0"] .micro, [data-depth="0"] .dot { opacity: 0; }
+[data-depth="1"] .micro { opacity: 0; }
+.btn { fill: #101214; stroke: #2A2D31; stroke-width: 1.5; cursor: pointer; }
+.btntext { fill: #9A978E; font-size: 13px; letter-spacing: .12em; pointer-events: none; }
+.status { fill: #9A978E; font-size: 13px; letter-spacing: .08em; }
+.foot { fill: #9A978E; font-size: 13px; letter-spacing: .1em; }
+#crystal { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+</head>
+<body>
+<main>
+<svg id="fu" viewBox="0 0 1280 720" data-depth="1" tabindex="0" role="img"
+     aria-label="The fractal UUID: a hexagonal crystal of 37 cells in four bands — type, depth, ceiling, provenance.">
+<rect x="0" y="0" width="1280" height="720" fill="#08090A"/>
+<line x1="0" y1="2" x2="1280" y2="2" stroke="#2A2D31" stroke-width="2"/>
+<text class="eyebrow" x="24" y="30">SOMACOSF &#183; IMBUUID &#8212; THE FRACTAL UUID</text>
+<text class="eyebrow" x="1256" y="30" text-anchor="end">SOM-DOC-10815</text>
+<text class="headline" x="64" y="116">THE FRACTAL UUID</text>
+<text class="sub" x="64" y="144">one 128-bit address that unfolds &#8212; the 128-bit signature of everything</text>
+<line class="leader" data-ring="0" x1="624" y1="368" x2="548" y2="292"/>
+<g class="blabel" data-ring="0">
+<text class="bmicro" x="340" y="276">BAND 3</text>
+<text class="bname" x="340" y="304">TYPE</text>
+<text class="bgloss" x="340" y="328">what a thing is</text>
+</g>
+<line class="leader" data-ring="1" x1="597" y1="416" x2="548" y2="476"/>
+<g class="blabel" data-ring="1">
+<text class="bmicro" x="340" y="460">BAND 6</text>
+<text class="bname" x="340" y="488">DEPTH</text>
+<text class="bgloss" x="340" y="512">how deep it nests</text>
+</g>
+<line class="leader" data-ring="2" x1="736" y1="320" x2="896" y2="292"/>
+<g class="blabel" data-ring="2">
+<text class="bmicro" x="924" y="276">BAND 9</text>
+<text class="bname" x="924" y="304">CEILING</text>
+<text class="bgloss" x="924" y="328">the most it may ever do</text>
+</g>
+<line class="leader" data-ring="3" x1="736" y1="508" x2="896" y2="476"/>
+<g class="blabel" data-ring="3">
+<text class="bmicro" x="924" y="460">BAND 12</text>
+<text class="bname" x="924" y="488">PROVENANCE</text>
+<text class="bgloss" x="924" y="512">where it came from</text>
+</g>
+<g id="crystal">
+<g class="band" data-ring="3">
+<polygon class="cell" points="504.7,353.1 504.7,382.9 478.9,397.8 453.1,382.9 453.1,353.1 478.9,338.2"/>
+<polygon class="inner" points="490.7,361.2 490.7,374.8 478.9,381.6 467.1,374.8 467.1,361.2 478.9,354.4"/>
+<polygon class="micro" points="483.2,365.5 483.2,370.5 478.9,373.0 474.6,370.5 474.6,365.5 478.9,363.0"/>
+<circle class="dot" cx="478.9" cy="368.0" r="1.6"/>
+<polygon class="cell" points="531.5,399.6 531.5,429.4 505.8,444.3 480.0,429.4 480.0,399.6 505.8,384.7"/>
+<polygon class="inner" points="517.6,407.7 517.6,421.3 505.8,428.1 494.0,421.3 494.0,407.7 505.8,400.9"/>
+<polygon class="micro" points="510.1,412.0 510.1,417.0 505.8,419.5 501.5,417.0 501.5,412.0 505.8,409.5"/>
+<circle class="dot" cx="505.8" cy="414.5" r="1.6"/>
+<polygon class="cell" points="558.4,446.1 558.4,475.9 532.6,490.8 506.8,475.9 506.8,446.1 532.6,431.2"/>
+<polygon class="inner" points="544.4,454.2 544.4,467.8 532.6,474.6 520.8,467.8 520.8,454.2 532.6,447.4"/>
+<polygon class="micro" points="536.9,458.5 536.9,463.5 532.6,466.0 528.3,463.5 528.3,458.5 532.6,456.0"/>
+<circle class="dot" cx="532.6" cy="461.0" r="1.6"/>
+<polygon class="cell" points="585.2,492.6 585.2,522.4 559.5,537.3 533.7,522.4 533.7,492.6 559.5,477.7"/>
+<polygon class="inner" points="571.3,500.7 571.3,514.3 559.5,521.1 547.6,514.3 547.6,500.7 559.5,493.9"/>
+<polygon class="micro" points="563.8,505.0 563.8,510.0 559.5,512.5 555.2,510.0 555.2,505.0 559.5,502.5"/>
+<circle class="dot" cx="559.5" cy="507.5" r="1.6"/>
+<polygon class="cell" points="531.5,306.6 531.5,336.4 505.8,351.3 480.0,336.4 480.0,306.6 505.8,291.7"/>
+<polygon class="inner" points="517.6,314.7 517.6,328.3 505.8,335.1 494.0,328.3 494.0,314.7 505.8,307.9"/>
+<polygon class="micro" points="510.1,319.0 510.1,324.0 505.8,326.5 501.5,324.0 501.5,319.0 505.8,316.5"/>
+<circle class="dot" cx="505.8" cy="321.5" r="1.6"/>
+<polygon class="cell" points="638.9,492.6 638.9,522.4 613.2,537.3 587.4,522.4 587.4,492.6 613.2,477.7"/>
+<polygon class="inner" points="625.0,500.7 625.0,514.3 613.2,521.1 601.3,514.3 601.3,500.7 613.2,493.9"/>
+<polygon class="micro" points="617.4,505.0 617.4,510.0 613.2,512.5 608.9,510.0 608.9,505.0 613.2,502.5"/>
+<circle class="dot" cx="613.2" cy="507.5" r="1.6"/>
+<polygon class="cell" points="558.4,260.1 558.4,289.9 532.6,304.8 506.8,289.9 506.8,260.1 532.6,245.2"/>
+<polygon class="inner" points="544.4,268.2 544.4,281.8 532.6,288.6 520.8,281.8 520.8,268.2 532.6,261.4"/>
+<polygon class="micro" points="536.9,272.5 536.9,277.5 532.6,280.0 528.3,277.5 528.3,272.5 532.6,270.0"/>
+<circle class="dot" cx="532.6" cy="275.0" r="1.6"/>
+<polygon class="cell" points="692.6,492.6 692.6,522.4 666.8,537.3 641.1,522.4 641.1,492.6 666.8,477.7"/>
+<polygon class="inner" points="678.7,500.7 678.7,514.3 666.8,521.1 655.0,514.3 655.0,500.7 666.8,493.9"/>
+<polygon class="micro" points="671.1,505.0 671.1,510.0 666.8,512.5 662.6,510.0 662.6,505.0 666.8,502.5"/>
+<circle class="dot" cx="666.8" cy="507.5" r="1.6"/>
+<polygon class="cell" points="585.2,213.6 585.2,243.4 559.5,258.3 533.7,243.4 533.7,213.6 559.5,198.7"/>
+<polygon class="inner" points="571.3,221.7 571.3,235.3 559.5,242.1 547.6,235.3 547.6,221.7 559.5,214.9"/>
+<polygon class="micro" points="563.8,226.0 563.8,231.0 559.5,233.5 555.2,231.0 555.2,226.0 559.5,223.5"/>
+<circle class="dot" cx="559.5" cy="228.5" r="1.6"/>
+<polygon class="cell" points="746.3,492.6 746.3,522.4 720.5,537.3 694.8,522.4 694.8,492.6 720.5,477.7"/>
+<polygon class="inner" points="732.4,500.7 732.4,514.3 720.5,521.1 708.7,514.3 708.7,500.7 720.5,493.9"/>
+<polygon class="micro" points="724.8,505.0 724.8,510.0 720.5,512.5 716.2,510.0 716.2,505.0 720.5,502.5"/>
+<circle class="dot" cx="720.5" cy="507.5" r="1.6"/>
+<polygon class="cell" points="638.9,213.6 638.9,243.4 613.2,258.3 587.4,243.4 587.4,213.6 613.2,198.7"/>
+<polygon class="inner" points="625.0,221.7 625.0,235.3 613.2,242.1 601.3,235.3 601.3,221.7 613.2,214.9"/>
+<polygon class="micro" points="617.4,226.0 617.4,231.0 613.2,233.5 608.9,231.0 608.9,226.0 613.2,223.5"/>
+<circle class="dot" cx="613.2" cy="228.5" r="1.6"/>
+<polygon class="cell" points="773.2,446.1 773.2,475.9 747.4,490.8 721.6,475.9 721.6,446.1 747.4,431.2"/>
+<polygon class="inner" points="759.2,454.2 759.2,467.8 747.4,474.6 735.6,467.8 735.6,454.2 747.4,447.4"/>
+<polygon class="micro" points="751.7,458.5 751.7,463.5 747.4,466.0 743.1,463.5 743.1,458.5 747.4,456.0"/>
+<circle class="dot" cx="747.4" cy="461.0" r="1.6"/>
+<polygon class="cell" points="692.6,213.6 692.6,243.4 666.8,258.3 641.1,243.4 641.1,213.6 666.8,198.7"/>
+<polygon class="inner" points="678.7,221.7 678.7,235.3 666.8,242.1 655.0,235.3 655.0,221.7 666.8,214.9"/>
+<polygon class="micro" points="671.1,226.0 671.1,231.0 666.8,233.5 662.6,231.0 662.6,226.0 666.8,223.5"/>
+<circle class="dot" cx="666.8" cy="228.5" r="1.6"/>
+<polygon class="cell" points="800.0,399.6 800.0,429.4 774.2,444.3 748.5,429.4 748.5,399.6 774.2,384.7"/>
+<polygon class="inner" points="786.0,407.7 786.0,421.3 774.2,428.1 762.4,421.3 762.4,407.7 774.2,400.9"/>
+<polygon class="micro" points="778.5,412.0 778.5,417.0 774.2,419.5 769.9,417.0 769.9,412.0 774.2,409.5"/>
+<circle class="dot" cx="774.2" cy="414.5" r="1.6"/>
+<polygon class="cell" points="746.3,213.6 746.3,243.4 720.5,258.3 694.8,243.4 694.8,213.6 720.5,198.7"/>
+<polygon class="inner" points="732.4,221.7 732.4,235.3 720.5,242.1 708.7,235.3 708.7,221.7 720.5,214.9"/>
+<polygon class="micro" points="724.8,226.0 724.8,231.0 720.5,233.5 716.2,231.0 716.2,226.0 720.5,223.5"/>
+<circle class="dot" cx="720.5" cy="228.5" r="1.6"/>
+<polygon class="cell" points="773.2,260.1 773.2,289.9 747.4,304.8 721.6,289.9 721.6,260.1 747.4,245.2"/>
+<polygon class="inner" points="759.2,268.2 759.2,281.8 747.4,288.6 735.6,281.8 735.6,268.2 747.4,261.4"/>
+<polygon class="micro" points="751.7,272.5 751.7,277.5 747.4,280.0 743.1,277.5 743.1,272.5 747.4,270.0"/>
+<circle class="dot" cx="747.4" cy="275.0" r="1.6"/>
+<polygon class="cell" points="800.0,306.6 800.0,336.4 774.2,351.3 748.5,336.4 748.5,306.6 774.2,291.7"/>
+<polygon class="inner" points="786.0,314.7 786.0,328.3 774.2,335.1 762.4,328.3 762.4,314.7 774.2,307.9"/>
+<polygon class="micro" points="778.5,319.0 778.5,324.0 774.2,326.5 769.9,324.0 769.9,319.0 774.2,316.5"/>
+<circle class="dot" cx="774.2" cy="321.5" r="1.6"/>
+<polygon class="cell" points="826.9,353.1 826.9,382.9 801.1,397.8 775.3,382.9 775.3,353.1 801.1,338.2"/>
+<polygon class="inner" points="812.9,361.2 812.9,374.8 801.1,381.6 789.3,374.8 789.3,361.2 801.1,354.4"/>
+<polygon class="micro" points="805.4,365.5 805.4,370.5 801.1,373.0 796.8,370.5 796.8,365.5 801.1,363.0"/>
+<circle class="dot" cx="801.1" cy="368.0" r="1.6"/>
+</g>
+<g class="band" data-ring="2">
+<polygon class="cell" points="558.4,353.1 558.4,382.9 532.6,397.8 506.8,382.9 506.8,353.1 532.6,338.2"/>
+<polygon class="inner" points="544.4,361.2 544.4,374.8 532.6,381.6 520.8,374.8 520.8,361.2 532.6,354.4"/>
+<polygon class="micro" points="536.9,365.5 536.9,370.5 532.6,373.0 528.3,370.5 528.3,365.5 532.6,363.0"/>
+<circle class="dot" cx="532.6" cy="368.0" r="1.6"/>
+<polygon class="cell" points="585.2,399.6 585.2,429.4 559.5,444.3 533.7,429.4 533.7,399.6 559.5,384.7"/>
+<polygon class="inner" points="571.3,407.7 571.3,421.3 559.5,428.1 547.6,421.3 547.6,407.7 559.5,400.9"/>
+<polygon class="micro" points="563.8,412.0 563.8,417.0 559.5,419.5 555.2,417.0 555.2,412.0 559.5,409.5"/>
+<circle class="dot" cx="559.5" cy="414.5" r="1.6"/>
+<polygon class="cell" points="612.1,446.1 612.1,475.9 586.3,490.8 560.5,475.9 560.5,446.1 586.3,431.2"/>
+<polygon class="inner" points="598.1,454.2 598.1,467.8 586.3,474.6 574.5,467.8 574.5,454.2 586.3,447.4"/>
+<polygon class="micro" points="590.6,458.5 590.6,463.5 586.3,466.0 582.0,463.5 582.0,458.5 586.3,456.0"/>
+<circle class="dot" cx="586.3" cy="461.0" r="1.6"/>
+<polygon class="cell" points="585.2,306.6 585.2,336.4 559.5,351.3 533.7,336.4 533.7,306.6 559.5,291.7"/>
+<polygon class="inner" points="571.3,314.7 571.3,328.3 559.5,335.1 547.6,328.3 547.6,314.7 559.5,307.9"/>
+<polygon class="micro" points="563.8,319.0 563.8,324.0 559.5,326.5 555.2,324.0 555.2,319.0 559.5,316.5"/>
+<circle class="dot" cx="559.5" cy="321.5" r="1.6"/>
+<polygon class="cell" points="665.8,446.1 665.8,475.9 640.0,490.8 614.2,475.9 614.2,446.1 640.0,431.2"/>
+<polygon class="inner" points="651.8,454.2 651.8,467.8 640.0,474.6 628.2,467.8 628.2,454.2 640.0,447.4"/>
+<polygon class="micro" points="644.3,458.5 644.3,463.5 640.0,466.0 635.7,463.5 635.7,458.5 640.0,456.0"/>
+<circle class="dot" cx="640.0" cy="461.0" r="1.6"/>
+<polygon class="cell" points="612.1,260.1 612.1,289.9 586.3,304.8 560.5,289.9 560.5,260.1 586.3,245.2"/>
+<polygon class="inner" points="598.1,268.2 598.1,281.8 586.3,288.6 574.5,281.8 574.5,268.2 586.3,261.4"/>
+<polygon class="micro" points="590.6,272.5 590.6,277.5 586.3,280.0 582.0,277.5 582.0,272.5 586.3,270.0"/>
+<circle class="dot" cx="586.3" cy="275.0" r="1.6"/>
+<polygon class="cell" points="719.5,446.1 719.5,475.9 693.7,490.8 667.9,475.9 667.9,446.1 693.7,431.2"/>
+<polygon class="inner" points="705.5,454.2 705.5,467.8 693.7,474.6 681.9,467.8 681.9,454.2 693.7,447.4"/>
+<polygon class="micro" points="698.0,458.5 698.0,463.5 693.7,466.0 689.4,463.5 689.4,458.5 693.7,456.0"/>
+<circle class="dot" cx="693.7" cy="461.0" r="1.6"/>
+<polygon class="cell" points="665.8,260.1 665.8,289.9 640.0,304.8 614.2,289.9 614.2,260.1 640.0,245.2"/>
+<polygon class="inner" points="651.8,268.2 651.8,281.8 640.0,288.6 628.2,281.8 628.2,268.2 640.0,261.4"/>
+<polygon class="micro" points="644.3,272.5 644.3,277.5 640.0,280.0 635.7,277.5 635.7,272.5 640.0,270.0"/>
+<circle class="dot" cx="640.0" cy="275.0" r="1.6"/>
+<polygon class="cell" points="746.3,399.6 746.3,429.4 720.5,444.3 694.8,429.4 694.8,399.6 720.5,384.7"/>
+<polygon class="inner" points="732.4,407.7 732.4,421.3 720.5,428.1 708.7,421.3 708.7,407.7 720.5,400.9"/>
+<polygon class="micro" points="724.8,412.0 724.8,417.0 720.5,419.5 716.2,417.0 716.2,412.0 720.5,409.5"/>
+<circle class="dot" cx="720.5" cy="414.5" r="1.6"/>
+<polygon class="cell" points="719.5,260.1 719.5,289.9 693.7,304.8 667.9,289.9 667.9,260.1 693.7,245.2"/>
+<polygon class="inner" points="705.5,268.2 705.5,281.8 693.7,288.6 681.9,281.8 681.9,268.2 693.7,261.4"/>
+<polygon class="micro" points="698.0,272.5 698.0,277.5 693.7,280.0 689.4,277.5 689.4,272.5 693.7,270.0"/>
+<circle class="dot" cx="693.7" cy="275.0" r="1.6"/>
+<polygon class="cell" points="746.3,306.6 746.3,336.4 720.5,351.3 694.8,336.4 694.8,306.6 720.5,291.7"/>
+<polygon class="inner" points="732.4,314.7 732.4,328.3 720.5,335.1 708.7,328.3 708.7,314.7 720.5,307.9"/>
+<polygon class="micro" points="724.8,319.0 724.8,324.0 720.5,326.5 716.2,324.0 716.2,319.0 720.5,316.5"/>
+<circle class="dot" cx="720.5" cy="321.5" r="1.6"/>
+<polygon class="cell" points="773.2,353.1 773.2,382.9 747.4,397.8 721.6,382.9 721.6,353.1 747.4,338.2"/>
+<polygon class="inner" points="759.2,361.2 759.2,374.8 747.4,381.6 735.6,374.8 735.6,361.2 747.4,354.4"/>
+<polygon class="micro" points="751.7,365.5 751.7,370.5 747.4,373.0 743.1,370.5 743.1,365.5 747.4,363.0"/>
+<circle class="dot" cx="747.4" cy="368.0" r="1.6"/>
+</g>
+<g class="band" data-ring="1">
+<polygon class="cell" points="612.1,353.1 612.1,382.9 586.3,397.8 560.5,382.9 560.5,353.1 586.3,338.2"/>
+<polygon class="inner" points="598.1,361.2 598.1,374.8 586.3,381.6 574.5,374.8 574.5,361.2 586.3,354.4"/>
+<polygon class="micro" points="590.6,365.5 590.6,370.5 586.3,373.0 582.0,370.5 582.0,365.5 586.3,363.0"/>
+<circle class="dot" cx="586.3" cy="368.0" r="1.6"/>
+<polygon class="cell" points="638.9,399.6 638.9,429.4 613.2,444.3 587.4,429.4 587.4,399.6 613.2,384.7"/>
+<polygon class="inner" points="625.0,407.7 625.0,421.3 613.2,428.1 601.3,421.3 601.3,407.7 613.2,400.9"/>
+<polygon class="micro" points="617.4,412.0 617.4,417.0 613.2,419.5 608.9,417.0 608.9,412.0 613.2,409.5"/>
+<circle class="dot" cx="613.2" cy="414.5" r="1.6"/>
+<polygon class="cell" points="638.9,306.6 638.9,336.4 613.2,351.3 587.4,336.4 587.4,306.6 613.2,291.7"/>
+<polygon class="inner" points="625.0,314.7 625.0,328.3 613.2,335.1 601.3,328.3 601.3,314.7 613.2,307.9"/>
+<polygon class="micro" points="617.4,319.0 617.4,324.0 613.2,326.5 608.9,324.0 608.9,319.0 613.2,316.5"/>
+<circle class="dot" cx="613.2" cy="321.5" r="1.6"/>
+<polygon class="cell" points="692.6,399.6 692.6,429.4 666.8,444.3 641.1,429.4 641.1,399.6 666.8,384.7"/>
+<polygon class="inner" points="678.7,407.7 678.7,421.3 666.8,428.1 655.0,421.3 655.0,407.7 666.8,400.9"/>
+<polygon class="micro" points="671.1,412.0 671.1,417.0 666.8,419.5 662.6,417.0 662.6,412.0 666.8,409.5"/>
+<circle class="dot" cx="666.8" cy="414.5" r="1.6"/>
+<polygon class="cell" points="692.6,306.6 692.6,336.4 666.8,351.3 641.1,336.4 641.1,306.6 666.8,291.7"/>
+<polygon class="inner" points="678.7,314.7 678.7,328.3 666.8,335.1 655.0,328.3 655.0,314.7 666.8,307.9"/>
+<polygon class="micro" points="671.1,319.0 671.1,324.0 666.8,326.5 662.6,324.0 662.6,319.0 666.8,316.5"/>
+<circle class="dot" cx="666.8" cy="321.5" r="1.6"/>
+<polygon class="cell" points="719.5,353.1 719.5,382.9 693.7,397.8 667.9,382.9 667.9,353.1 693.7,338.2"/>
+<polygon class="inner" points="705.5,361.2 705.5,374.8 693.7,381.6 681.9,374.8 681.9,361.2 693.7,354.4"/>
+<polygon class="micro" points="698.0,365.5 698.0,370.5 693.7,373.0 689.4,370.5 689.4,365.5 693.7,363.0"/>
+<circle class="dot" cx="693.7" cy="368.0" r="1.6"/>
+</g>
+<g class="band" data-ring="0">
+<polygon class="cell corebase" points="665.8,353.1 665.8,382.9 640.0,397.8 614.2,382.9 614.2,353.1 640.0,338.2"/>
+<polygon class="inner" points="651.8,361.2 651.8,374.8 640.0,381.6 628.2,374.8 628.2,361.2 640.0,354.4"/>
+<polygon class="micro" points="644.3,365.5 644.3,370.5 640.0,373.0 635.7,370.5 635.7,365.5 640.0,363.0"/>
+<circle class="dot" cx="640.0" cy="368.0" r="1.6"/>
+</g>
+<polygon class="core" points="651.8,361.2 651.8,374.8 640.0,381.6 628.2,374.8 628.2,361.2 640.0,354.4"/>
+</g>
+<g id="subdivBtn"><rect class="btn" x="64" y="596" width="264" height="36"/>
+<text class="btntext" x="196" y="619" text-anchor="middle">SUBDIVIDE THE CRYSTAL</text></g>
+<text class="status" id="depthStatus" x="344" y="619">DEPTH 1 &#8212; EVERY CELL CARRIES A CELL</text>
+<line x1="64" y1="652" x2="1216" y2="652" stroke="#2A2D31" stroke-width="1"/>
+<text class="foot" x="640" y="680" text-anchor="middle">UMBIT &#8212; YOU AM BE I TECHNOLOGY &#183; IMBUUID &#183; IDENTITY IS INFRASTRUCTURE &#183; SOMACOSF.COM</text>
+
+</svg>
+<div class="bar">
+  <button id="replayBtn" type="button">REPLAY THE UNFOLDING</button>
+  <span id="stageCaption">every band names itself</span>
+  <span class="hint">HOVER A BAND &#183; CLICK THE CRYSTAL TO SUBDIVIDE</span>
+</div>
+</main>
+<script>
+
+var svg = document.getElementById('fu');
+function pair(ring, on) {
+  svg.querySelectorAll('[data-ring="' + ring + '"]').forEach(function (el) {
+    el.classList.toggle('lit', on);
+  });
+}
+svg.querySelectorAll('.band, .blabel').forEach(function (el) {
+  el.addEventListener('mouseenter', function () { pair(el.getAttribute('data-ring'), true); });
+  el.addEventListener('mouseleave', function () { pair(el.getAttribute('data-ring'), false); });
+});
+var DEPTH_TXT = ['DEPTH 0 &#8212; THE ADDRESS AT REST',
+                 'DEPTH 1 &#8212; EVERY CELL CARRIES A CELL',
+                 'DEPTH 2 &#8212; THE SAME SHAPE, SMALLER: SELF-SIMILAR ALL THE WAY DOWN'];
+function cycleDepth() {
+  var d = (parseInt(svg.getAttribute('data-depth'), 10) + 1) % 3;
+  svg.setAttribute('data-depth', d);
+  document.getElementById('depthStatus').textContent =
+    DEPTH_TXT[d].replace('&#8212;', '\u2014');
+}
+document.getElementById('crystal').addEventListener('click', cycleDepth);
+document.getElementById('subdivBtn').addEventListener('click', cycleDepth);
+svg.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleDepth(); }
+});
+
+(function () {
+  var svg = document.getElementById('fu');
+  var cap = document.getElementById('stageCaption');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STAGES = ['a plain UUID is mute',
+                'band 3 ignites &#8212; TYPE',
+                'band 6 ignites &#8212; DEPTH',
+                'band 9 ignites &#8212; CEILING',
+                'band 12 ignites &#8212; PROVENANCE',
+                'every band names itself &#8212; UMBIT: You Am Be I Technology'];
+  STAGES = STAGES.map(function (s) { return s.replace('&#8212;', '\u2014'); });
+  var timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    svg.querySelectorAll('.band, .blabel, .leader').forEach(function (el) {
+      el.classList.remove('lit'); el.style.opacity = '';
+    });
+    if (reduced) { svg.classList.remove('pre'); cap.textContent = STAGES[5]; return; }
+    svg.classList.add('pre');
+    cap.textContent = STAGES[0];
+    for (var k = 0; k < 4; k++) {
+      (function (k) {
+        timers.push(setTimeout(function () {
+          var band = svg.querySelector('.band[data-ring="' + k + '"]');
+          if (band) { band.style.opacity = '1'; }
+          pair(k, true);
+          var lab = svg.querySelector('.blabel[data-ring="' + k + '"]');
+          if (lab) { lab.style.opacity = '1'; }
+          var lead = svg.querySelector('.leader[data-ring="' + k + '"]');
+          if (lead) { lead.style.opacity = '1'; }
+          cap.textContent = STAGES[k + 1];
+          timers.push(setTimeout(function () { pair(k, false); }, 750));
+        }, 500 + k * 950));
+      })(k);
+    }
+    timers.push(setTimeout(function () {
+      svg.classList.remove('pre');
+      svg.querySelectorAll('.band, .blabel, .leader').forEach(function (el) { el.style.opacity = ''; });
+      cap.textContent = STAGES[5];
+    }, 500 + 4 * 950));
+  }
+  document.getElementById('replayBtn').addEventListener('click', play);
+  play();
+})();
+</script>
+</body>
+</html>

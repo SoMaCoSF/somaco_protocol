@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 736" width="1440" height="736">
+<rect x="0" y="0" width="1440" height="4000" fill="#0b0e0d"/>
+<text x="64" y="52" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b" letter-spacing="0.18em">SOMACO PROTOCOL &#183; IMBUUID</text>
+<text x="64" y="92" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="26" fill="#ccd3cc" font-weight="bold">THE FLOW &#183; FIVE STATIONS, ONE CHAIN</text>
+<text x="64" y="120" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#8b948b">Every thing in the estate travels the same five stations. Nothing exits without a receipt.</text>
+<line x1="64" y1="140" x2="1376" y2="140" stroke="#232a24" stroke-width="1"/>
+<rect x="96" y="184" width="224" height="148" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="112" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" letter-spacing="0.14em">STATION 1</text>
+<text x="112" y="240" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" font-weight="bold">RECORD</text>
+<text x="112" y="268" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">a thing enters as a</text>
+<text x="112" y="288" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">record: an element, a</text>
+<text x="112" y="308" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">place, a task, a signal</text>
+<polygon points="328,250 344,258 328,266" fill="#2e7d5f"/>
+<rect x="352" y="184" width="224" height="148" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="368" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" letter-spacing="0.14em">STATION 2</text>
+<text x="368" y="240" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" font-weight="bold">TYPED IDENTITY</text>
+<text x="368" y="268" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">the record receives an</text>
+<text x="368" y="288" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">IMBUUID: type, domain</text>
+<text x="368" y="308" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">and placement committed</text>
+<polygon points="584,250 600,258 584,266" fill="#2e7d5f"/>
+<rect x="608" y="184" width="224" height="148" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="624" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" letter-spacing="0.14em">STATION 3</text>
+<text x="624" y="240" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" font-weight="bold">GATE</text>
+<text x="624" y="268" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">capability is checked</text>
+<text x="624" y="288" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">against the ceiling the</text>
+<text x="624" y="308" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">identity carries</text>
+<polygon points="840,250 856,258 840,266" fill="#2e7d5f"/>
+<rect x="864" y="184" width="224" height="148" fill="#141815" stroke="#C9A227" stroke-width="2" rx="4"/>
+<text x="880" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#C9A227" letter-spacing="0.14em">STATION 4</text>
+<text x="880" y="240" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" font-weight="bold">WITNESS</text>
+<text x="880" y="268" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">the act is witnessed and</text>
+<text x="880" y="288" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">written to an append-only</text>
+<text x="880" y="308" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">ledger, hash-linked</text>
+<polygon points="1096,250 1112,258 1096,266" fill="#2e7d5f"/>
+<rect x="1120" y="184" width="224" height="148" fill="#141815" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="1136" y="212" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10" fill="#2e7d5f" letter-spacing="0.14em">STATION 5</text>
+<text x="1136" y="240" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#ccd3cc" font-weight="bold">SURFACE</text>
+<text x="1136" y="268" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">the thing appears where</text>
+<text x="1136" y="288" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">people work; its receipt</text>
+<text x="1136" y="308" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">travels with it</text>
+<line x1="208" y1="332" x2="208" y2="440" stroke="#5d665d" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="464" y1="332" x2="464" y2="440" stroke="#5d665d" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="720" y1="332" x2="720" y2="440" stroke="#5d665d" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="976" y1="332" x2="976" y2="440" stroke="#5d665d" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="1232" y1="332" x2="1232" y2="440" stroke="#5d665d" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="96" y="440" width="224" height="96" fill="#181d19" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="112" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">RECEIPT R1</text>
+<text x="112" y="492" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">record + status + grade</text>
+<text x="112" y="516" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">hash of its canonical form</text>
+<polygon points="328,480 344,488 328,496" fill="#8b948b"/>
+<text x="336" y="472" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">prev</text>
+<rect x="352" y="440" width="224" height="96" fill="#181d19" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="368" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">RECEIPT R2</text>
+<text x="368" y="492" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">record + status + grade</text>
+<text x="368" y="516" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">hash of its canonical form</text>
+<polygon points="584,480 600,488 584,496" fill="#8b948b"/>
+<text x="592" y="472" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">prev</text>
+<rect x="608" y="440" width="224" height="96" fill="#181d19" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="624" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">RECEIPT R3</text>
+<text x="624" y="492" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">record + status + grade</text>
+<text x="624" y="516" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">hash of its canonical form</text>
+<polygon points="840,480 856,488 840,496" fill="#8b948b"/>
+<text x="848" y="472" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">prev</text>
+<rect x="864" y="440" width="224" height="96" fill="#181d19" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="880" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">RECEIPT R4</text>
+<text x="880" y="492" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">record + status + grade</text>
+<text x="880" y="516" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">hash of its canonical form</text>
+<polygon points="1096,480 1112,488 1096,496" fill="#8b948b"/>
+<text x="1104" y="472" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">prev</text>
+<rect x="1120" y="440" width="224" height="96" fill="#181d19" stroke="#232a24" stroke-width="1" rx="4"/>
+<text x="1136" y="468" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc" font-weight="bold">RECEIPT R5</text>
+<text x="1136" y="492" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">record + status + grade</text>
+<text x="1136" y="516" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">hash of its canonical form</text>
+<text x="96" y="580" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">EACH RECORD LINKS TO THE RAW LINE BEFORE IT BY SHA-256 &#183; THE CHAIN IS THE RECEIPT</text>
+<text x="96" y="608" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b">PARKED AND REJECTED RECORDS STAY IN THE CHAIN, UNEDITED &#183; A LEDGER THAT KEEPS ONLY ITS WINS IS A BROCHURE</text>
+<line x1="64" y1="656" x2="1376" y2="656" stroke="#232a24" stroke-width="1"/>
+<text x="64" y="684" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">MEASURED: THE DELIVERY LEDGER &#183; 280 RECORDS &#183; VERIFIER CHAIN 280 / HASH 280 / UUID 840 / UNIQUE 280 &#183; PASS 1680, FAIL 0</text>
+<text x="64" y="704" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5d665d">SOURCE: BUILD PAGE SECTION 02 + ARM 5 LEDGER VERIFICATION, RE-RUN 2026-11-29 &#183; ALL IDENTITIES PROVISIONAL</text>
+</svg>

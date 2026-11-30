@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 712" width="1440" height="712">
+<rect x="0" y="0" width="1440" height="4000" fill="#0b0e0d"/>
+<text x="64" y="52" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#8b948b" letter-spacing="0.18em">SOMACO PROTOCOL &#183; IMBUUID</text>
+<text x="64" y="92" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="26" fill="#ccd3cc" font-weight="bold">UUID ANATOMY &#183; 128 BITS, NINE FIELDS</text>
+<text x="64" y="120" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#8b948b">The identifier carries its own facts: type, domain and placement are the value, not metadata beside it.</text>
+<line x1="64" y1="140" x2="1376" y2="140" stroke="#232a24" stroke-width="1"/>
+<text x="580" y="176" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">VERSION &#183; 4</text>
+<line x1="580" y1="184" x2="580" y2="212" stroke="#5d665d" stroke-width="1"/>
+<text x="730" y="156" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">VARIANT &#183; 2</text>
+<line x1="730" y1="164" x2="730" y2="212" stroke="#5d665d" stroke-width="1"/>
+<text x="760" y="176" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">PROVENANCE &#183; 4</text>
+<line x1="760" y1="184" x2="760" y2="212" stroke="#5d665d" stroke-width="1"/>
+<rect x="80" y="216" width="120" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="140" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle" font-weight="bold">TYPE</text>
+<text x="140" y="284" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">12 BITS</text>
+<rect x="200" y="216" width="120" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="260" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle" font-weight="bold">NAMESPACE</text>
+<text x="260" y="284" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">12 BITS</text>
+<rect x="320" y="216" width="240" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="440" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle" font-weight="bold">TS / COORDS</text>
+<text x="440" y="284" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">24 BITS</text>
+<rect x="560" y="216" width="40" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="580" y="272" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="20" fill="#ccd3cc" text-anchor="middle" font-weight="bold">8</text>
+<rect x="600" y="216" width="120" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="660" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle" font-weight="bold">FRACTAL</text>
+<rect x="600" y="272" width="40" height="28" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<text x="620" y="290" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9" fill="#8b948b" text-anchor="middle">DEP 4</text>
+<rect x="640" y="272" width="40" height="28" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<text x="660" y="290" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9" fill="#8b948b" text-anchor="middle">DOM 4</text>
+<rect x="680" y="272" width="40" height="28" fill="#181d19" stroke="#232a24" stroke-width="1"/>
+<text x="700" y="290" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9" fill="#8b948b" text-anchor="middle">GEN 4</text>
+<rect x="720" y="216" width="20" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<rect x="740" y="216" width="40" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<rect x="780" y="216" width="160" height="96" fill="#C9A227" stroke="#C9A227" stroke-width="1"/>
+<text x="860" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="15" fill="#0b0e0d" text-anchor="middle" font-weight="bold">SIG</text>
+<text x="860" y="280" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#0b0e0d" text-anchor="middle">16 BITS</text>
+<rect x="940" y="216" width="420" height="96" fill="#141815" stroke="#232a24" stroke-width="1"/>
+<text x="1150" y="256" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="13" fill="#ccd3cc" text-anchor="middle" font-weight="bold">TAIL</text>
+<text x="1150" y="284" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b" text-anchor="middle">42 BITS</text>
+<line x1="80" y1="312" x2="80" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="80" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">0</text>
+<line x1="200" y1="312" x2="200" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="200" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">12</text>
+<line x1="320" y1="312" x2="320" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="320" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">24</text>
+<line x1="560" y1="312" x2="560" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="560" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">48</text>
+<line x1="600" y1="312" x2="600" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="600" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">52</text>
+<line x1="720" y1="312" x2="720" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="720" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">64</text>
+<line x1="740" y1="312" x2="740" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="740" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">66</text>
+<line x1="780" y1="312" x2="780" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="780" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">70</text>
+<line x1="940" y1="312" x2="940" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="940" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">86</text>
+<line x1="1360" y1="312" x2="1360" y2="320" stroke="#5d665d" stroke-width="1"/>
+<text x="1360" y="340" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="middle">128</text>
+<text x="1360" y="360" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#5d665d" text-anchor="end" letter-spacing="0.12em">BIT OFFSET</text>
+<text x="80" y="420" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11" fill="#2e7d5f" letter-spacing="0.14em">WHAT EACH FIELD CARRIES</text>
+<text x="80" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">TYPE</text>
+<text x="248" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">the class of the thing</text>
+<text x="80" y="480" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">NAMESPACE</text>
+<text x="248" y="480" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">the world it belongs to</text>
+<text x="80" y="508" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">TS / COORDS</text>
+<text x="248" y="508" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">when issued; in the hex dialect, where it sits</text>
+<text x="80" y="536" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">VERSION</text>
+<text x="248" y="536" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">the value 8: the UUIDv8 frame</text>
+<text x="80" y="564" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">FRACTAL</text>
+<text x="248" y="564" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">depth + domain + generation: placement in the hierarchy</text>
+<text x="760" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">VARIANT</text>
+<text x="928" y="452" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">the RFC variant bits</text>
+<text x="760" y="480" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">PROVENANCE</text>
+<text x="928" y="480" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">which authority path minted it</text>
+<text x="760" y="508" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">SIG</text>
+<text x="928" y="508" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">a graded signal value, carried in the identifier</text>
+<text x="760" y="536" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#ccd3cc">TAIL</text>
+<text x="928" y="536" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#8b948b">derived from the record by hash, never drawn at random</text>
+<line x1="64" y1="620" x2="1376" y2="620" stroke="#232a24" stroke-width="1"/>
+<text x="64" y="648" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">EVERY IDENTIFIER IS CONST + RAND &#183; CONST IS THE HIERARCHY ADDRESS &#183; RAND IS DERIVED INSTANCE ENTROPY, NEVER RANDOM NOISE</text>
+<text x="64" y="668" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#8b948b">ADDRESS SPACE 2^116 VALUES ACROSS 2^24 CLASSES &#183; PROOFS: T1 PARITY 1,200 / 1,200 &#183; T5 201,152 MINTS, 0 COLLISIONS, 0 DECODE FAILURES</text>
+<text x="64" y="688" font-family="ui-monospace, 'IBM Plex Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#5d665d">SOURCE: PROTOCOL-CORE EXTRACTION FROM SUBSTRATE SOURCE + GYST FOUNDATIONS FACTS &#183; ALL IDENTITIES PROVISIONAL</text>
+</svg>

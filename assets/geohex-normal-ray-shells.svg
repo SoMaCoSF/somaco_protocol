@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ghost Catalog: SOM-DOC-10410-v1.0.0 | geohex.somacosf.com diagrams | 2026-11-04 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="1200" height="760" fill="#07080a" rx="8"/>
+<text x="40" y="52" font-size="20" fill="#ece9e2" font-weight="700">SHELLS ON A NORMAL RAY — one ray, every shell, the normal face</text>
+<text x="40" y="80" font-size="14" fill="#9a958a">Solid = carried. Dashed = derived (ray cast + containment, computed, cached, never canonical).</text>
+<path d="M 150.5 337.8 A 230 230 0 0 1 426.1 638.7" fill="none" stroke="#2ec4a8" stroke-width="2"/>
+<path d="M 103.9 164.0 A 410 410 0 0 1 595.3 700.2" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<text x="86" y="300" font-size="15" fill="#2ec4a8" font-weight="700">GEOHEX SHELL</text>
+<text x="86" y="322" font-size="13" fill="#9a958a">gyst-hex UUID cells</text>
+<text x="60" y="140" font-size="15" fill="#a78bfa" font-weight="700">H3 SHELL</text>
+<text x="60" y="162" font-size="13" fill="#9a958a">64-bit H3 cells</text>
+<line x1="726.0" y1="302.8" x2="584.4" y2="121.5" stroke="#c9a227" stroke-width="4"/>
+<text x="685" y="142" font-size="15" fill="#c9a227" font-weight="700">NORMAL FACE</text>
+<text x="685" y="164" font-size="13" fill="#9a958a">1 of 20 icosahedron faces —</text>
+<text x="685" y="184" font-size="13" fill="#9a958a">the plane this ray pierces</text>
+<line x1="210" y1="560" x2="655.2" y2="212.2" stroke="#ece9e2" stroke-width="3"/>
+<polygon points="655.2,212.2 645.4,228.7 636.7,217.7" fill="#ece9e2"/>
+<circle cx="210" cy="560" r="9" fill="#c9a227"/>
+<text x="200" y="602" font-size="15" fill="#c9a227" font-weight="700">ORIGIN 0,0,0</text>
+<text x="200" y="624" font-size="13" fill="#9a958a">R(t) = t · n-hat</text>
+<polygon points="427.2,418.4 409.2,449.6 373.2,449.6 355.2,418.4 373.2,387.2 409.2,387.2" fill="#0d0f13" stroke="#2ec4a8" stroke-width="3"/>
+<text x="391" y="510.3978606750986" font-size="14" fill="#2ec4a8" text-anchor="middle" font-weight="700">GEOHEX CELL</text>
+<text x="391" y="530.3978606750986" font-size="12" fill="#9a958a" text-anchor="middle">centre on the ray</text>
+<polygon points="575.1,307.6 554.1,344.0 512.1,344.0 491.1,307.6 512.1,271.2 554.1,271.2" fill="#0d0f13" stroke="#a78bfa" stroke-width="3"/>
+<text x="533" y="235.57879511648014" font-size="14" fill="#a78bfa" text-anchor="middle" font-weight="700">H3 CELL</text>
+<text x="533" y="255.57879511648014" font-size="12" fill="#9a958a" text-anchor="middle">containing the ray</text>
+<circle cx="462.2" cy="363.0" r="20" fill="#c9a227" opacity="0.28"/>
+<circle cx="462.2" cy="363.0" r="11" fill="#c9a227" opacity="0.55"/>
+<circle cx="462.2" cy="363.0" r="5" fill="#ece9e2"/>
+<text x="462" y="480.9883278957893" font-size="14" fill="#c9a227" text-anchor="middle" font-weight="700">SPLAT</text>
+<text x="462" y="500.9883278957893" font-size="12" fill="#9a958a" text-anchor="middle">carries UUID + position only</text>
+<line x1="462.2" y1="363.0" x2="391.2" y2="418.4" stroke="#c9a227" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="462.2" y1="363.0" x2="533.1" y2="307.6" stroke="#c9a227" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="760" y="470" font-size="14" fill="#c9a227" font-weight="700">- - derived assignment: splat &#8594; GeoHex cell, splat &#8594; H3 cell</text>
+<text x="760" y="494" font-size="13" fill="#9a958a">computed by ray cast + containment at any resolution;</text>
+<text x="760" y="516" font-size="13" fill="#9a958a">never stored in the splat, never duplicated per shell</text>
+<rect x="40" y="660" width="1120" height="64" rx="10" fill="#0d0f13" stroke="#2a2e38" stroke-width="2"/>
+<text x="64" y="688" font-size="14" fill="#ece9e2" font-weight="700">Translation GeoHex &#8596; H3 = the same cast, either direction. Correspondence is containment — not centre identity.</text>
+<text x="64" y="712" font-size="13" fill="#9a958a">The ray does not import H3's anchor into GeoHex: the GeoHex anchor stays external, versioned, unratified until ruled.</text>
+</svg>
